@@ -26,6 +26,7 @@ import { SITE_URL } from './siteConfig';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildLocalBusinessSchema,
   buildOrganizationSchema,
   buildPersonSchema,
   buildWebsiteSchema,
@@ -86,11 +87,11 @@ const createListSchema = (
 const createHomeSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic
-    ? 'شركة برمجة وتصميم مواقع في الخليج | نُطق'
-    : 'Gulf Web Design & Software Company | Notaq';
+    ? 'نُطق | شركة برمجة ومواقع في مصر والخليج — Notaq'
+    : 'Notaq | Web Design & Software Company in Egypt & Gulf';
   const description = isArabic
-    ? 'نُطق — نطلق طريقًا قويًا. نصمم مواقع ومتاجر إلكترونية ونطور منصات وأنظمة وحلول ذكاء اصطناعي وأتمتة وSEO للشركات في السعودية والإمارات ودول الخليج.'
-    : 'Notaq — launching a stronger digital path with websites, e-commerce, software platforms, AI automation, UX, and SEO for companies across the Gulf.';
+    ? 'شركة نطق للبرمجة والتصميم الرقمي — نبني مواقع شركات ومتاجر إلكترونية وتطبيقات ومنصات وحلول ذكاء اصطناعي للشركات في مصر والسعودية والإمارات ودول الخليج.'
+    : 'Notaq digital agency — building corporate websites, e-commerce stores, apps, platforms, and AI solutions for businesses in Egypt and the Gulf region.';
 
   return {
     title,
@@ -108,29 +109,41 @@ const createHomeSeo = (lang: Language): PageSeoInput => {
       ? [
           'نُطق',
           'نطق',
+          'نطق للبرمجة',
+          'شركة نطق',
+          'شركة نطق للبرمجة',
+          'شركة برمجة مصر',
+          'شركة برمجة القاهرة',
+          'شركة تصميم مواقع مصر',
           'تصميم مواقع',
+          'برمجة مواقع',
           'شركة برمجة في الخليج',
           'شركة تصميم مواقع في الخليج',
           'شركة برمجة في السعودية',
           'شركة تصميم مواقع في الإمارات',
           'تطوير مواقع شركات',
-          'صفحات خدمات',
+          'تطوير تطبيقات',
           'متاجر إلكترونية',
           'مصر',
+          'القاهرة',
           'الخليج',
           'SEO',
+          'Notaq',
         ]
       : [
           'Notaq',
-          'web design agency',
-          'website development',
+          'Notaq software',
+          'web design agency Egypt',
+          'website development Cairo',
           'service page design',
           'e-commerce development',
           'SEO-ready websites',
           'Egypt and Gulf web agency',
+          'Arabic web development',
         ],
     structuredData: [
       buildOrganizationSchema(lang),
+      buildLocalBusinessSchema(lang),
       buildWebsiteSchema(lang),
       buildPersonSchema(lang),
       createWebPageSchema('/', lang, title, description, 'WebPage'),

@@ -161,7 +161,7 @@ const TestimonialsPage = () => {
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-4 md:gap-8 mb-12 md:mb-20 items-stretch">
           
           {/* Rating Summary & Breakdown Bars */}
-          <div className="rounded-lg md:rounded-[2.2rem] border border-white/10 bg-white/[0.02] p-4 md:p-8 backdrop-blur-md flex flex-col justify-between">
+          <div className="testimonials-rating-card rounded-lg md:rounded-[2.2rem] border border-white/10 bg-white/[0.02] p-4 md:p-8 backdrop-blur-md flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
@@ -181,7 +181,7 @@ const TestimonialsPage = () => {
                 {ratingBreakdown.map((row) => (
                   <div key={row.stars} className="flex items-center gap-3 text-xs">
                     <span className="w-10 text-slate-400 font-semibold">{row.stars} {text('نجوم', 'stars')}</span>
-                    <div className="h-2 flex-grow bg-white/10 rounded-full overflow-hidden">
+                    <div className="testimonials-progress-track h-2 flex-grow bg-white/10 rounded-full overflow-hidden">
                       <motion.div 
                         initial={{ width: 0 }}
                         whileInView={{ width: `${row.percentage}%` }}
@@ -202,7 +202,7 @@ const TestimonialsPage = () => {
           </div>
 
           {/* Endless Partner Logos Marquee */}
-          <div className="rounded-lg md:rounded-[2.2rem] border border-white/10 bg-white/[0.01] p-4 md:p-8 backdrop-blur-md flex flex-col justify-between overflow-hidden">
+          <div className="testimonials-partner-card rounded-lg md:rounded-[2.2rem] border border-white/10 bg-white/[0.01] p-4 md:p-8 backdrop-blur-md flex flex-col justify-between overflow-hidden">
             <div>
               <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest block mb-2">{text('العلامات التجارية التي تثق بنا', 'Brands that Trust Us')}</span>
               <h3 className="font-display text-lg md:text-xl font-bold text-white mb-6">
@@ -211,13 +211,13 @@ const TestimonialsPage = () => {
             </div>
 
             {/* Marquee Row */}
-            <div className="relative w-full flex overflow-x-hidden border-y border-white/5 py-6 bg-black/20 rounded-xl">
-              <div className="animate-marquee flex gap-12 whitespace-nowrap text-lg font-bold text-slate-500 font-display">
+            <div className="testimonials-marquee-track relative w-full flex overflow-x-hidden border-y border-white/5 py-6 bg-black/20 rounded-xl">
+              <div className="testimonials-marquee-text animate-marquee flex gap-12 whitespace-nowrap text-lg font-bold text-slate-500 font-display">
                 {partnerLogos.map((p, i) => (
                   <span key={i} className="hover:text-cyan-400 transition-colors uppercase tracking-widest">{p.logoText}</span>
                 ))}
               </div>
-              <div className="absolute top-0 animate-marquee2 flex gap-12 whitespace-nowrap text-lg font-bold text-slate-500 font-display" style={{ animationDelay: '15s' }}>
+              <div className="testimonials-marquee-text absolute top-0 animate-marquee2 flex gap-12 whitespace-nowrap text-lg font-bold text-slate-500 font-display" style={{ animationDelay: '15s' }}>
                 {partnerLogos.map((p, i) => (
                   <span key={i} className="hover:text-cyan-400 transition-colors uppercase tracking-widest">{p.logoText}</span>
                 ))}

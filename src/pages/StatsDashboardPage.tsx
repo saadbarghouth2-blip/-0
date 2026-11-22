@@ -71,14 +71,99 @@ const StatsDashboard = () => {
   const text = (arabic: string, english: string) => clientFacingText(isArabic ? arabic : english, lang);
 
   const [activeChartTab, setActiveChartTab] = useState<'industries' | 'growth'>('industries');
+  const [activeMarketId, setActiveMarketId] = useState<string>('eg');
 
   const regionalNodes = [
-    { cx: 106, cy: 138, labelAr: 'مصر', labelEn: 'Egypt', count: 94, tone: 'cyan' },
-    { cx: 210, cy: 170, labelAr: 'السعودية', labelEn: 'Saudi Arabia', count: 52, tone: 'emerald' },
-    { cx: 294, cy: 174, labelAr: 'الإمارات', labelEn: 'UAE', count: 28, tone: 'amber' },
-    { cx: 252, cy: 145, labelAr: 'الكويت', labelEn: 'Kuwait', count: 14, tone: 'violet' },
-    { cx: 320, cy: 198, labelAr: 'قطر', labelEn: 'Qatar', count: 9, tone: 'cyan' },
-    { cx: 158, cy: 119, labelAr: 'الأردن', labelEn: 'Jordan', count: 12, tone: 'emerald' },
+    {
+      id: 'eg',
+      cx: 105,
+      cy: 140,
+      labelAr: 'مصر',
+      labelEn: 'Egypt',
+      count: 94,
+      tone: 'cyan',
+      flag: '🇪🇬',
+      roleAr: 'المقر الرئيسي ومركز التطوير والهندسة البرمجية',
+      roleEn: 'Core Engineering & Operations HQ',
+      badgeX: 45,
+      badgeY: 158,
+      badgeWidth: 116,
+    },
+    {
+      id: 'jo',
+      cx: 175,
+      cy: 88,
+      labelAr: 'الأردن',
+      labelEn: 'Jordan',
+      count: 12,
+      tone: 'emerald',
+      flag: '🇯🇴',
+      roleAr: 'بوابات معرفية وتطبيقات تدريب تفاعلية',
+      roleEn: 'Educational Portals & Knowledge Platforms',
+      badgeX: 125,
+      badgeY: 48,
+      badgeWidth: 102,
+    },
+    {
+      id: 'sa',
+      cx: 245,
+      cy: 178,
+      labelAr: 'السعودية',
+      labelEn: 'Saudi Arabia',
+      count: 52,
+      tone: 'emerald',
+      flag: '🇸🇦',
+      roleAr: 'متاجر إلكترونية كبرى ومنصات أعمال SaaS',
+      roleEn: 'Enterprise E-Commerce & Scalable SaaS',
+      badgeX: 185,
+      badgeY: 202,
+      badgeWidth: 122,
+    },
+    {
+      id: 'kw',
+      cx: 295,
+      cy: 105,
+      labelAr: 'الكويت',
+      labelEn: 'Kuwait',
+      count: 14,
+      tone: 'violet',
+      flag: '🇰🇼',
+      roleAr: 'بوابات دفع وتطبيقات تجارة سريعة',
+      roleEn: 'Fintech Solutions & Rapid Commerce',
+      badgeX: 248,
+      badgeY: 65,
+      badgeWidth: 105,
+    },
+    {
+      id: 'qa',
+      cx: 350,
+      cy: 145,
+      labelAr: 'قطر',
+      labelEn: 'Qatar',
+      count: 9,
+      tone: 'cyan',
+      flag: '🇶🇦',
+      roleAr: 'واجهات حجز رقمية وتجارب مستخدم ممتازة',
+      roleEn: 'Digital Booking & Interactive Portals',
+      badgeX: 300,
+      badgeY: 108,
+      badgeWidth: 98,
+    },
+    {
+      id: 'ae',
+      cx: 415,
+      cy: 175,
+      labelAr: 'الإمارات',
+      labelEn: 'UAE',
+      count: 28,
+      tone: 'amber',
+      flag: '🇦🇪',
+      roleAr: 'منصات عقارية فاخرة وتجارب علامات تجارية',
+      roleEn: 'Premium Real Estate & Brand Experiences',
+      badgeX: 360,
+      badgeY: 202,
+      badgeWidth: 114,
+    },
   ] as const;
 
   const industryMix = [
@@ -242,18 +327,18 @@ const StatsDashboard = () => {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,rgba(8,18,30,0.92),rgba(6,9,15,0.72))] p-4 shadow-[0_24px_90px_rgba(0,0,0,0.35)] md:rounded-[2rem] md:p-7"
+            className="stats-reach-card relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,rgba(8,18,30,0.92),rgba(6,9,15,0.72))] p-4 shadow-[0_24px_90px_rgba(0,0,0,0.35)] md:rounded-[2rem] md:p-7"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(45,212,191,0.16),transparent_34%),radial-gradient(circle_at_18%_80%,rgba(139,92,246,0.12),transparent_30%)]" />
             <div className="relative z-10 grid gap-5 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
               <div>
-                <span className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-300">
+                <span className="stats-reach-kicker text-[11px] font-black uppercase tracking-[0.18em] text-cyan-300">
                   {text('انتشار إقليمي منظم', 'Organized regional reach')}
                 </span>
-                <h3 className="mt-3 font-display text-2xl font-bold leading-9 text-white md:text-4xl md:leading-[1.25]">
+                <h3 className="stats-reach-title mt-3 font-display text-2xl font-bold leading-9 text-white md:text-4xl md:leading-[1.25]">
                   {text('مشاريع منشورة في مصر والخليج بواجهة واحدة واضحة', 'Published work across Egypt and the Gulf in one clear view')}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300 md:text-base md:leading-8">
+                <p className="stats-reach-desc mt-3 text-sm leading-7 text-slate-300 md:text-base md:leading-8">
                   {text(
                     'الخريطة تعرض نطاق انتشار نُطق بشكل أبسط: دول رئيسية، نقاط واضحة، ومؤشرات تكفي لفهم حجم الحضور بدون ازدحام بصري.',
                     'The map keeps Notaq�s reach easy to read: key countries, clear nodes, and enough signal without visual clutter.',
@@ -265,52 +350,240 @@ const StatsDashboard = () => {
                     { value: '6', labelAr: 'أسواق', labelEn: 'markets' },
                     { value: '4', labelAr: 'عائلات خدمات', labelEn: 'service tracks' },
                   ].map((item) => (
-                    <div key={item.labelEn} className="rounded-2xl border border-white/10 bg-white/[0.045] p-3">
-                      <p className="text-lg font-black text-cyan-200">{item.value}</p>
-                      <p className="mt-1 text-[11px] font-semibold text-slate-400">{text(item.labelAr, item.labelEn)}</p>
+                    <div key={item.labelEn} className="stats-reach-metric-box rounded-2xl border border-white/10 bg-white/[0.045] p-3">
+                      <p className="stats-metric-value text-lg font-black text-cyan-200">{item.value}</p>
+                      <p className="stats-metric-label mt-1 text-[11px] font-semibold text-slate-400">{text(item.labelAr, item.labelEn)}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="relative min-h-[210px] overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#06101a]/85 md:min-h-[360px] md:rounded-[1.35rem]">
+              {/* High-Tech Regional Mesh Map Container */}
+              <div className="stats-map-container relative min-h-[300px] overflow-hidden rounded-[1.4rem] border border-slate-200/80 bg-slate-50/70 p-2 shadow-inner dark:border-white/10 dark:bg-[#06101a]/90 md:min-h-[400px] md:rounded-[1.6rem]">
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px]" />
-                <svg viewBox="0 0 420 280" className="relative z-10 h-full min-h-[210px] w-full md:min-h-[360px]" aria-label={text('خريطة انتشار نطق', 'Notaq reach map')}>
+
+                {/* Floating Top Ribbon */}
+                <div className="absolute left-3 right-3 top-3 z-20 flex items-center justify-between pointer-events-none">
+                  <div className="flex items-center gap-2 rounded-full border border-teal-500/20 bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-md dark:border-teal-400/25 dark:bg-[#08121f]/90 dark:text-slate-100">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                    </span>
+                    <span>{text('تغطية إقليمية نشطة ومباشرة', 'Live Regional Network Mesh')}</span>
+                  </div>
+                  <div className="hidden items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-1 text-[10px] font-semibold text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#08121f]/80 dark:text-slate-300 sm:flex">
+                    <span>MENA • 6 Markets</span>
+                  </div>
+                </div>
+
+                {/* Regional SVG Map */}
+                <svg viewBox="0 0 500 320" className="relative z-10 h-full min-h-[300px] w-full md:min-h-[400px]" aria-label={text('خريطة انتشار نطق', 'Notaq reach map')}>
                   <defs>
-                    <linearGradient id="reachStroke" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.7" />
-                      <stop offset="55%" stopColor="#a78bfa" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.55" />
+                    <linearGradient id="meshGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#0d9488" stopOpacity="0.8" />
+                      <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.65" />
+                      <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
+                    </linearGradient>
+                    <linearGradient id="grandArc" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.9" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.9" />
                     </linearGradient>
                   </defs>
-                  <path d="M 42 132 C 80 82 142 78 188 104 C 230 128 276 92 356 102 C 384 116 394 150 382 184 C 364 236 292 232 242 210 C 202 194 172 204 136 220 C 90 240 42 214 32 174 C 28 158 30 144 42 132 Z" className="fill-white/[0.035] stroke-white/10 stroke-1" />
-                  <path d="M 94 126 C 142 86 198 118 240 146 C 278 172 320 158 352 184" fill="none" className="stroke-cyan-300/35 stroke-1.5" strokeDasharray="5 8" />
-                  <path d="M 106 138 C 154 126 176 134 210 170 C 234 152 264 148 294 174 C 304 182 314 190 320 198" fill="none" stroke="url(#reachStroke)" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M 158 119 C 184 126 218 135 252 145" fill="none" className="stroke-white/20 stroke-1" />
+
+                  {/* Subtle coordinate grid lines */}
+                  <g className="stats-map-grid stroke-slate-200/60 dark:stroke-white/[0.04] stroke-1" strokeDasharray="3 6">
+                    <line x1="80" y1="20" x2="80" y2="300" />
+                    <line x1="160" y1="20" x2="160" y2="300" />
+                    <line x1="240" y1="20" x2="240" y2="300" />
+                    <line x1="320" y1="20" x2="320" y2="300" />
+                    <line x1="400" y1="20" x2="400" y2="300" />
+                    <line x1="20" y1="70" x2="480" y2="70" />
+                    <line x1="20" y1="140" x2="480" y2="140" />
+                    <line x1="20" y1="210" x2="480" y2="210" />
+                    <line x1="20" y1="280" x2="480" y2="280" />
+                  </g>
+
+                  {/* Latitude & Longitude Labels */}
+                  <text x="35" y="74" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none">32°N</text>
+                  <text x="35" y="144" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none">26°N</text>
+                  <text x="35" y="214" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none">20°N</text>
+                  <text x="160" y="310" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none" textAnchor="middle">35°E</text>
+                  <text x="240" y="310" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none" textAnchor="middle">45°E</text>
+                  <text x="320" y="310" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none" textAnchor="middle">52°E</text>
+
+                  {/* Compass Rose */}
+                  <g transform="translate(465, 48)" className="opacity-70 select-none">
+                    <circle cx="0" cy="0" r="10" className="fill-none stroke-slate-300 dark:stroke-slate-700 stroke-1" />
+                    <path d="M 0 -8 L 3 0 L 0 -2 L -3 0 Z" className="fill-teal-600 dark:fill-teal-400" />
+                    <path d="M 0 8 L 3 0 L 0 2 L -3 0 Z" className="fill-slate-400 dark:fill-slate-600" />
+                    <text x="0" y="-12" className="fill-slate-600 dark:fill-slate-300 text-[8px] font-bold" textAnchor="middle">N</text>
+                  </g>
+
+                  {/* Stylized MENA Landmass */}
+                  <path
+                    d="M 30 140 C 55 132, 75 132, 92 120 C 102 112, 114 112, 126 122 C 136 128, 148 118, 156 102 C 162 88, 175 82, 192 80 C 220 78, 255 82, 285 92 C 298 98, 305 106, 308 120 C 312 132, 324 140, 338 144 C 342 134, 350 128, 358 135 C 364 142, 368 155, 360 162 C 372 165, 395 170, 422 168 C 445 166, 458 178, 452 198 C 444 220, 418 245, 382 265 C 335 285, 285 290, 245 280 C 225 265, 210 225, 200 195 C 190 165, 180 150, 170 145 C 160 150, 145 185, 135 225 C 130 250, 115 265, 95 265 C 55 265, 30 245, 25 205 Z"
+                    className="stats-map-land-shape fill-teal-900/[0.04] stroke-teal-700/20 dark:fill-white/[0.035] dark:stroke-white/10 stroke-1"
+                  />
+
+                  {/* Water separation channels */}
+                  {/* Red Sea */}
+                  <path
+                    d="M 154 135 C 164 152, 178 188, 188 232 C 196 268, 202 282, 212 292 C 222 292, 225 282, 218 262 C 208 222, 194 182, 182 145 C 174 132, 164 125, 154 135 Z"
+                    className="stats-map-water fill-slate-50/90 stroke-teal-600/15 dark:fill-[#06101a] dark:stroke-cyan-500/10 stroke-1"
+                  />
+                  {/* Arabian Gulf */}
+                  <path
+                    d="M 300 115 C 312 128, 330 138, 348 140 C 340 150, 345 162, 354 166 C 368 172, 392 175, 422 172 C 436 172, 445 162, 448 155 C 438 148, 415 142, 390 138 C 355 128, 325 115, 304 105 Z"
+                    className="stats-map-water fill-slate-50/90 stroke-teal-600/15 dark:fill-[#06101a] dark:stroke-cyan-500/10 stroke-1"
+                  />
+
+                  {/* River Nile */}
+                  <path
+                    d="M 105 260 C 112 225, 115 195, 108 170 C 104 152, 108 138, 112 125 M 112 125 C 108 118, 98 115, 92 115 M 112 125 C 115 118, 126 115, 130 115"
+                    fill="none"
+                    className="stroke-teal-600/25 dark:stroke-cyan-400/20 stroke-1"
+                  />
+
+                  {/* Radar broadcast rings radiating from Cairo Hub */}
+                  <circle cx="105" cy="140" r="45" fill="none" className="stroke-teal-500/15 dark:stroke-cyan-400/15 stroke-1" strokeDasharray="3 6" />
+                  <circle cx="105" cy="140" r="95" fill="none" className="stroke-teal-500/10 dark:stroke-cyan-400/10 stroke-1" strokeDasharray="4 8" />
+                  <circle cx="105" cy="140" r="150" fill="none" className="stroke-teal-500/5 dark:stroke-cyan-400/5 stroke-1" strokeDasharray="5 10" />
+
+                  {/* Inter-regional flight / network arcs */}
+                  <path d="M 105 140 Q 255 90 415 175" fill="none" stroke="url(#grandArc)" strokeWidth="2" strokeDasharray="6 4" className="opacity-75" />
+                  <path d="M 105 140 Q 135 105 175 88" fill="none" stroke="url(#meshGrad)" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M 105 140 Q 170 178 245 178" fill="none" stroke="url(#meshGrad)" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M 245 178 Q 275 135 295 105" fill="none" stroke="url(#meshGrad)" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M 175 88 Q 235 78 295 105" fill="none" stroke="url(#meshGrad)" strokeWidth="1.5" strokeDasharray="4 4" className="opacity-60" />
+                  <path d="M 245 178 Q 300 155 350 145" fill="none" stroke="url(#meshGrad)" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M 350 145 Q 380 155 415 175" fill="none" stroke="url(#meshGrad)" strokeWidth="2" strokeLinecap="round" />
+
+                  {/* Regional Node Pins & Floating Badges */}
                   {regionalNodes.map((node) => {
-                    const colorClass =
-                      node.tone === 'emerald'
-                        ? 'fill-emerald-300 stroke-emerald-50'
-                        : node.tone === 'amber'
-                          ? 'fill-amber-300 stroke-amber-50'
-                          : node.tone === 'violet'
-                            ? 'fill-violet-300 stroke-violet-50'
-                            : 'fill-cyan-300 stroke-cyan-50';
+                    const isSelected = activeMarketId === node.id;
                     return (
-                      <g key={node.labelEn} className="group cursor-pointer">
-                        <circle cx={node.cx} cy={node.cy} r="18" className="fill-cyan-400/8 stroke-white/10 stroke-1 transition group-hover:fill-cyan-400/18" />
-                        <circle cx={node.cx} cy={node.cy} r="8" className={`${colorClass} stroke-2`} />
-                        <circle cx={node.cx} cy={node.cy} r="3" className="fill-slate-950/90" />
-                        <text x={node.cx} y={node.cy + 25} className="fill-slate-200 text-[9px] font-bold" textAnchor="middle">
-                          {text(node.labelAr, node.labelEn)}
-                        </text>
-                        <text x={node.cx} y={node.cy - 16} className="fill-cyan-100 text-[8px] font-black opacity-0 transition-opacity group-hover:opacity-100" textAnchor="middle">
-                          {node.count}
-                        </text>
+                      <g
+                        key={node.id}
+                        className="cursor-pointer transition-transform duration-200"
+                        onClick={() => setActiveMarketId(node.id)}
+                        onMouseEnter={() => setActiveMarketId(node.id)}
+                      >
+                        {/* Pulsing Aura */}
+                        <circle
+                          cx={node.cx}
+                          cy={node.cy}
+                          r={isSelected ? 18 : 12}
+                          className={`${isSelected ? 'fill-teal-500/30' : 'fill-teal-500/15'} animate-ping`}
+                        />
+                        {/* Outer Glow Ring */}
+                        <circle
+                          cx={node.cx}
+                          cy={node.cy}
+                          r={isSelected ? 10 : 7}
+                          className={`${isSelected ? 'fill-teal-500/40 stroke-teal-400 stroke-2' : 'fill-teal-500/20 stroke-teal-500/50 stroke-1.5'}`}
+                        />
+                        {/* Center Jewel */}
+                        <circle
+                          cx={node.cx}
+                          cy={node.cy}
+                          r={isSelected ? 5 : 3.5}
+                          className="fill-white stroke-teal-700 stroke-1.5 shadow-md"
+                        />
+
+                        {/* Stem line to floating badge */}
+                        <line
+                          x1={node.cx}
+                          y1={node.cy}
+                          x2={node.badgeX + node.badgeWidth / 2}
+                          y2={node.badgeY + 12}
+                          className="stroke-teal-600/30 dark:stroke-cyan-400/30 stroke-1"
+                          strokeDasharray="2 3"
+                        />
+
+                        {/* Floating Glass Pill Badge */}
+                        <g transform={`translate(${node.badgeX}, ${node.badgeY})`}>
+                          <rect
+                            width={node.badgeWidth}
+                            height="25"
+                            rx="12.5"
+                            className={`${
+                              isSelected
+                                ? 'fill-teal-700 stroke-teal-500 shadow-lg dark:fill-teal-600 dark:stroke-teal-300'
+                                : 'fill-white stroke-slate-200/90 shadow-sm hover:stroke-teal-400 dark:fill-[#0c1827] dark:stroke-white/15 dark:hover:stroke-teal-400/60'
+                            } stroke-1 transition-all duration-200`}
+                          />
+                          {/* Flag */}
+                          <text x="12" y="16.5" className="text-[10px] select-none" textAnchor="middle">
+                            {node.flag}
+                          </text>
+                          {/* Country Name */}
+                          <text
+                            x="25"
+                            y="16"
+                            className={`text-[10.5px] font-bold select-none ${
+                              isSelected ? 'fill-white' : 'fill-slate-800 dark:fill-slate-100'
+                            }`}
+                            textAnchor="start"
+                          >
+                            {text(node.labelAr, node.labelEn)}
+                          </text>
+                          {/* Count Pill */}
+                          <rect
+                            x={node.badgeWidth - 28}
+                            y="4.5"
+                            width="23"
+                            height="16"
+                            rx="8"
+                            className={`${
+                              isSelected
+                                ? 'fill-white/20'
+                                : 'fill-teal-50 border border-teal-200 dark:fill-teal-500/15 dark:border-teal-500/30'
+                            }`}
+                          />
+                          <text
+                            x={node.badgeWidth - 16.5}
+                            y="16"
+                            className={`text-[9.5px] font-black select-none ${
+                              isSelected ? 'fill-white' : 'fill-teal-700 dark:fill-teal-300'
+                            }`}
+                            textAnchor="middle"
+                          >
+                            {node.count}
+                          </text>
+                        </g>
                       </g>
                     );
                   })}
                 </svg>
+
+                {/* Interactive Bottom Market HUD Banner */}
+                {(() => {
+                  const activeMarket = regionalNodes.find((n) => n.id === activeMarketId) || regionalNodes[0];
+                  return (
+                    <div className="stats-map-hud absolute bottom-2.5 inset-x-2.5 z-20 rounded-xl border border-slate-200/90 bg-white/95 p-2.5 shadow-md backdrop-blur-md dark:border-white/10 dark:bg-[#07111c]/90 flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="text-xl shrink-0 select-none">{activeMarket.flag}</span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-slate-900 dark:text-white truncate text-xs md:text-sm">
+                              {text(activeMarket.labelAr, activeMarket.labelEn)}
+                            </span>
+                            <span className="rounded-full bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-500/25 px-2 py-0.5 text-[10px] font-black shrink-0">
+                              {activeMarket.count} {text('مشروع حي', 'active projects')}
+                            </span>
+                          </div>
+                          <p className="text-[10.5px] text-slate-600 dark:text-slate-300 truncate mt-0.5">
+                            {text(activeMarket.roleAr, activeMarket.roleEn)}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="hidden sm:flex items-center gap-1.5 text-[10.5px] font-bold text-teal-700 dark:text-teal-400 shrink-0 bg-teal-500/10 rounded-full px-2.5 py-1 border border-teal-500/20">
+                        <span className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
+                        <span>{text('نطاق معتمد', 'Verified Market')}</span>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           </motion.section>
@@ -369,7 +642,7 @@ const StatsDashboard = () => {
                   <p className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-300">{text('إيقاع النمو', 'Growth pace')}</p>
                   <h4 className="mt-2 text-xl font-bold text-white">{text('تصاعد تدريجي بدون مبالغة في العرض', 'A steady rise without overcomplicating the view')}</h4>
                 </div>
-                <div className="flex h-52 items-end gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
+                <div className="stats-growth-chart flex h-52 items-end gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
                   {growthMix.map((item) => (
                     <div key={item.year} className="flex h-full flex-1 flex-col justify-end gap-2 text-center">
                       <motion.div
@@ -474,9 +747,9 @@ const StatsDashboard = () => {
                       <circle cx="72" cy="72" r="50" className="stroke-amber-500" strokeWidth="20" strokeDasharray="314.15" strokeDashoffset="282.74" fill="transparent" />
                     </svg>
                     {/* Inner hole */}
-                    <div className="absolute inset-0 m-6 rounded-full bg-[#080d15] flex flex-col items-center justify-center border border-white/5 shadow-inner">
-                      <span className="text-lg font-bold text-white">180+</span>
-                      <span className="text-[8px] text-slate-500 uppercase tracking-widest">{text('مشروع', 'Projects')}</span>
+                    <div className="stats-donut-center absolute inset-0 m-6 rounded-full bg-[#080d15] flex flex-col items-center justify-center border border-white/5 shadow-inner">
+                      <span className="stats-donut-number text-lg font-bold text-white">180+</span>
+                      <span className="stats-donut-label text-[8px] text-slate-500 uppercase tracking-widest">{text('مشروع', 'Projects')}</span>
                     </div>
                   </div>
 
@@ -547,7 +820,7 @@ const StatsDashboard = () => {
             <div className="relative w-36 h-20 overflow-hidden flex items-end justify-center">
               <svg className="w-full h-full transform -rotate-180" viewBox="0 0 100 50">
                 {/* Back Track */}
-                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" className="stroke-white/10" strokeWidth="10" />
+                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" className="stats-gauge-track stroke-white/10" strokeWidth="10" />
                 {/* Fill path (4.9/5 is 98%) */}
                 <motion.path 
                   d="M 10 50 A 40 40 0 0 1 90 50" 
@@ -561,9 +834,9 @@ const StatsDashboard = () => {
                   transition={{ duration: 1.5 }}
                 />
               </svg>
-              <div className="absolute bottom-0 text-center flex flex-col">
-                <span className="text-2xl font-black text-white">4.95</span>
-                <span className="text-[8px] text-slate-500 font-bold uppercase tracking-widest">/ 5.0 Rating</span>
+              <div className="stats-gauge-content absolute bottom-0 text-center flex flex-col">
+                <span className="stats-gauge-number text-2xl font-black text-white">4.95</span>
+                <span className="stats-gauge-sub text-[8px] text-slate-500 font-bold uppercase tracking-widest">/ 5.0 Rating</span>
               </div>
             </div>
             
@@ -575,11 +848,11 @@ const StatsDashboard = () => {
           {/* Achievement Trophy Badge */}
           <div className="rounded-[1.15rem] border border-white/10 bg-gradient-to-br from-violet-500/5 via-white/[0.02] to-cyan-500/5 p-4 text-center flex flex-col justify-between items-center backdrop-blur-md md:rounded-[1.8rem] md:p-6">
             <div>
-              <span className="text-[10px] text-violet-400 uppercase tracking-widest font-bold block mb-2">{text('شارة التميز الرقمي', 'Honorary Badge')}</span>
+              <span className="stats-badge-label-violet text-[10px] text-violet-400 uppercase tracking-widest font-bold block mb-2">{text('شارة التميز الرقمي', 'Honorary Badge')}</span>
               <h4 className="text-white text-base font-bold mb-4">{text('أفضل شريك تطوير برمجيات', 'Best Software Partner')}</h4>
             </div>
 
-            <div className="w-20 h-20 rounded-full bg-violet-500/10 border border-violet-400/20 flex items-center justify-center shadow-lg text-violet-400">
+            <div className="stats-badge-icon-violet w-20 h-20 rounded-full bg-violet-500/10 border border-violet-400/20 flex items-center justify-center shadow-lg text-violet-400">
               <Trophy className="h-10 w-10 animate-bounce-subtle" />
             </div>
 
@@ -591,11 +864,11 @@ const StatsDashboard = () => {
           {/* Global Operations Badge */}
           <div className="rounded-[1.15rem] border border-white/10 bg-white/[0.02] p-4 text-center flex flex-col justify-between items-center backdrop-blur-md md:rounded-[1.8rem] md:p-6">
             <div>
-              <span className="text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">{text('سرعة العمليات وحجمها', 'Operational Volume')}</span>
+              <span className="stats-badge-label-amber text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">{text('سرعة العمليات وحجمها', 'Operational Volume')}</span>
               <h4 className="text-white text-base font-bold mb-4">{text('إجمالي العمليات المنجزة', 'Total Processed Operations')}</h4>
             </div>
 
-            <div className="w-20 h-20 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center shadow-lg text-amber-400">
+            <div className="stats-badge-icon-amber w-20 h-20 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center shadow-lg text-amber-400">
               <Globe2 className="h-10 w-10 animate-spin-slow" />
             </div>
 
@@ -618,7 +891,7 @@ const StatsDashboard = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.15 }}
-                className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-md"
+                className="stats-specs-card rounded-3xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-md"
               >
                 <h3 className="font-display text-sm font-bold text-cyan-400 border-b border-white/5 pb-4 mb-5 flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-cyan-400" />
@@ -631,7 +904,7 @@ const StatsDashboard = () => {
                         <p className="text-slate-400 font-body">{text(item.metricAr, item.metricEn)}</p>
                         <p className="font-bold text-white">{item.value}</p>
                       </div>
-                      <p className="text-[9px] text-slate-500 font-semibold">{item.target}</p>
+                      <p className="stats-spec-target text-[9px] text-slate-500 font-semibold">{item.target}</p>
                     </div>
                   ))}
                 </div>

@@ -966,7 +966,7 @@ html[data-theme='light'] .glass-card.absolute,
 html[data-theme='light'] .glass-card.absolute *,
 html[data-theme='light'] .relative > img ~ .absolute :is(.text-white, .text-slate-50, .text-slate-100, .text-slate-200),
 html[data-theme='light'] .relative > video ~ .absolute :is(.text-white, .text-slate-50, .text-slate-100, .text-slate-200),
-html[data-theme='light'] main .absolute :is(.text-white, .text-slate-50, .text-slate-100, .text-slate-200) {
+html[data-theme='light'] main .theme-on-media .absolute :is(.text-white, .text-slate-50, .text-slate-100, .text-slate-200) {
   color: #fff !important;
 }
 
@@ -978,7 +978,7 @@ html[data-theme='light'] .glass-card.absolute {
 
 html[data-theme='light'] .relative > img ~ .absolute :is(.text-slate-300, .text-slate-400, .text-slate-500),
 html[data-theme='light'] .relative > video ~ .absolute :is(.text-slate-300, .text-slate-400, .text-slate-500),
-html[data-theme='light'] main .absolute :is(.text-slate-300, .text-slate-400, .text-slate-500) {
+html[data-theme='light'] main .theme-on-media .absolute :is(.text-slate-300, .text-slate-400, .text-slate-500) {
   color: rgba(226, 232, 240, 0.9) !important;
 }
 
@@ -3336,11 +3336,10 @@ body #root .site-mobile-service-tab {
 
 html[data-theme='light'] body #root .site-mobile-service-tab[data-active='true'],
 body #root .site-mobile-service-tab[data-active='true'] {
-  border-color: rgba(103, 232, 249, 0.68) !important;
-  background: linear-gradient(135deg, #284650 0%, #52616b 100%) !important;
-  box-shadow:
-    inset 4px 0 0 rgba(45, 212, 191, 0.92),
-    0 14px 28px -22px rgba(8, 47, 73, 0.75) !important;
+  border-color: #0d9488 !important;
+  background: #0f766e !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35) !important;
 }
 
 html[data-theme='light'] body #root .site-mobile-service-tab .site-mobile-service-tab-label,
@@ -3359,14 +3358,15 @@ body #root .site-mobile-service-tab .site-mobile-service-tab-count {
 html[data-theme='light'] body #root .site-mobile-service-tab[data-active='true'] .site-mobile-service-tab-label,
 body #root .site-mobile-service-tab[data-active='true'] .site-mobile-service-tab-label {
   color: #ffffff !important;
-  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.62) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
 }
 
 html[data-theme='light'] body #root .site-mobile-service-tab[data-active='true'] .site-mobile-service-tab-count,
 body #root .site-mobile-service-tab[data-active='true'] .site-mobile-service-tab-count {
-  border-color: rgba(207, 250, 254, 0.48) !important;
-  background: rgba(8, 47, 73, 0.58) !important;
-  color: #ecfeff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
 }
 
 /* Site-wide contrast locks for the remaining service/detail examples.
@@ -4974,4 +4974,165 @@ body #root main .home-banner-content {
   .home-banner-laptop {
     display: none;
   }
+}
+
+/* ==========================================================================
+   Comprehensive Light Theme Text & Contrast Overrides
+   ========================================================================== */
+
+/* Stats Dashboard light theme styling */
+html[data-theme='light'] .stats-reach-card {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f1f8f9 100%) !important;
+  box-shadow: 0 20px 60px -30px rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme='light'] .stats-reach-card .stats-reach-kicker {
+  color: #0f766e !important;
+}
+
+html[data-theme='light'] .stats-reach-card .stats-reach-title {
+  color: #0f172a !important;
+}
+
+html[data-theme='light'] .stats-reach-card .stats-reach-desc {
+  color: #334155 !important;
+}
+
+html[data-theme='light'] .stats-reach-metric-box {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme='light'] .stats-reach-metric-box .stats-metric-value {
+  color: #0f766e !important;
+  font-weight: 900 !important;
+}
+
+html[data-theme='light'] .stats-reach-metric-box .stats-metric-label {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme='light'] .stats-map-container {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  background: #f8fafc !important;
+}
+
+html[data-theme='light'] .stats-map-container .stats-map-land-shape {
+  fill: rgba(13, 148, 136, 0.06) !important;
+  stroke: rgba(13, 148, 136, 0.25) !important;
+}
+
+html[data-theme='light'] .stats-map-container .stats-map-water {
+  fill: #f8fafc !important;
+  stroke: rgba(13, 148, 136, 0.18) !important;
+}
+
+html[data-theme='light'] .stats-map-container .stats-map-grid line {
+  stroke: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme='light'] .stats-map-hud {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Satisfaction Gauge & Cards in Stats Dashboard */
+html[data-theme='light'] .stats-gauge-track {
+  stroke: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='light'] .stats-gauge-content .stats-gauge-number {
+  color: #0f172a !important;
+  font-weight: 900 !important;
+}
+
+html[data-theme='light'] .stats-gauge-content .stats-gauge-sub {
+  color: #0f766e !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme='light'] .stats-badge-label-violet {
+  color: #6d28d9 !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme='light'] .stats-badge-icon-violet {
+  background: rgba(139, 92, 246, 0.12) !important;
+  border-color: rgba(139, 92, 246, 0.28) !important;
+  color: #6d28d9 !important;
+}
+
+html[data-theme='light'] .stats-badge-label-amber {
+  color: #b45309 !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme='light'] .stats-badge-icon-amber {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.28) !important;
+  color: #b45309 !important;
+}
+
+html[data-theme='light'] .stats-growth-chart {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='light'] .stats-donut-center {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme='light'] .stats-donut-center .stats-donut-number {
+  color: #0f172a !important;
+  font-weight: 900 !important;
+}
+
+html[data-theme='light'] .stats-donut-center .stats-donut-label {
+  color: #0f766e !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme='light'] .stats-specs-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme='light'] .stats-specs-card .stats-spec-target {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+
+/* Testimonials Page light theme improvements */
+html[data-theme='light'] .testimonials-rating-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 16px 48px -28px rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='light'] .testimonials-progress-track {
+  background: #e2e8f0 !important;
+}
+
+html[data-theme='light'] .testimonials-partner-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 16px 48px -28px rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='light'] .testimonials-marquee-track {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='light'] .testimonials-marquee-text {
+  color: #334155 !important;
+}
+
+html[data-theme='light'] .testimonials-marquee-text span:hover {
+  color: #0f766e !important;
 }

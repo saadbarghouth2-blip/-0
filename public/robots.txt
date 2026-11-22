@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
 Sitemap: https://xn--2gbwk.site/sitemap.xml
 Host: xn--2gbwk.site

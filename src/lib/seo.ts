@@ -272,7 +272,7 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
   '@type': 'Organization',
   '@id': `${SITE_URL}#organization`,
   name: SITE_NAME_AR,
-  alternateName: [SITE_ALTERNATE_NAME, 'نطق.site', 'xn--2gbwk.site'],
+  alternateName: [SITE_ALTERNATE_NAME, 'نطق للبرمجة', 'نطق.site', 'xn--2gbwk.site'],
   url: SITE_URL,
   description: getSiteDescription(lang),
   slogan: lang === 'ar' ? SITE_SLOGAN_AR : SITE_SLOGAN_EN,
@@ -287,18 +287,25 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
   address: {
     '@type': 'PostalAddress',
     addressLocality: ORGANIZATION_INFO.city,
+    addressRegion: 'Cairo Governorate',
     addressCountry: ORGANIZATION_INFO.country,
+    postalCode: '11511',
   },
   areaServed: [
-    'Egypt',
-    'Saudi Arabia',
-    'United Arab Emirates',
-    'Kuwait',
-    'Qatar',
-    'Bahrain',
-    'Oman',
+    { '@type': 'Country', name: 'Egypt' },
+    { '@type': 'Country', name: 'Saudi Arabia' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'Kuwait' },
+    { '@type': 'Country', name: 'Qatar' },
+    { '@type': 'Country', name: 'Bahrain' },
+    { '@type': 'Country', name: 'Oman' },
   ],
   knowsAbout: [
+    'تصميم مواقع',
+    'برمجة مواقع',
+    'شركة برمجة مصر',
+    'تطوير تطبيقات',
+    'متاجر إلكترونية',
     'Web design',
     'Web development',
     'Search engine optimization',
@@ -313,6 +320,92 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
     'Business automation',
     'Website performance and maintenance',
   ],
+  sameAs: [...ORGANIZATION_INFO.sameAs],
+});
+
+export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}#localbusiness`,
+  name: lang === 'ar' ? 'نُطق للبرمجة والتصميم الرقمي' : 'Notaq Digital Agency',
+  alternateName: lang === 'ar' ? ['نطق', 'شركة نطق', 'نطق للبرمجة'] : ['Notaq', 'Notaq Agency'],
+  description:
+    lang === 'ar'
+      ? 'شركة نطق للبرمجة والتصميم الرقمي في القاهرة — تصميم مواقع ومتاجر إلكترونية وتطوير تطبيقات وحلول برمجية للشركات في مصر والخليج.'
+      : 'Notaq digital agency in Cairo — web design, e-commerce, app development, and software solutions for businesses in Egypt and the Gulf.',
+  url: SITE_URL,
+  telephone: ORGANIZATION_INFO.phone,
+  email: ORGANIZATION_INFO.email,
+  image: toAbsoluteUrl(DEFAULT_SEO_IMAGE),
+  logo: toAbsoluteUrl(DEFAULT_BRAND_IMAGE),
+  priceRange: '$$',
+  currenciesAccepted: 'EGP, SAR, AED, USD',
+  paymentAccepted: 'Cash, Bank Transfer, Online Payment',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Cairo',
+    addressLocality: 'Cairo',
+    addressRegion: 'Cairo Governorate',
+    addressCountry: 'EG',
+    postalCode: '11511',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 30.0444,
+    longitude: 31.2357,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Sunday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  serviceArea: [
+    { '@type': 'Country', name: 'Egypt' },
+    { '@type': 'Country', name: 'Saudi Arabia' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'Kuwait' },
+    { '@type': 'Country', name: 'Qatar' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: lang === 'ar' ? 'خدمات نُطق الرقمية' : 'Notaq Digital Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: lang === 'ar' ? 'تصميم وتطوير المواقع' : 'Web Design & Development',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: lang === 'ar' ? 'المتاجر الإلكترونية' : 'E-commerce Solutions',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: lang === 'ar' ? 'تطوير التطبيقات والمنصات' : 'App & Platform Development',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: lang === 'ar' ? 'تحسين محركات البحث SEO' : 'SEO & Digital Marketing',
+        },
+      },
+    ],
+  },
+  parentOrganization: {
+    '@id': `${SITE_URL}#organization`,
+  },
   sameAs: [...ORGANIZATION_INFO.sameAs],
 });
 

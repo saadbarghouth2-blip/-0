@@ -39,7 +39,7 @@ export const SITE_SLOGAN_AR = 'نُطق — نطلق طريقًا قويًا';
 export const SITE_SLOGAN_EN = 'Notaq — Launching a stronger digital path';
 
 export const SITE_DESCRIPTION_AR =
-  'نُطق — نطلق طريقًا قويًا. شركة برمجة وحلول رقمية تخدم شركات مصر والخليج عبر تصميم المواقع والمتاجر الإلكترونية وتطوير المنصات والأنظمة والذكاء الاصطناعي وSEO.';
+  'شركة نطق للبرمجة والتصميم الرقمي — نبني مواقع شركات ومتاجر إلكترونية وتطبيقات ومنصات في مصر والخليج. تصميم احترافي، سرعة عالية، وظهور قوي في محركات البحث.';
 export const SITE_DESCRIPTION_EN =
   'Notaq — launching a stronger digital path through websites, e-commerce, software platforms, AI automation, UX, and SEO for businesses across Egypt and the Gulf.';
 
