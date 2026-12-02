@@ -682,10 +682,12 @@ export const getProjectPageSeo = (
 ): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic ? project.title : project.englishTitle ?? project.title;
+  const category = isArabic ? project.category : project.englishCategory ?? project.category;
+  const englishDescription = project.englishSummary ?? project.englishExcerpt;
   const description = isArabic
     ? project.summary || project.excerpt
-    : project.englishSummary ?? project.englishExcerpt ?? project.summary ?? project.excerpt;
-  const category = isArabic ? project.category : project.englishCategory ?? project.category;
+    : englishDescription ??
+      `${title} is a ${project.englishCategory ?? 'digital'} project by Notaq, designed with a clear visual hierarchy and a focused user journey.`;
   const path = `/projects/${project.slug}`;
   const keywords = [category, ...(project.focus ?? []), ...(project.techStack ?? [])];
 
