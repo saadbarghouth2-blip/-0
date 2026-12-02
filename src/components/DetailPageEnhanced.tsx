@@ -312,7 +312,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="grid md:grid-cols-3 gap-4 p-5 rounded-xl border border-white/10 hover:border-cyan-500/30 transition-colors"
+                  className="surface-card grid gap-3 rounded-xl p-4 transition-colors md:grid-cols-3 md:gap-4 md:p-5"
                 >
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500 mb-2">

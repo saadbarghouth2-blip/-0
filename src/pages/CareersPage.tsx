@@ -151,7 +151,7 @@ const CareersPage = () => {
           <div className="space-y-4">
             {openRoles.map((role) => {
               return (
-                <div key={role.id} className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+                <div key={role.id} className="surface-card rounded-2xl overflow-hidden">
                   
                   {/* Job Accordion Header */}
                   <div className="w-full p-5 text-right flex flex-col sm:flex-row sm:justify-between sm:items-center text-xs font-bold text-white gap-4">
@@ -159,19 +159,18 @@ const CareersPage = () => {
                       <h3 className="font-display text-sm md:text-base text-white">{text(role.titleAr, role.titleEn)}</h3>
                       <div className="flex flex-wrap gap-3 mt-1.5 text-[10px] text-slate-500 font-semibold">
                         <span>{text(role.typeAr, role.typeEn)}</span>
-                        <span>�</span>
+                        <span>•</span>
                         <span className="text-cyan-400">{text(role.experienceAr, role.experienceEn)}</span>
                       </div>
                     </div>
                   </div>
 
                   <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-30px' }}
+                    initial={false}
+                    animate={{ opacity: 1, y: 0 }}
                     className="overflow-hidden"
                   >
-                    <div className="p-5 border-t border-white/5 bg-black/20 space-y-6 text-xs">
+                    <div className="p-4 border-t border-white/10 space-y-5 text-xs sm:p-5">
                           
                           {/* Role Description */}
                           <div>
@@ -181,11 +180,11 @@ const CareersPage = () => {
 
                           {/* Role Requirements Checklist */}
                           <div>
-                            <span className="text-[10px] text-slate-500 font-bold block uppercase tracking-wider mb-3">{text('المتطلبات التقنية اللازمة', 'Requirements & Criteria')}</span>
-                            <div className="space-y-2">
+                            <span className="mb-3 block text-[10px] font-bold uppercase tracking-wider text-slate-500">{text('المتطلبات التقنية اللازمة', 'Requirements & Criteria')}</span>
+                            <div className="mobile-2-cols grid grid-cols-1 gap-2 sm:grid-cols-2">
                               {pickList(role.requirementsAr, role.requirementsEn).map((req, i) => (
-                                <div key={i} className="flex items-center gap-2.5 text-slate-300 text-xs font-body">
-                                  <Check className="h-4 w-4 text-cyan-400 shrink-0" />
+                                <div key={i} className="flex items-center gap-2 rounded-xl border border-teal-600/15 bg-teal-500/[0.04] px-3 py-2 font-body text-xs text-slate-300">
+                                  <Check className="h-4 w-4 shrink-0 text-teal-600 dark:text-cyan-400" />
                                   <span>{req}</span>
                                 </div>
                               ))}
@@ -193,54 +192,54 @@ const CareersPage = () => {
                           </div>
 
                           {/* Built-in job application form */}
-                          <div className="border-t border-white/5 pt-6">
-                            <h4 className="font-display text-sm font-bold text-white mb-4 flex items-center gap-1.5">
-                              <Sparkles className="h-4 w-4 text-cyan-400" />
+                          <div className="border-t border-white/10 pt-5">
+                            <h4 className="mb-4 flex items-center gap-1.5 font-display text-sm font-bold text-white">
+                              <Sparkles className="h-4 w-4 text-teal-600 dark:text-cyan-400" />
                               {text('قدّم طلبك الآن مباشرة', 'Apply For This Position')}
                             </h4>
 
                             {!formSubmitted ? (
-                              <form onSubmit={handleApplySubmit} className="space-y-4 max-w-xl">
-                                <div className="grid sm:grid-cols-2 gap-4">
+                              <form onSubmit={handleApplySubmit} className="max-w-xl space-y-4">
+                                <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
                                   <div>
-                                    <label className="block text-[10px] text-slate-500 font-bold mb-1">{text('الاسم بالكامل', 'Full Name')}</label>
+                                    <label className="mb-1 block text-[10px] font-bold text-slate-500">{text('الاسم بالكامل', 'Full Name')}</label>
                                     <input 
                                       type="text" 
                                       required
                                       value={applicantName}
                                       onChange={(e) => setApplicantName(e.target.value)}
                                       placeholder="أحمد السيد"
-                                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"
+                                      className="w-full rounded-xl border border-slate-300/70 bg-white/90 px-4 py-2.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-black/40 dark:text-white"
                                     />
                                   </div>
                                   <div>
-                                    <label className="block text-[10px] text-slate-500 font-bold mb-1">{text('البريد الإلكتروني', 'Email Address')}</label>
+                                    <label className="mb-1 block text-[10px] font-bold text-slate-500">{text('البريد الإلكتروني', 'Email Address')}</label>
                                     <input 
                                       type="email" 
                                       required
                                       value={applicantEmail}
                                       onChange={(e) => setApplicantEmail(e.target.value)}
                                       placeholder="name@email.com"
-                                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"
+                                      className="w-full rounded-xl border border-slate-300/70 bg-white/90 px-4 py-2.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-black/40 dark:text-white"
                                     />
                                   </div>
                                 </div>
 
                                 <div>
-                                  <label className="block text-[10px] text-slate-500 font-bold mb-1">{text('رابط معرض الأعمال أو GitHub', 'Portfolio/GitHub Link')}</label>
+                                  <label className="mb-1 block text-[10px] font-bold text-slate-500">{text('رابط معرض الأعمال أو GitHub', 'Portfolio/GitHub Link')}</label>
                                   <input 
                                     type="url" 
                                     required
                                     value={portfolioLink}
                                     onChange={(e) => setPortfolioLink(e.target.value)}
                                     placeholder="https://github.com/username"
-                                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"
+                                    className="w-full rounded-xl border border-slate-300/70 bg-white/90 px-4 py-2.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-black/40 dark:text-white"
                                   />
                                 </div>
 
                                 <button 
                                   type="submit"
-                                  className="btn-primary py-2.5 px-5 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 text-black hover:scale-[1.02] shadow-lg"
+                                  className="btn-primary flex items-center justify-center gap-1.5 rounded-xl px-5 py-2.5 text-xs shadow-sm"
                                 >
                                   <Send className="h-3.5 w-3.5" />
                                   {text('أرسل ملف التقديم', 'Submit Application')}

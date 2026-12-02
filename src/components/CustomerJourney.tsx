@@ -85,7 +85,7 @@ export const CustomerJourney: React.FC<CustomerJourneyProps> = ({
                             <h3 className="text-xl font-bold">{text(step.title)}</h3>
                           </div>
                           {step.duration && (
-                            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/50 text-xs text-slate-400">
+                            <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-teal-500/20 bg-teal-500/10 text-xs text-teal-700 dark:bg-slate-900/50 dark:text-slate-300">
                               <Clock size={14} /> {step.duration}
                             </div>
                           )}
@@ -101,7 +101,7 @@ export const CustomerJourney: React.FC<CustomerJourneyProps> = ({
                           <div className="space-y-2">
                             {step.activities.map((activity, j) => (
                               <div key={j} className="flex items-start gap-2 text-sm text-slate-300">
-                                <span className="text-cyan-400 flex-shrink-0">�</span>
+                                <span className="text-teal-600 dark:text-cyan-400 flex-shrink-0">•</span>
                                 <span>{text(activity)}</span>
                               </div>
                             ))}

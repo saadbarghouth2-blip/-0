@@ -292,7 +292,7 @@ const StatsDashboard = () => {
         </motion.div>
 
         {/* Live Counters Stats Grid */}
-        <div className="mobile-2-cols mb-10 grid grid-cols-2 gap-3 md:mb-20 md:gap-5 lg:grid-cols-4">
+        <div className="mobile-2-cols grid grid-cols-2 mb-10 md:mb-24 gap-3 md:gap-6 lg:grid-cols-4">
           {mainStats.map((stat, index) => {
             const Icon = stat.icon;
             return (
@@ -807,11 +807,11 @@ const StatsDashboard = () => {
           </div>
         </div>
 
-        {/* Satisfaction 半圆 Gauge & Quality Badges */}
-        <div className="grid md:grid-cols-3 gap-3 md:gap-6 mb-10 md:mb-24">
+        {/* Satisfaction & Quality Badges */}
+        <div className="mobile-2-cols mb-10 grid grid-cols-2 gap-3 md:mb-24 md:grid-cols-3 md:gap-6">
           
           {/* Customer Satisfaction Half-Circle Gauge */}
-          <div className="rounded-[1.15rem] border border-white/10 bg-white/[0.02] p-4 text-center flex flex-col justify-between items-center backdrop-blur-md md:rounded-[1.8rem] md:p-6">
+          <div className="surface-card flex flex-col items-center justify-between rounded-[1.15rem] p-3.5 text-center md:rounded-[1.8rem] md:p-6">
             <div>
               <span className="text-[10px] text-cyan-400 uppercase tracking-widest font-bold block mb-2">{text('مؤشر تقييم الرضا', 'Satisfaction Index')}</span>
               <h4 className="text-white text-base font-bold mb-4">{text('تقييم رضا العملاء الموثق', 'Verified Client Satisfaction')}</h4>
@@ -846,33 +846,33 @@ const StatsDashboard = () => {
           </div>
 
           {/* Achievement Trophy Badge */}
-          <div className="rounded-[1.15rem] border border-white/10 bg-gradient-to-br from-violet-500/5 via-white/[0.02] to-cyan-500/5 p-4 text-center flex flex-col justify-between items-center backdrop-blur-md md:rounded-[1.8rem] md:p-6">
+          <div className="surface-card flex flex-col items-center justify-between rounded-[1.15rem] p-3.5 text-center md:rounded-[1.8rem] md:p-6">
             <div>
               <span className="stats-badge-label-violet text-[10px] text-violet-400 uppercase tracking-widest font-bold block mb-2">{text('شارة التميز الرقمي', 'Honorary Badge')}</span>
-              <h4 className="text-white text-base font-bold mb-4">{text('أفضل شريك تطوير برمجيات', 'Best Software Partner')}</h4>
+              <h4 className="text-white text-sm font-bold mb-3 sm:text-base sm:mb-4">{text('أفضل شريك تطوير برمجيات', 'Best Software Partner')}</h4>
             </div>
 
-            <div className="stats-badge-icon-violet w-20 h-20 rounded-full bg-violet-500/10 border border-violet-400/20 flex items-center justify-center shadow-lg text-violet-400">
-              <Trophy className="h-10 w-10 animate-bounce-subtle" />
+            <div className="stats-badge-icon-violet w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-violet-500/10 border border-violet-400/20 flex items-center justify-center shadow-lg text-violet-400">
+              <Trophy className="h-8 w-8 sm:h-10 sm:w-10" />
             </div>
 
-            <p className="text-[10px] text-slate-400 mt-4 leading-relaxed max-w-[200px]">
+            <p className="text-[10px] text-slate-400 mt-3 leading-relaxed max-w-[200px] sm:mt-4">
               {text('مصنف كـأحد أفضل مقدمي الحلول الرقمية التفاعلية في مصر لعام 2025.', 'Rated among top interactive digital solution providers in Egypt, 2025.')}
             </p>
           </div>
 
           {/* Global Operations Badge */}
-          <div className="rounded-[1.15rem] border border-white/10 bg-white/[0.02] p-4 text-center flex flex-col justify-between items-center backdrop-blur-md md:rounded-[1.8rem] md:p-6">
+          <div className="surface-card flex flex-col items-center justify-between rounded-[1.15rem] p-3.5 text-center md:rounded-[1.8rem] md:p-6">
             <div>
               <span className="stats-badge-label-amber text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">{text('سرعة العمليات وحجمها', 'Operational Volume')}</span>
-              <h4 className="text-white text-base font-bold mb-4">{text('إجمالي العمليات المنجزة', 'Total Processed Operations')}</h4>
+              <h4 className="text-white text-sm font-bold mb-3 sm:text-base sm:mb-4">{text('إجمالي العمليات المنجزة', 'Total Processed Operations')}</h4>
             </div>
 
-            <div className="stats-badge-icon-amber w-20 h-20 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center shadow-lg text-amber-400">
-              <Globe2 className="h-10 w-10 animate-spin-slow" />
+            <div className="stats-badge-icon-amber w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center shadow-lg text-amber-400">
+              <Globe2 className="h-8 w-8 sm:h-10 sm:w-10" />
             </div>
 
-            <p className="text-[10px] text-slate-400 mt-4 leading-relaxed max-w-[200px]">
+            <p className="text-[10px] text-slate-400 mt-3 leading-relaxed max-w-[200px] sm:mt-4">
               {text('أنظمتنا تدعم وتخدم ملايين البيانات يومياً بمرونة وسرعة استجابة فائقة.', 'Our architectures process millions of operations daily with zero database lag.')}
             </p>
           </div>
@@ -880,18 +880,16 @@ const StatsDashboard = () => {
 
         {/* Detailed Performance Metrics Section */}
         <div>
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-10 text-center">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-8 text-center md:mb-10">
             {text('المواصفات التقنية ومعايير كفاءة الكود', 'Technical Specifications & Quality Standards')}
           </h2>
-          <div className="grid md:grid-cols-3 gap-3 md:gap-6">
+          <div className="mobile-2-cols grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
             {performanceMetrics.map((section, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.15 }}
-                className="stats-specs-card rounded-3xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-md"
+                initial={false}
+                animate={{ opacity: 1, scale: 1 }}
+                className="stats-specs-card surface-card rounded-2xl p-4 sm:rounded-3xl sm:p-6"
               >
                 <h3 className="font-display text-sm font-bold text-cyan-400 border-b border-white/5 pb-4 mb-5 flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-cyan-400" />

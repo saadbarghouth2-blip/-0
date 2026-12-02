@@ -86,29 +86,29 @@ export const SubSectionCard: FC<SubSectionCardProps> = ({
   return (
     <div
       onClick={onClick}
-      className="interactive-card cursor-pointer overflow-hidden rounded-xl border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 transition-all duration-300 hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/20"
+      className="surface-card interactive-card flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-[1.35rem] p-4 transition-all duration-300 sm:rounded-[1.6rem] sm:p-5"
     >
-      <div className={`bg-gradient-to-r ${colors.bg} p-6`}>
-        <div className="flex items-center gap-4">
-          <div className={`rounded-lg p-3 ${colors.text}`}>
-            <Icon className="h-6 w-6" />
+      <div>
+        <div className="mb-3 flex items-center gap-3">
+          <div className={`inline-flex shrink-0 rounded-xl border border-teal-500/20 p-2.5 ${colors.text}`}>
+            <Icon className="h-5 w-5" />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="mb-1 text-xl font-bold text-white">
+            <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-wider text-teal-600 dark:text-cyan-300">
+              {isArabic ? label.ar : label.en}
+            </span>
+            <h3 className="truncate font-display text-sm font-bold text-white sm:text-base">
               {repairMojibake(isArabic ? title.ar : title.en)}
             </h3>
-            <p className="text-sm text-slate-200">{isArabic ? label.ar : label.en}</p>
           </div>
         </div>
-      </div>
-
-      <div className="p-6">
-        <p className="mb-6 line-clamp-2 text-slate-300">
+        <p className="line-clamp-2 text-xs leading-5 text-slate-300 sm:text-sm sm:leading-6">
           {repairMojibake(isArabic ? description.ar : description.en)}
         </p>
-        <div className="flex justify-end text-cyan-400 hover:text-cyan-300" aria-hidden="true">
-          <ArrowRight className="h-4 w-4" />
-        </div>
+      </div>
+
+      <div className="mt-4 flex justify-end border-t border-white/10 pt-2.5 text-teal-600 dark:text-cyan-400" aria-hidden="true">
+        <ArrowRight className="h-4 w-4" />
       </div>
     </div>
   );
@@ -122,12 +122,12 @@ const SectionCards: FC<{
   const isArabic = lang === 'ar';
 
   return (
-    <div className="space-y-12">
-      <div className="mb-12 text-center">
-        <h2 className="text-4xl font-bold text-white">{isArabic ? title.ar : title.en}</h2>
+    <div className="space-y-6 md:space-y-10">
+      <div className="text-center">
+        <h2 className="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">{isArabic ? title.ar : title.en}</h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mobile-2-cols grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
         {pages.map((page) => (
           <SubSectionCard
             key={page.id}
@@ -192,17 +192,17 @@ export const AllSubPagesOverview: FC = () => {
   const [activeSection, setActiveSection] = useState<(typeof sections)[number]['id']>('services');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="sticky top-0 z-40 mx-auto max-w-7xl border-b border-slate-700 bg-slate-900/80 px-6 py-8 backdrop-blur-sm">
-        <div className="flex gap-2 overflow-x-auto pb-4">
+    <div className="relative pb-16 pt-6 md:pb-24 md:pt-8">
+      <div className="section-shell mb-8">
+        <div className="surface-card-strong flex flex-wrap justify-center gap-2 rounded-[1.5rem] p-3 sm:gap-2.5 sm:p-4">
           {sections.map((section) => (
             <button
               key={section.id}
               onClick={() => setActiveSection(section.id)}
-              className={`whitespace-nowrap rounded-lg px-6 py-2 font-semibold transition-all ${
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-all sm:px-6 sm:text-sm ${
                 activeSection === section.id
-                  ? 'bg-cyan-500 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:text-white'
+                  ? 'bg-teal-600 text-white shadow-sm'
+                  : 'surface-card text-slate-400 hover:border-teal-500/40'
               }`}
             >
               {isArabic ? section.labelAr : section.labelEn}
@@ -211,7 +211,7 @@ export const AllSubPagesOverview: FC = () => {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="section-shell">
         {activeSection === 'services' && <ServicesSubPagesComponent />}
         {activeSection === 'projects' && <ProjectsSubPagesComponent />}
         {activeSection === 'blog' && <BlogSubPagesComponent />}

@@ -1187,7 +1187,7 @@ const HomePage = () => {
                   />
                 ))}
               </div>
-              <span className="salla-hero-trust-pill theme-on-media inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#03262f]/85 px-3 py-1 text-[11px] font-bold text-white shadow-lg backdrop-blur-md sm:text-xs">
+              <span className="salla-hero-trust-pill theme-on-media inline-flex max-w-full items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#03262f]/85 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg backdrop-blur-md sm:px-3 sm:text-xs">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
                 <span>{text('منصات ومتاجر حية في السعودية ومصر والخليج', 'Live platforms across KSA, Egypt & GCC')}</span>
               </span>
@@ -1260,40 +1260,40 @@ const HomePage = () => {
         <div className="home-banner-ribbon" aria-hidden="true" />
       </motion.section>
 
-      <section aria-label={text('وصول سريع إلى الأعمال السابقة', 'Quick access to previous work')} className="section-shell relative z-20 -mt-2 pb-3 md:-mt-8 md:pb-6">
-        <div className="home-work-cta mx-auto grid max-w-7xl overflow-hidden rounded-[1.35rem] border border-cyan-300/25 bg-[linear-gradient(120deg,rgba(13,37,48,0.96),rgba(6,9,15,0.97)_55%,rgba(35,20,57,0.94))] shadow-[0_28px_90px_-48px_rgba(45,212,191,0.9)] md:grid-cols-[1fr_auto] md:items-center md:rounded-[2rem]">
-          <div className="flex items-start gap-3 p-4 md:items-center md:gap-5 md:p-6">
-            <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200 md:h-14 md:w-14">
-              <Layers3 className="h-5 w-5 md:h-6 md:w-6" />
+      <section aria-label={text('وصول سريع إلى الأعمال السابقة', 'Quick access to previous work')} className="section-shell relative z-20 -mt-2 pb-2 md:-mt-8 md:pb-6">
+        <div className="home-work-cta mx-auto flex flex-col gap-2.5 overflow-hidden rounded-[1.15rem] border border-cyan-300/25 bg-[linear-gradient(120deg,rgba(13,37,48,0.96),rgba(6,9,15,0.97)_55%,rgba(35,20,57,0.94))] p-3 shadow-[0_24px_70px_-42px_rgba(45,212,191,0.85)] sm:grid sm:max-w-7xl sm:grid-cols-[1fr_auto] sm:items-center sm:p-0 md:rounded-[2rem]">
+          <div className="flex items-center gap-3 sm:p-5 md:gap-5 md:p-6">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200 sm:h-11 sm:w-11 sm:rounded-2xl md:h-14 md:w-14">
+              <Layers3 className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
             </div>
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-cyan-200/80 md:text-xs">
+            <div className="min-w-0">
+              <p className="text-[9.5px] font-black uppercase tracking-[0.16em] text-cyan-200/80 md:text-xs">
                 {text('الدليل قبل القرار', 'Proof before the decision')}
               </p>
-              <h2 className="mt-1.5 font-display text-lg font-black leading-7 text-white md:text-2xl">
+              <h2 className="mt-0.5 font-display text-sm font-black leading-snug text-white sm:mt-1.5 sm:text-lg md:text-2xl">
                 {text('شاهد سابقة أعمالنا والمواقع الحية بنفسك', 'Explore our previous work and live websites')}
               </h2>
-              <p className="mt-1 text-xs leading-6 text-slate-400 md:text-sm">
+              <p className="mt-0.5 hidden text-xs leading-6 text-slate-400 sm:block md:text-sm">
                 {text('مشاريع حقيقية يمكنك فتحها وتجربتها مباشرةً قبل التواصل معنا.', 'Open and experience real projects directly before contacting Notaq.')}
               </p>
             </div>
           </div>
-          <div className="border-t border-white/10 p-3 md:flex md:border-s md:border-t-0 md:p-5">
+          <div className="sm:border-s sm:border-white/10 sm:p-5">
             <Link
-              className="btn-primary inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-center text-xs font-black md:w-auto md:px-6 md:text-sm"
+              className="btn-primary inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl px-4 text-center text-xs font-black sm:min-h-12 md:w-auto md:px-6 md:text-sm"
               onPointerDown={() => void preloadPath(localizePath('/projects'))}
               to={localizePath('/projects')}
             >
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span>{text('أحدث المشاريع', 'Latest projects')}</span>
-              <ArrowUpLeft className="h-4 w-4" />
+              <ArrowUpLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* SALLA-INSPIRED INTERACTIVE SOLUTIONS HUB */}
-      <section aria-label={text('حلول نُطق التفاعلية', 'Interactive Notaq Solutions')} className="section-shell py-6 md:py-12">
+      <section aria-label={text('حلول نُطق التفاعلية', 'Interactive Notaq Solutions')} className="section-shell py-4 md:py-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-4 flex flex-col justify-between gap-3 md:mb-6 md:flex-row md:items-end">
             <div>
@@ -1345,10 +1345,10 @@ const HomePage = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="salla-showcase-card surface-card-strong grid items-center gap-4 overflow-hidden rounded-[1.35rem] border border-white/12 p-3.5 sm:p-5 md:gap-8 md:rounded-[2rem] md:p-8 lg:grid-cols-[1.05fr_0.95fr]"
+              className="salla-showcase-card surface-card-strong grid items-center gap-3 overflow-hidden rounded-[1.2rem] border border-white/12 p-3 sm:p-5 md:gap-8 md:rounded-[2rem] md:p-8 lg:grid-cols-[1.05fr_0.95fr]"
             >
-              {/* Clean 16:10 Framed Preview Image */}
-              <div className="relative overflow-hidden rounded-[1rem] border border-white/15 bg-slate-900 shadow-lg md:rounded-[1.5rem] aspect-[16/10] lg:order-2">
+              {/* Clean 16:9 Framed Preview Image */}
+              <div className="relative aspect-[16/9] max-h-[168px] w-full overflow-hidden rounded-[0.9rem] border border-white/15 bg-slate-900 shadow-lg sm:max-h-none md:aspect-[16/10] md:rounded-[1.5rem] lg:order-2">
                 {activeSallaProject ? (
                   <img
                     alt={text(activeSallaProject.title, activeSallaProject.englishTitle)}

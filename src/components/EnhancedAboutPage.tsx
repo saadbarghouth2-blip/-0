@@ -104,7 +104,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-20"
+          className="mobile-2-cols grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 md:mb-20"
         >
           {stats.map((stat, i) => {
             const IconComponent = stat.icon;
@@ -272,7 +272,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
                     <p className="text-slate-400 text-sm mb-4 line-clamp-2">{text(member.bio)}</p>
                     <div className="flex flex-wrap gap-2">
                       {member.expertise.map((skill, j) => (
-                        <span key={j} className="px-2 py-1 rounded text-xs bg-slate-900/50 text-slate-400">
+                        <span key={j} className="px-2.5 py-1 rounded-full text-xs border border-teal-500/20 bg-teal-500/10 text-teal-800 dark:bg-slate-900/50 dark:text-slate-300">
                           {skill}
                         </span>
                       ))}

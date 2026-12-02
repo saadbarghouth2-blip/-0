@@ -46,42 +46,44 @@ const PricingPage = () => {
 
   return (
     <main className="relative overflow-hidden pt-5 pb-16 md:pt-8 md:pb-28">
-      <div className="pointer-events-none absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,0.18),transparent_34%),linear-gradient(180deg,rgba(5,10,18,0),rgba(5,10,18,0.82))]" />
+      <div className="pointer-events-none absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_42%)]" />
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 md:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-          <span className="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-xs font-bold text-cyan-200">
-            {text('توضيح النطاق', 'Scope clarity')}
+      <section className="section-shell grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-10">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 md:space-y-6">
+          <span className="section-kicker inline-flex items-center gap-2">
+            {text('توضيح النطاق والمسارات', 'Scope clarity')}
           </span>
-          <h1 className="font-display text-4xl font-black leading-tight text-white md:text-6xl">
+          <h1 className="font-display text-[1.85rem] font-black leading-[1.18] text-white sm:text-4xl md:text-5xl lg:text-[3.4rem]">
             {text('ابدأ النقاش بصورة واضحة قبل تنفيذ موقعك', 'Start the project discussion with a clear scope')}
           </h1>
-          <p className="max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
+          <p className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 md:text-lg">
             {text(
               'كل مشروع رقمي يختلف حسب الهدف، حجم المحتوى، مستوى التفاعل، وطريقة تشغيله بعد الإطلاق. لذلك نبدأ بتحديد المتطلبات بوضوح ثم نقترح المسار الأنسب لشركتك.',
               'Every digital project differs by goal, content depth, interaction level, and how it will operate after launch. We begin by defining the requirements clearly, then suggest the right path for your company.'
             )}
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link to={localizePath('/contact/brief')} className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-black">
-              {text('رتب متطلبات مشروعك', 'Organize your project requirements')}
-              <ArrowUpLeft className="h-4 w-4" />
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3">
+            <Link to={localizePath('/contact/brief')} className="btn-primary inline-flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs sm:w-auto sm:px-6 sm:py-3 sm:text-sm">
+              <span className="truncate">{text('رتب متطلبات مشروعك', 'Organize your project requirements')}</span>
+              <ArrowUpLeft className="h-4 w-4 shrink-0" />
             </Link>
-            <Link to={localizePath('/services')} className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">
-              {text('استكشف الخدمات', 'Explore services')}
+            <Link to={localizePath('/services')} className="btn-secondary inline-flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs sm:w-auto sm:px-6 sm:py-3 sm:text-sm">
+              <span className="truncate">{text('استكشف الخدمات', 'Explore services')}</span>
             </Link>
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="rounded-[2rem] border border-white/10 bg-[#07111d]/70 p-4 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl md:p-6">
-          <div className="grid gap-4">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 }} className="surface-card-strong rounded-[1.5rem] p-3.5 sm:rounded-[2rem] sm:p-5 md:p-6">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-1">
             {scopeCards.map((card) => {
               const Icon = card.icon;
               return (
-                <article key={card.titleEn} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-                  <Icon className="mb-5 h-7 w-7 text-cyan-300" />
-                  <h2 className="mb-2 font-display text-lg font-bold text-white">{text(card.titleAr, card.titleEn)}</h2>
-                  <p className="text-sm leading-7 text-slate-400">{text(card.bodyAr, card.bodyEn)}</p>
+                <article key={card.titleEn} className="surface-card interactive-card rounded-2xl p-3.5 sm:rounded-3xl sm:p-5">
+                  <div className="mb-3 inline-flex rounded-xl border border-teal-500/25 bg-teal-500/10 p-2 text-teal-600 dark:text-cyan-300 sm:mb-4">
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+                  <h2 className="mb-1.5 font-display text-sm font-bold text-white sm:mb-2 sm:text-lg">{text(card.titleAr, card.titleEn)}</h2>
+                  <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-7">{text(card.bodyAr, card.bodyEn)}</p>
                 </article>
               );
             })}
@@ -89,15 +91,20 @@ const PricingPage = () => {
         </motion.div>
       </section>
 
-      <section className="mx-auto mt-12 max-w-7xl px-4 md:mt-20 md:px-8">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 md:p-8">
-          <h2 className="mb-6 font-display text-2xl font-bold text-white md:text-3xl">
-            {text('ما الذي نوضحه قبل بدء العمل؟', 'What do we clarify before work starts?')}
-          </h2>
-          <div className="grid gap-3 md:grid-cols-2">
+      <section className="section-shell mt-10 md:mt-16">
+        <div className="surface-card-strong rounded-[1.5rem] p-4 sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 md:mb-6">
+            <div>
+              <span className="section-kicker mb-2 inline-flex">{text('خطوات الإعداد المسبق', 'Kickoff checklist')}</span>
+              <h2 className="font-display text-xl font-bold text-white sm:text-2xl md:text-3xl">
+                {text('ما الذي نوضحه قبل بدء العمل؟', 'What do we clarify before work starts?')}
+              </h2>
+            </div>
+          </div>
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:gap-4">
             {included.map((item) => (
-              <div key={item.en} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-7 text-slate-300">
-                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-cyan-300" />
+              <div key={item.en} className="surface-card flex items-start gap-2.5 rounded-2xl p-3 text-xs leading-5 text-slate-300 sm:gap-3 sm:p-4 sm:text-sm sm:leading-7">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-cyan-300 sm:h-5 sm:w-5" />
                 <span>{text(item.ar, item.en)}</span>
               </div>
             ))}

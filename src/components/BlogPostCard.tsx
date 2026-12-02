@@ -37,7 +37,7 @@ const BlogPostCard = ({ post, variant = 'default' }: BlogPostCardProps) => {
       variants={revealItem}
       transition={revealTransition}
       whileHover={isMobile ? undefined : cardLift}
-      className={`group overflow-hidden rounded-lg md:rounded-[2rem] border border-white/8 bg-white/[0.03] backdrop-blur-sm transition-colors hover:bg-white/[0.05] ${
+      className={`surface-card interactive-card group overflow-hidden rounded-2xl transition-all md:rounded-[1.75rem] ${
         isCompact ? 'h-full' : ''
       }`}
     >
@@ -45,9 +45,9 @@ const BlogPostCard = ({ post, variant = 'default' }: BlogPostCardProps) => {
         className={`overflow-hidden ${
           isCompact
             ? isCompactMobile
-              ? 'aspect-[1.2/1]'
-              : 'aspect-[1.3/1] sm:aspect-[1.45/1]'
-            : 'aspect-[4/3] sm:aspect-video'
+              ? 'aspect-[16/10]'
+              : 'aspect-[1.45/1]'
+            : 'aspect-[16/9] sm:aspect-video'
         }`}
       >
         <img
@@ -124,8 +124,8 @@ const BlogPostCard = ({ post, variant = 'default' }: BlogPostCardProps) => {
         <div className={isCompactMobile ? 'mt-2' : 'mt-3 md:mt-4'}>
           <Link
             to={postPath}
-            className={`inline-flex items-center gap-1.5 font-medium text-cyan-300 transition-colors hover:text-cyan-200 ${
-              isCompactMobile ? 'text-[11px]' : 'text-sm'
+            className={`inline-flex items-center gap-1.5 font-bold text-teal-600 transition-colors hover:text-teal-700 dark:text-cyan-300 dark:hover:text-cyan-200 ${
+              isCompactMobile ? 'text-[11px]' : 'text-xs sm:text-sm'
             }`}
           >
             {isArabic ? 'اقرأ' : 'Read'}

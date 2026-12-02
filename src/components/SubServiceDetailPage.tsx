@@ -34,22 +34,21 @@ export const SubServiceDetailPage: FC<SubServiceDetailPageProps> = ({ service })
   const { pick, text } = useLocalizedCopy();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-3xl" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-16">
-          <div className="mb-6 flex items-start gap-6">
-            <div className="rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 p-4">
-              <service.icon className="h-10 w-10 text-white" />
+    <div className="relative overflow-hidden pb-16 pt-6 md:pb-24 md:pt-10">
+      <div className="section-shell mb-8">
+        <div className="surface-card-strong rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8 md:p-10">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-6">
+            <div className="inline-flex rounded-2xl border border-teal-500/25 bg-teal-500/10 p-3.5 text-teal-600 dark:text-cyan-300">
+              <service.icon className="h-8 w-8 sm:h-10 sm:w-10" />
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="mb-4 text-4xl font-bold text-white md:text-5xl">{pick(service.title)}</h1>
-              <p className="mb-4 text-xl text-slate-300">{pick(service.shortDescription)}</p>
-              <div className="flex flex-wrap gap-3">
-                <button className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 px-6 py-3 font-semibold text-white transition-all hover:from-cyan-600 hover:to-blue-600">
+              <h1 className="mb-3 font-display text-2xl font-black text-white sm:text-4xl md:text-5xl">{pick(service.title)}</h1>
+              <p className="mb-5 text-sm leading-7 text-slate-300 sm:text-lg">{pick(service.shortDescription)}</p>
+              <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+                <button className="btn-primary w-full justify-center px-3 py-2.5 text-xs sm:w-auto sm:px-6 sm:py-3 sm:text-sm">
                   {text('اطلب عرض سعر', 'Request a quote')}
                 </button>
-                <button className="rounded-lg border border-cyan-500 px-6 py-3 font-semibold text-cyan-400 transition-all hover:bg-cyan-500/10">
+                <button className="btn-secondary w-full justify-center px-3 py-2.5 text-xs sm:w-auto sm:px-6 sm:py-3 sm:text-sm">
                   {text('ناقش احتياج شركتك', 'Discuss your company need')}
                 </button>
               </div>
@@ -58,16 +57,16 @@ export const SubServiceDetailPage: FC<SubServiceDetailPageProps> = ({ service })
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 py-8">
-        <div className="mb-12 flex gap-2 overflow-x-auto border-b border-slate-700">
+      <div className="section-shell">
+        <div className="mb-8 flex gap-2 overflow-x-auto border-b border-white/10 pb-2 md:mb-10">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`whitespace-nowrap border-b-2 px-6 py-3 font-semibold transition-all ${
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-all sm:px-5 sm:text-sm ${
                 activeTab === tab.id
-                  ? 'border-cyan-500 text-cyan-400'
-                  : 'border-transparent text-slate-400 hover:text-slate-300'
+                  ? 'bg-teal-600 text-white shadow-sm'
+                  : 'surface-card text-slate-400 hover:border-teal-500/40'
               }`}
             >
               {text(tab.ar, tab.en)}
@@ -76,31 +75,31 @@ export const SubServiceDetailPage: FC<SubServiceDetailPageProps> = ({ service })
         </div>
 
         {activeTab === 'overview' && (
-          <div className="space-y-12">
-            <div>
-              <h2 className="mb-4 text-3xl font-bold text-white">
+          <div className="space-y-10 md:space-y-12">
+            <div className="surface-card rounded-2xl p-5 sm:p-7">
+              <h2 className="mb-3 font-display text-2xl font-bold text-white sm:text-3xl">
                 {text('لماذا هذه الخدمة؟', 'Why this service?')}
               </h2>
-              <p className="text-lg leading-relaxed text-slate-300">{pick(service.longDescription)}</p>
+              <p className="text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">{pick(service.longDescription)}</p>
             </div>
 
             <div>
-              <h2 className="mb-8 text-3xl font-bold text-white">
+              <h2 className="mb-5 font-display text-2xl font-bold text-white sm:mb-7 sm:text-3xl">
                 {text('الفوائد الرئيسية', 'Main benefits')}
               </h2>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="mobile-2-cols grid grid-cols-2 gap-3 md:gap-5">
                 {service.benefits.map((benefit) => (
                   <div
                     key={pick(benefit.title)}
-                    className="rounded-xl border border-slate-700 bg-slate-800 p-6 transition-colors hover:border-cyan-500"
+                    className="surface-card interactive-card rounded-2xl p-4 sm:p-6"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 rounded-lg bg-cyan-500/10 p-3">
-                        <benefit.icon className="h-6 w-6 text-cyan-400" />
+                    <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+                      <div className="shrink-0 rounded-xl border border-teal-500/20 bg-teal-500/10 p-2.5 text-teal-600 dark:text-cyan-400">
+                        <benefit.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                       </div>
                       <div>
-                        <h3 className="mb-2 text-lg font-bold text-white">{pick(benefit.title)}</h3>
-                        <p className="text-slate-400">{pick(benefit.description)}</p>
+                        <h3 className="mb-1.5 font-display text-sm font-bold text-white sm:text-lg">{pick(benefit.title)}</h3>
+                        <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">{pick(benefit.description)}</p>
                       </div>
                     </div>
                   </div>
@@ -109,18 +108,18 @@ export const SubServiceDetailPage: FC<SubServiceDetailPageProps> = ({ service })
             </div>
 
             <div>
-              <h2 className="mb-8 text-3xl font-bold text-white">
+              <h2 className="mb-5 font-display text-2xl font-bold text-white sm:mb-7 sm:text-3xl">
                 {text('المميزات المتقدمة', 'Advanced features')}
               </h2>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="mobile-2-cols grid grid-cols-2 gap-3 md:gap-5">
                 {service.features.map((feature) => (
-                  <div key={pick(feature.title)} className="flex gap-4">
-                    <div className="h-fit flex-shrink-0 rounded-lg bg-cyan-500/10 p-3">
-                      <feature.icon className="h-6 w-6 text-cyan-400" />
+                  <div key={pick(feature.title)} className="surface-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:gap-4 sm:p-5">
+                    <div className="h-fit w-fit shrink-0 rounded-xl border border-teal-500/20 bg-teal-500/10 p-2.5 text-teal-600 dark:text-cyan-400">
+                      <feature.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
                     <div>
-                      <h3 className="mb-2 text-lg font-bold text-white">{pick(feature.title)}</h3>
-                      <p className="text-slate-400">{pick(feature.description)}</p>
+                      <h3 className="mb-1.5 font-display text-sm font-bold text-white sm:text-lg">{pick(feature.title)}</h3>
+                      <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">{pick(feature.description)}</p>
                     </div>
                   </div>
                 ))}
@@ -128,14 +127,14 @@ export const SubServiceDetailPage: FC<SubServiceDetailPageProps> = ({ service })
             </div>
 
             <div>
-              <h2 className="mb-8 text-3xl font-bold text-white">
+              <h2 className="mb-5 font-display text-2xl font-bold text-white sm:mb-6 sm:text-3xl">
                 {text('التقنيات المستخدمة', 'Technologies used')}
               </h2>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 {service.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-cyan-400 transition-colors hover:border-cyan-500"
+                    className="surface-card rounded-full px-4 py-2 text-xs font-bold text-teal-700 dark:text-cyan-400 sm:text-sm"
                   >
                     {tech}
                   </span>
@@ -199,24 +198,24 @@ const CaseStudyCard: FC<{ caseStudy: SubServiceCase }> = ({ caseStudy }) => {
   const { pick, text } = useLocalizedCopy();
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-800 transition-colors hover:border-cyan-500">
-      <div className="p-8">
-        <h3 className="mb-2 text-2xl font-bold text-white">{pick(caseStudy.title)}</h3>
-        <p className="mb-6 text-slate-400">{pick(caseStudy.description)}</p>
+    <div className="surface-card overflow-hidden rounded-2xl">
+      <div className="p-5 sm:p-8">
+        <h3 className="mb-2 font-display text-xl font-bold text-white sm:text-2xl">{pick(caseStudy.title)}</h3>
+        <p className="mb-6 text-sm text-slate-400">{pick(caseStudy.description)}</p>
 
-        <div className="mb-8 grid grid-cols-3 gap-4">
+        <div className="mb-6 grid grid-cols-3 gap-3 sm:mb-8 sm:gap-4">
           {caseStudy.results.map((result) => (
-            <div key={`${result.metric}-${result.value}`} className="text-center">
-              <div className="mb-2 inline-block rounded-lg bg-cyan-500/10 p-2">
-                <result.icon className="h-5 w-5 text-cyan-400" />
+            <div key={`${result.metric}-${result.value}`} className="rounded-xl border border-teal-500/15 bg-teal-500/[0.04] p-2.5 text-center sm:p-3">
+              <div className="mb-1.5 inline-block rounded-lg bg-teal-500/10 p-2">
+                <result.icon className="h-4 w-4 text-teal-600 dark:text-cyan-400 sm:h-5 sm:w-5" />
               </div>
-              <div className="text-lg font-bold text-cyan-400">{result.value}</div>
-              <div className="text-xs text-slate-400">{repairMojibake(result.metric)}</div>
+              <div className="text-base font-bold text-teal-600 dark:text-cyan-400 sm:text-lg">{result.value}</div>
+              <div className="text-[11px] text-slate-400 sm:text-xs">{repairMojibake(result.metric)}</div>
             </div>
           ))}
         </div>
 
-        <div className="border-t border-slate-700 pt-6">
+        <div className="border-t border-white/10 pt-5">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <p className="mb-1 text-xs text-slate-400">{text('العميل', 'Client')}</p>
@@ -238,20 +237,20 @@ const TeamMemberCard: FC<{ member: SubServiceDetail['team'][number] }> = ({ memb
   const { pick, text } = useLocalizedCopy();
 
   return (
-    <div className="rounded-xl border border-slate-700 bg-slate-800 p-6">
-      <h3 className="mb-2 text-lg font-bold text-white">{member.name}</h3>
-      <p className="mb-4 font-semibold text-cyan-400">{pick(member.role)}</p>
+    <div className="surface-card rounded-2xl p-5 sm:p-6">
+      <h3 className="mb-2 font-display text-lg font-bold text-white">{member.name}</h3>
+      <p className="mb-4 font-semibold text-teal-600 dark:text-cyan-400">{pick(member.role)}</p>
       <div className="mb-4">
         <p className="mb-2 text-xs text-slate-400">{text('التخصصات:', 'Expertise:')}</p>
         <div className="flex flex-wrap gap-2">
           {member.expertise.map((skill) => (
-            <span key={skill} className="rounded bg-cyan-500/10 px-2 py-1 text-xs text-cyan-400">
+            <span key={skill} className="rounded-full bg-teal-500/10 px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-cyan-400">
               {skill}
             </span>
           ))}
         </div>
       </div>
-      <div className="border-t border-slate-700 pt-4">
+      <div className="border-t border-white/10 pt-4">
         <p className="text-sm text-slate-300">
           {text(
             `${member.yearsOfExperience} سنوات خبرة - ${member.certifications.length} شهادات`,
@@ -268,32 +267,32 @@ const PricingTierCard: FC<{ tier: SubServiceDetail['pricingTiers'][number] }> = 
 
   return (
     <div
-      className={`overflow-hidden rounded-xl transition-all ${
+      className={`overflow-hidden rounded-2xl transition-all ${
         tier.isPopular
-          ? 'scale-105 border border-cyan-500 bg-gradient-to-b from-cyan-500/20 to-blue-500/20 ring-2 ring-cyan-500'
-          : 'border border-slate-700 bg-slate-800'
+          ? 'surface-card-strong border-2 border-teal-500/60 shadow-lg'
+          : 'surface-card'
       }`}
     >
-      <div className="p-8">
+      <div className="p-6 sm:p-8">
         {tier.isPopular && (
-          <div className="mb-4 inline-block rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 px-3 py-1 text-sm font-bold text-white">
+          <div className="mb-4 inline-block rounded-full bg-teal-600 px-3 py-1 text-xs font-bold text-white sm:text-sm">
             {text('الخطة الموصى بها', 'Recommended plan')}
           </div>
         )}
-        <h3 className="mb-2 text-2xl font-bold text-white">{tier.name}</h3>
-        <p className="mb-6 text-sm text-slate-400">{tier.description}</p>
-        <div className="mb-8">
-          <span className="text-4xl font-bold text-cyan-400">{tier.price}</span>
+        <h3 className="mb-2 font-display text-xl font-bold text-white sm:text-2xl">{tier.name}</h3>
+        <p className="mb-5 text-sm text-slate-400">{tier.description}</p>
+        <div className="mb-6">
+          <span className="text-3xl font-black text-teal-600 dark:text-cyan-400 sm:text-4xl">{tier.price}</span>
         </div>
-        <ul className="mb-8 space-y-3">
+        <ul className="mb-6 space-y-3">
           {tier.features.map((feature) => (
-            <li key={feature.name} className="flex items-center gap-2 text-slate-300">
+            <li key={feature.name} className="flex items-center gap-2 text-sm text-slate-300">
               {feature.included ? (
-                <Check className="h-5 w-5 text-cyan-400" />
+                <Check className="h-4 w-4 shrink-0 text-teal-600 dark:text-cyan-400 sm:h-5 sm:w-5" />
               ) : (
-                <X className="h-5 w-5 text-slate-600" />
+                <X className="h-4 w-4 shrink-0 text-slate-500 sm:h-5 sm:w-5" />
               )}
-              <span className={feature.included ? '' : 'text-slate-600 line-through'}>{feature.name}</span>
+              <span className={feature.included ? '' : 'text-slate-500 line-through'}>{feature.name}</span>
             </li>
           ))}
         </ul>
@@ -304,11 +303,11 @@ const PricingTierCard: FC<{ tier: SubServiceDetail['pricingTiers'][number] }> = 
 
 const FAQItem: FC<{ question: string; answer: string }> = ({ question, answer }) => {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-800 transition-colors hover:border-cyan-500">
-      <div className="flex w-full items-center justify-between p-6">
-        <span className="text-right text-lg font-semibold text-white">{question}</span>
+    <div className="surface-card overflow-hidden rounded-2xl transition-colors">
+      <div className="flex w-full items-center justify-between p-5 sm:p-6">
+        <span className="text-right font-display text-base font-bold text-white sm:text-lg">{question}</span>
       </div>
-      <div className="border-t border-slate-700 px-6 pb-6 text-slate-300">{answer}</div>
+      <div className="border-t border-white/10 px-5 py-4 text-sm text-slate-300 sm:px-6">{answer}</div>
     </div>
   );
 };

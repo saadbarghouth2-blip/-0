@@ -334,20 +334,20 @@ const Gallery = () => {
           <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-4">
             {text('تصفية بالوسوم الذكية', 'Filter by smart tags')}
           </span>
-          <div className="flex flex-wrap gap-2.5 justify-center max-w-3xl mx-auto">
+          <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-2 sm:gap-2.5">
             {categories.map((cat) => (
               <motion.button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className={`px-5 py-2.5 rounded-full font-semibold text-xs md:text-sm transition-all flex items-center gap-2 ${
+                className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all md:px-5 md:py-2.5 md:text-sm ${
                   selectedCategory === cat
-                    ? 'bg-gradient-to-r from-cyan-500 to-teal-400 text-[#06090f] shadow-[0_0_20px_rgba(45,212,191,0.4)] font-bold'
-                    : 'bg-white/[0.02] border border-white/10 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                    ? 'border-teal-600 bg-teal-600 font-bold text-white shadow-sm'
+                    : 'surface-card text-slate-400 hover:border-teal-500/40'
                 }`}
               >
-                <Tag className="h-3.5 w-3.5 opacity-60" />
+                <Tag className="h-3.5 w-3.5 opacity-70" />
                 {text(categoriesAr[cat] || cat, cat)}
               </motion.button>
             ))}
@@ -355,21 +355,20 @@ const Gallery = () => {
         </div>
 
         {/* Masonry-Style Interactive Gallery Grid */}
-        <div className="columns-2 md:columns-2 lg:columns-3 gap-2 md:gap-4 space-y-2.5 md:space-y-5 mb-16 md:mb-20">
+        <div className="columns-2 gap-2.5 space-y-2.5 md:columns-2 md:gap-4 md:space-y-4 lg:columns-3 mb-16 md:mb-20">
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item, idx) => (
               <motion.div
                 key={item.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ delay: idx * 0.05 }}
+                exit={{ opacity: 0, scale: 0.95 }}
                 className="break-inside-avoid"
               >
                 <TiltCard
                   onClick={() => setSelectedItemIndex(idx)}
-                  className="group relative overflow-hidden rounded-3xl cursor-pointer border border-white/10 bg-[#06090f] shadow-lg flex flex-col"
+                  className="surface-card interactive-card group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl sm:rounded-3xl"
                 >
                   {/* Thumbnail Wrapper */}
                   <div className={`relative overflow-hidden w-full ${

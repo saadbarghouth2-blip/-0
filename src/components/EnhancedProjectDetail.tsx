@@ -116,7 +116,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-20"
+          className="mobile-2-cols grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 md:mb-20"
         >
           {metrics.map((metric, i) => {
             const IconComponent = metric.icon;
@@ -221,7 +221,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
                       <p className="text-slate-400 mb-4">{text(phase.description)}</p>
                       <div className="flex flex-wrap gap-2">
                         {phase.deliverables.map((item, j) => (
-                          <span key={j} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/50 text-sm text-slate-300">
+                          <span key={j} className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-500/20 bg-teal-500/10 text-xs sm:text-sm font-semibold text-teal-800 dark:bg-slate-900/50 dark:text-slate-300">
                             <CheckCircle size={14} /> {text(item)}
                           </span>
                         ))}
@@ -321,7 +321,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
             <h3 className="text-xl font-semibold mb-4">{isArabic ? 'التقنيات المستخدمة' : 'Tech Stack'}</h3>
             <div className="flex flex-wrap gap-3">
               {techStack.map((tech, i) => (
-                <span key={i} className="px-4 py-2 rounded-lg bg-slate-900/60 text-slate-300 text-sm border border-slate-700">
+                <span key={i} className="surface-card px-4 py-1.5 rounded-full text-teal-700 dark:text-slate-300 text-xs sm:text-sm font-semibold">
                   {tech}
                 </span>
               ))}

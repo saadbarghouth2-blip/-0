@@ -53,7 +53,7 @@ const EnhancedAboutPageComponent = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="mobile-2-cols grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
             {[
               {
                 title: { ar: 'تطوير الويب', en: 'Web Development' },

@@ -134,7 +134,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
                       {point.metrics.map((metric, j) => {
                         const MetricIcon = metric.icon;
                         return (
-                          <div key={j} className="p-3 rounded-lg bg-slate-900/50">
+                          <div key={j} className="p-3 rounded-xl border border-teal-500/15 bg-teal-500/[0.05] dark:bg-slate-900/50">
                             <div className="flex items-center gap-2 mb-1">
                               <MetricIcon className="text-cyan-400" size={16} />
                               <p className="text-xs text-slate-400">{text(metric.label)}</p>
@@ -148,7 +148,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
 
                   {/* Benefits */}
                   {point.benefits && (
-                    <div className="space-y-2 p-4 rounded-lg bg-slate-900/30 border border-slate-800">
+                    <div className="space-y-2 p-4 rounded-xl border border-teal-500/15 bg-teal-500/[0.04] dark:bg-slate-900/30 dark:border-slate-800">
                       {point.benefits.map((benefit, j) => (
                         <div key={j} className="flex items-start gap-3 text-sm">
                           <ArrowUpRight className="text-green-400 flex-shrink-0 mt-0.5" size={14} />

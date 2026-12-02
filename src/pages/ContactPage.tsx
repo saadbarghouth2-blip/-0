@@ -592,9 +592,9 @@ const ContactPage = () => {
               <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 md:text-xl md:leading-9">
                 {content.heroDescription}
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mobile-2-cols mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
                 <a
-                  className="btn-primary inline-flex items-center justify-center gap-2"
+                  className="btn-primary inline-flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs sm:w-auto sm:px-5 sm:py-3 sm:text-sm"
                   href={whatsappUrl}
                   onClick={() =>
                     trackEvent('whatsapp_click', {
@@ -605,11 +605,11 @@ const ContactPage = () => {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  {content.whatsappLabel}
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{content.whatsappLabel}</span>
                 </a>
                 <a
-                  className="btn-secondary inline-flex items-center justify-center gap-2"
+                  className="btn-secondary inline-flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs sm:w-auto sm:px-5 sm:py-3 sm:text-sm"
                   href={`tel:${portfolioProfile.phoneHref}`}
                   onClick={() =>
                     trackEvent('phone_click', {
@@ -619,8 +619,8 @@ const ContactPage = () => {
                     })
                   }
                 >
-                  <Phone className="h-4 w-4" />
-                  <span dir="ltr">{portfolioProfile.phone}</span>
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span className="truncate" dir="ltr">{portfolioProfile.phone}</span>
                 </a>
               </div>
             </motion.div>
@@ -630,7 +630,7 @@ const ContactPage = () => {
               animate={isMobile ? undefined : { opacity: 1, scale: 1, y: 0 }}
               transition={{ delay: 0.12, duration: 0.45, ease: 'easeOut' }}
               whileHover={isMobile ? undefined : { y: -6, scale: 1.01 }}
-              className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#06090f]/70 p-4 shadow-[0_26px_80px_-48px_rgba(0,0,0,0.9)] backdrop-blur-2xl md:rounded-[2.2rem] md:p-6"
+              className="surface-card-strong relative overflow-hidden rounded-[1.5rem] p-4 md:rounded-[2.2rem] md:p-6"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,0.16),transparent_36%)]" />
               <div className="relative z-10">
@@ -684,7 +684,7 @@ const ContactPage = () => {
               {content.promiseTitle}
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
             {contactPromises.map((item, index) => (
               <motion.div
                 key={item.titleEn}
@@ -808,11 +808,11 @@ const ContactPage = () => {
               <input type="hidden" name="pages_needed" value={formState.pages_needed.join(', ')} />
               <input type="hidden" name="pages_needed_label" value={optionLabels(pageNeedOptions, formState.pages_needed, isArabic)} />
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <label className="space-y-2">
                   <span className="text-sm text-slate-300">{content.nameLabel}</span>
                   <input
-                    className="w-full rounded-2xl border border-white/10 bg-[#06090f]/45 px-4 py-3 text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:bg-[#06090f]/72 focus:shadow-[0_0_0_4px_rgba(45,212,191,0.08)]"
+                    className="w-full rounded-2xl border border-slate-300/70 bg-white/95 px-4 py-3 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-teal-600 focus:shadow-[0_0_0_4px_rgba(13,148,136,0.12)] dark:border-white/10 dark:bg-[#06090f]/45 dark:text-white dark:placeholder:text-slate-500"
                     name="name"
                     onChange={handleChange}
                     placeholder={isArabic ? 'الاسم الكامل' : 'Full name'}
@@ -824,7 +824,7 @@ const ContactPage = () => {
                 <label className="space-y-2">
                   <span className="text-sm text-slate-300">{content.emailLabel}</span>
                   <input
-                    className="w-full rounded-2xl border border-white/10 bg-[#06090f]/45 px-4 py-3 text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:bg-[#06090f]/72 focus:shadow-[0_0_0_4px_rgba(45,212,191,0.08)]"
+                    className="w-full rounded-2xl border border-slate-300/70 bg-white/95 px-4 py-3 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-teal-600 focus:shadow-[0_0_0_4px_rgba(13,148,136,0.12)] dark:border-white/10 dark:bg-[#06090f]/45 dark:text-white dark:placeholder:text-slate-500"
                     name="email"
                     onChange={handleChange}
                     placeholder={isArabic ? 'name@company.com' : 'name@company.com'}
@@ -835,11 +835,11 @@ const ContactPage = () => {
                 </label>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2">
                 <label className="space-y-2">
                   <span className="text-sm text-slate-300">{content.phoneLabel}</span>
                   <input
-                    className="w-full rounded-2xl border border-white/10 bg-[#06090f]/45 px-4 py-3 text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:bg-[#06090f]/72 focus:shadow-[0_0_0_4px_rgba(45,212,191,0.08)]"
+                    className="w-full rounded-2xl border border-slate-300/70 bg-white/95 px-4 py-3 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-teal-600 focus:shadow-[0_0_0_4px_rgba(13,148,136,0.12)] dark:border-white/10 dark:bg-[#06090f]/45 dark:text-white dark:placeholder:text-slate-500"
                     name="phone_or_whatsapp"
                     onChange={handleChange}
                     placeholder={isArabic ? '+20...' : '+20...'}
@@ -851,7 +851,7 @@ const ContactPage = () => {
                 <label className="space-y-2">
                   <span className="text-sm text-slate-300">{content.companyLabel}</span>
                   <input
-                    className="w-full rounded-2xl border border-white/10 bg-[#06090f]/45 px-4 py-3 text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:bg-[#06090f]/72 focus:shadow-[0_0_0_4px_rgba(45,212,191,0.08)]"
+                    className="w-full rounded-2xl border border-slate-300/70 bg-white/95 px-4 py-3 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-teal-600 focus:shadow-[0_0_0_4px_rgba(13,148,136,0.12)] dark:border-white/10 dark:bg-[#06090f]/45 dark:text-white dark:placeholder:text-slate-500"
                     name="company"
                     onChange={handleChange}
                     placeholder={isArabic ? 'اسم الشركة أو البراند' : 'Company or brand name'}
@@ -906,15 +906,15 @@ const ContactPage = () => {
                 <legend className="text-sm text-slate-300">
                   {isArabic ? 'الصفحات أو الأقسام المطلوبة' : 'Needed pages or sections'}
                 </legend>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="mobile-2-cols grid grid-cols-2 gap-2">
                   {pageNeedOptions.map((item) => (
                     <label
                       key={item.key}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#06090f]/35 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-cyan-400/30 hover:bg-cyan-400/5"
+                      className="flex items-center gap-2.5 rounded-2xl border border-slate-300/60 bg-white/80 px-3 py-2.5 text-xs text-slate-800 transition-colors hover:border-teal-500/40 dark:border-white/10 dark:bg-[#06090f]/35 dark:text-slate-200 sm:gap-3 sm:px-4 sm:py-3 sm:text-sm"
                     >
                       <input
                         checked={formState.pages_needed.includes(item.key)}
-                        className="h-4 w-4 accent-cyan-300"
+                        className="h-4 w-4 accent-teal-600 dark:accent-cyan-300"
                         name="page_need"
                         onChange={handlePageNeedChange}
                         type="checkbox"
@@ -929,7 +929,7 @@ const ContactPage = () => {
               <label className="space-y-2">
                 <span className="text-sm text-slate-300">{content.detailsLabel}</span>
                 <textarea
-                  className="min-h-[150px] w-full rounded-2xl border border-white/10 bg-[#06090f]/45 px-4 py-3 text-white outline-none transition-all placeholder:text-slate-500 focus:border-cyan-400/50 focus:bg-[#06090f]/72 focus:shadow-[0_0_0_4px_rgba(45,212,191,0.08)]"
+                  className="min-h-[150px] w-full rounded-2xl border border-slate-300/70 bg-white/95 px-4 py-3 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-teal-600 focus:shadow-[0_0_0_4px_rgba(13,148,136,0.12)] dark:border-white/10 dark:bg-[#06090f]/45 dark:text-white dark:placeholder:text-slate-500"
                   name="details"
                   onChange={handleChange}
                   placeholder={
@@ -1014,7 +1014,7 @@ const ContactPage = () => {
           <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
             {content.statsKicker}
           </p>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
             {socialProofStats.map((item, index) => (
               <motion.div
                 key={item.labelEn}

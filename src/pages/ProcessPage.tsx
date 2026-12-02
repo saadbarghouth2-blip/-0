@@ -78,32 +78,30 @@ const ProcessPage = () => {
   usePageMetadata(getPageSeoByPath('/process', lang));
 
   return (
-    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
-      {/* Background */}
+    <div className="relative pt-5 pb-14 md:pt-8 md:pb-24">
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-cyan-600/10 blur-[200px] rounded-full animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-violet-600/10 blur-[200px] rounded-full" />
+        <div className="mobile-ornament absolute right-0 top-0 h-1/2 w-1/3 rounded-full bg-teal-500/10 blur-[180px]" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
+      <div className="section-shell">
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-16 text-center md:mb-24"
+          className="mb-10 text-center md:mb-16"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 mb-6">
-            <ClipboardCheck className="h-5 w-5 text-cyan-400" />
+          <div className="section-kicker mx-auto mb-4 inline-flex items-center gap-2">
+            <ClipboardCheck className="h-4 w-4 text-teal-600 dark:text-cyan-300" />
             {text('خطوات العمل وسير التسليم بنطق', 'Our Process & Execution Roadmap')}
           </div>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-6">
+          <h1 className="mb-4 font-display text-[1.85rem] font-black leading-[1.18] text-white sm:text-4xl md:mb-6 md:text-5xl">
             {text('سير عمل برمجي', 'Clean programming cycle')} <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400">
+            <span className="bg-gradient-to-r from-teal-600 via-cyan-600 to-emerald-600 bg-clip-text text-transparent dark:from-cyan-400 dark:via-blue-400 dark:to-teal-300">
               {text('من الفكرة البريف وحتى التشغيل', 'from brief preparation to server launch')}
             </span>
           </h1>
-          <p className="text-slate-400 text-base md:text-xl max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-sm leading-7 text-slate-400 sm:text-base md:text-xl">
             {text(
               'عملية واضحة ومكشوفة تمنحك الأمان في التوقيت والتحقق من جودة الكود والتصاميم في كل خطوة.',
               'A transparent, milestone-driven workflow ensuring timely deliveries, validated design mockups, and clean software.'
@@ -112,10 +110,10 @@ const ProcessPage = () => {
         </motion.div>
 
         {/* Step-by-Step Interactive Timeline Flowchart */}
-        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 items-start mb-24">
+        <div className="mb-14 grid items-start gap-6 lg:mb-20 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           
-          {/* Left: Interactive Vertical Steps Selector */}
-          <div className="space-y-4">
+          {/* Left: Interactive Steps Selector */}
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 lg:grid-cols-1 lg:gap-3">
             {processSteps.map((item, idx) => {
               const isActive = activeStepIndex === idx;
               return (
@@ -123,27 +121,27 @@ const ProcessPage = () => {
                   key={idx}
                   onClick={() => setActiveStepIndex(idx)}
                   className={cn(
-                    "w-full p-5 rounded-2xl border text-right transition-all flex items-center gap-4 relative overflow-hidden bg-white/[0.01]",
+                    "surface-card flex w-full items-center gap-2.5 rounded-2xl p-3 text-right transition-all sm:gap-3.5 sm:p-4 relative overflow-hidden",
                     isActive 
-                      ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_20px_rgba(45,212,191,0.15)]" 
-                      : "border-white/5 text-slate-400 hover:border-white/20 hover:text-white"
+                      ? "salla-sector-tab active border-teal-600 bg-teal-600/10 shadow-md"
+                      : "hover:border-teal-500/40"
                   )}
                 >
                   {/* Step Number Circle */}
                   <span className={cn(
-                    "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 border",
-                    isActive ? "bg-cyan-400 text-black border-cyan-400" : "bg-white/5 border-white/10 text-slate-300"
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-bold sm:h-8 sm:w-8 sm:text-sm",
+                    isActive ? "border-teal-600 bg-teal-600 text-white" : "border-teal-600/20 bg-teal-500/10 text-teal-700 dark:text-cyan-300"
                   )}>
                     0{item.step}
                   </span>
 
-                  <div className="flex-grow">
-                    <h3 className={cn("font-display text-sm font-bold", isActive ? "text-white" : "text-slate-300")}>
+                  <div className="min-w-0 flex-grow">
+                    <h3 className="truncate font-display text-xs font-bold text-white sm:text-sm">
                       {text(item.titleAr, item.titleEn)}
                     </h3>
-                    <p className="text-[10px] text-slate-500 mt-1 font-semibold flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {text(item.durationAr, item.durationEn)}
+                    <p className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+                      <Calendar className="h-3 w-3 shrink-0" />
+                      <span className="truncate">{text(item.durationAr, item.durationEn)}</span>
                     </p>
                   </div>
 
@@ -157,54 +155,54 @@ const ProcessPage = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeStepIndex}
-              initial={{ opacity: 0, x: isArabic ? -20 : 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: isArabic ? 20 : -20 }}
-              className="rounded-[2rem] border border-white/10 bg-white/[0.02] p-6 md:p-8 backdrop-blur-md space-y-6"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="surface-card-strong space-y-5 rounded-[1.5rem] p-4 sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <div>
-                <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest block mb-1">
+                <span className="section-kicker mb-2 inline-flex">
                   {text(`المرحلة 0${processSteps[activeStepIndex].step}`, `Phase 0${processSteps[activeStepIndex].step}`)}
                 </span>
-                <h2 className="font-display text-2xl font-bold text-white mb-4">
+                <h2 className="mb-2 font-display text-xl font-bold text-white sm:text-2xl">
                   {text(processSteps[activeStepIndex].titleAr, processSteps[activeStepIndex].titleEn)}
                 </h2>
-                <p className="text-xs md:text-sm leading-relaxed text-slate-400 font-body">
+                <p className="font-body text-xs leading-relaxed text-slate-400 sm:text-sm sm:leading-7">
                   {text(processSteps[activeStepIndex].descriptionAr, processSteps[activeStepIndex].descriptionEn)}
                 </p>
               </div>
 
               {/* Progress and Timeline metrics */}
-              <div className="grid sm:grid-cols-2 gap-4 border-y border-white/5 py-5 text-xs">
+              <div className="mobile-2-cols grid grid-cols-2 gap-3 border-y border-white/10 py-4 text-xs">
                 <div>
-                  <span className="text-slate-500 block mb-1">{text('الجدول الزمني للمرحلة:', 'Estimated Duration:')}</span>
-                  <span className="text-white font-bold flex items-center gap-1">
-                    <Calendar className="h-4 w-4 text-cyan-400" />
+                  <span className="mb-1 block text-slate-500">{text('الجدول الزمني للمرحلة:', 'Estimated Duration:')}</span>
+                  <span className="flex items-center gap-1 font-bold text-white">
+                    <Calendar className="h-4 w-4 text-teal-600 dark:text-cyan-400" />
                     {text(processSteps[activeStepIndex].durationAr, processSteps[activeStepIndex].durationEn)}
                   </span>
                 </div>
                 
-                {/* Client Involvement Ring (Simulated) */}
+                {/* Client Involvement Ring */}
                 <div>
-                  <span className="text-slate-500 block mb-1">{text('مشاركة وتواجد العميل:', 'Client Involvement:')}</span>
+                  <span className="mb-1 block text-slate-500">{text('مشاركة وتواجد العميل:', 'Client Involvement:')}</span>
                   <div className="flex items-center gap-2">
-                    <div className="h-2 flex-grow max-w-[120px] bg-white/10 rounded-full overflow-hidden">
-                      <div className="h-full bg-cyan-400 rounded-full" style={{ width: `${processSteps[activeStepIndex].clientInvolvement}%` }} />
+                    <div className="h-2 max-w-[120px] flex-grow overflow-hidden rounded-full bg-teal-950/15 dark:bg-white/10">
+                      <div className="h-full rounded-full bg-teal-600 dark:bg-cyan-400" style={{ width: `${processSteps[activeStepIndex].clientInvolvement}%` }} />
                     </div>
-                    <span className="text-white font-bold">{processSteps[activeStepIndex].clientInvolvement}%</span>
+                    <span className="font-bold text-white">{processSteps[activeStepIndex].clientInvolvement}%</span>
                   </div>
                 </div>
               </div>
 
               {/* Deliverables Checklist */}
               <div>
-                <span className="text-xs font-bold text-cyan-400 uppercase tracking-widest block mb-3">
+                <span className="mb-2.5 block text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">
                   {text('المخرجات المتوقع استلامها:', 'Expected Deliverables:')}
                 </span>
-                <div className="space-y-2">
+                <div className="mobile-2-cols grid grid-cols-2 gap-2">
                   {pickList(processSteps[activeStepIndex].deliverablesAr, processSteps[activeStepIndex].deliverablesEn).map((del, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                    <div key={idx} className="flex items-center gap-2 rounded-xl border border-teal-600/15 bg-teal-500/[0.04] px-2.5 py-2 text-xs text-slate-300">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600 dark:bg-cyan-400" />
                       <span>{del}</span>
                     </div>
                   ))}
@@ -212,11 +210,11 @@ const ProcessPage = () => {
               </div>
 
               {/* Tools We Use */}
-              <div className="border-t border-white/5 pt-5">
-                <span className="text-[10px] text-slate-500 uppercase tracking-widest block mb-2">{text('الأدوات ومحيط العمل المستخدم:', 'Software & Tools Used:')}</span>
+              <div className="border-t border-white/10 pt-4">
+                <span className="mb-2 block text-[10px] font-semibold uppercase tracking-widest text-slate-500">{text('الأدوات ومحيط العمل المستخدم:', 'Software & Tools Used:')}</span>
                 <div className="flex flex-wrap gap-1.5">
                   {processSteps[activeStepIndex].tools.map((tool) => (
-                    <span key={tool} className="bg-white/5 border border-white/15 px-2.5 py-1 rounded text-slate-300 font-semibold text-[10px]">
+                    <span key={tool} className="rounded-full border border-teal-600/20 bg-teal-500/[0.06] px-2.5 py-1 text-[10px] font-semibold text-slate-300">
                       {tool}
                     </span>
                   ))}
@@ -229,18 +227,20 @@ const ProcessPage = () => {
         </div>
 
         {/* Action Call Section */}
-        <div className="rounded-[2.2rem] border border-cyan-400/20 bg-gradient-to-r from-cyan-500/5 via-white/[0.02] to-violet-500/5 p-6 md:p-8 text-center backdrop-blur-md">
-          <Code className="h-8 w-8 text-cyan-400 mx-auto mb-4 animate-pulse-glow" />
-          <h3 className="font-display text-lg md:text-xl font-bold text-white mb-2">
+        <div className="surface-card-strong rounded-[1.5rem] p-5 text-center sm:rounded-[2.2rem] sm:p-8">
+          <div className="mx-auto mb-3 inline-flex rounded-2xl border border-teal-500/25 bg-teal-500/10 p-3 text-teal-600 dark:text-cyan-300">
+            <Code className="h-7 w-7" />
+          </div>
+          <h3 className="mb-2 font-display text-lg font-bold text-white md:text-xl">
             {text('جاهز للبدء وصياغة ملف متطلبات مشروعك؟', 'Ready to plan your custom brief?')}
           </h3>
-          <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-lg mx-auto mb-6">
+          <p className="mx-auto mb-5 max-w-lg text-xs leading-relaxed text-slate-400 md:text-sm">
             {text('استخدم معالج البريف التفاعلي لدينا لترتيب متطلباتك، لنقوم بمناقشتها فور إرسالها معنا.', 'Leverage our interactive brief builder tool to structure and clarify your platform needs.')}
           </p>
 
           <Link 
             to={localizePath('/contact/brief')}
-            className="btn-primary inline-flex items-center gap-1.5 text-xs text-black font-bold animate-bounce-subtle"
+            className="btn-primary inline-flex items-center gap-1.5 text-xs sm:text-sm"
           >
             {text('افتح معالج البريف التفاعلي', 'Open Brief Builder Wizard')}
             <ArrowUpLeft className="h-4 w-4" />

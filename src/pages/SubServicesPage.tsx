@@ -27,7 +27,7 @@ const SubServicesPage: FC = () => {
         <div>
           <button
             onClick={() => setSelectedService(null)}
-            className="fixed top-24 right-6 z-50 flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-slate-300 transition-colors hover:border-cyan-500 hover:text-cyan-400"
+            className="btn-secondary fixed right-4 top-20 z-50 flex items-center gap-2 rounded-full px-4 py-2 text-xs shadow-lg md:right-6 md:top-24"
           >
             <ArrowRight className="h-4 w-4" />
             {text('العودة للخدمات', 'Back to services')}
@@ -52,46 +52,48 @@ const SubServicesPage: FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-3xl" />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-20">
-          <div className="text-center">
-            <h1 className="mb-6 text-5xl font-bold text-white md:text-6xl">
-              {text('خدمات نُطق المتخصصة', 'Notaq specialized services')}
-            </h1>
-            <p className="mx-auto mb-8 max-w-3xl text-xl text-slate-300">
-              {text(
-                'اختر المسار الأقرب لاحتياج شركتك واستعرض تفاصيله من مكان واحد.',
-                'Choose the track closest to your company need and review its details in one place.',
-              )}
-            </p>
+    <div className="relative overflow-hidden pb-16 pt-6 md:pb-24 md:pt-10">
+      <div className="pointer-events-none absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_42%)]" />
 
-            <div className="mx-auto max-w-2xl">
-              <div className="relative">
-                <Search className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder={text('ابحث عن خدمة...', 'Search for a service...')}
-                  value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 py-3 pl-4 pr-12 text-white transition-colors placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none"
-                />
-              </div>
+      <div className="section-shell mb-8 md:mb-12">
+        <div className="surface-card-strong mx-auto max-w-4xl rounded-[1.6rem] p-5 text-center md:rounded-[2.2rem] md:p-10">
+          <span className="section-kicker mx-auto mb-3 inline-flex">
+            {text('كتالوج الحلول التفصيلية', 'Specialized modules')}
+          </span>
+          <h1 className="mb-3 font-display text-[1.8rem] font-black leading-tight text-white sm:text-4xl md:mb-5 md:text-5xl">
+            {text('خدمات نُطق المتخصصة', 'Notaq specialized services')}
+          </h1>
+          <p className="mx-auto mb-6 max-w-2xl text-sm leading-7 text-slate-300 md:mb-8 md:text-lg">
+            {text(
+              'اختر المسار الأقرب لاحتياج شركتك واستعرض تفاصيله من مكان واحد.',
+              'Choose the track closest to your company need and review its details in one place.',
+            )}
+          </p>
+
+          <div className="mx-auto max-w-xl">
+            <div className="relative">
+              <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                placeholder={text('ابحث عن خدمة...', 'Search for a service...')}
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                className="w-full rounded-full border border-slate-300/70 bg-white/90 py-3 pl-4 pr-11 text-sm text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-[#08131f] dark:text-white"
+              />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="section-shell">
         {filteredServices.length > 0 ? (
           <SubServicesList services={filteredServices} onViewDetails={setSelectedService} />
         ) : (
-          <div className="py-12 text-center">
-            <p className="text-xl text-slate-400">{text('لم نجد خدمات تطابق بحثك', 'No services match your search')}</p>
+          <div className="surface-card mx-auto max-w-md rounded-2xl p-8 text-center">
+            <p className="text-base text-slate-400">{text('لم نجد خدمات تطابق بحثك', 'No services match your search')}</p>
             <button
               onClick={() => setSearchQuery('')}
-              className="mt-4 rounded-lg border border-cyan-500 bg-cyan-500/10 px-6 py-2 text-cyan-400 transition-colors hover:bg-cyan-500/20"
+              className="btn-primary mt-4 text-xs"
             >
               {text('إعادة تعيين البحث', 'Reset search')}
             </button>

@@ -105,17 +105,17 @@ const ContactBriefPage = () => {
             </div>
 
             {/* Real-time Summary Card */}
-            <div className="rounded-[1.8rem] border border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-transparent p-5 backdrop-blur-md">
-              <h3 className="font-display text-xs font-bold uppercase tracking-widest text-cyan-300 mb-4 flex items-center gap-1.5">
+            <div className="surface-card-strong rounded-[1.5rem] p-5 md:rounded-[1.8rem]">
+              <h3 className="mb-4 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-cyan-300">
                 <ClipboardList className="h-4 w-4" />
                 {text('ملخص البريف الحالي', 'Live Brief Summary')}
               </h3>
 
               <div className="space-y-4 text-xs">
                 {/* Selected Type */}
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-white/10 pb-2">
                   <span className="text-slate-500">{text('نوع المشروع:', 'Project Type:')}</span>
-                  <span className="text-white font-bold">
+                  <span className="font-bold text-white">
                     {projectType 
                       ? (isArabic ? PROJECT_TYPES.find(p => p.id === projectType)?.labelAr : PROJECT_TYPES.find(p => p.id === projectType)?.labelEn)
                       : text('لم يُحدد بعد', 'Not selected yet')}
@@ -123,9 +123,9 @@ const ContactBriefPage = () => {
                 </div>
 
                 {/* Selected Timeline */}
-                <div className="flex justify-between border-b border-white/5 pb-2">
+                <div className="flex justify-between border-b border-white/10 pb-2">
                   <span className="text-slate-500">{text('الجدول الزمني:', 'Timeline:')}</span>
-                  <span className="text-white font-bold">
+                  <span className="font-bold text-white">
                     {timeline 
                       ? (isArabic ? TIMELINES.find(t => t.id === timeline)?.labelAr : TIMELINES.find(t => t.id === timeline)?.labelEn)
                       : text('لم يُحدد بعد', 'Not selected yet')}
@@ -134,20 +134,20 @@ const ContactBriefPage = () => {
 
                 {/* Selected Features */}
                 <div>
-                  <span className="text-slate-500 block mb-2">{text('الميزات المطلوبة:', 'Requested Features:')}</span>
+                  <span className="mb-2 block text-slate-500">{text('الميزات المطلوبة:', 'Requested Features:')}</span>
                   {selectedFeatures.length > 0 ? (
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {selectedFeatures.map(feat => {
                         const found = CHECKLIST_OPTIONS.find(c => c.id === feat);
                         return (
-                          <span key={feat} className="bg-white/[0.04] border border-white/5 px-2 py-0.5 rounded text-[10px] text-slate-300">
+                          <span key={feat} className="rounded-full border border-teal-500/20 bg-teal-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-slate-200">
                             {found ? (isArabic ? found.labelAr : found.labelEn) : feat}
                           </span>
                         );
                       })}
                     </div>
                   ) : (
-                    <span className="text-slate-600 block">{text('لم تُحدد ميزات', 'None selected')}</span>
+                    <span className="block text-slate-500">{text('لم تُحدد ميزات', 'None selected')}</span>
                   )}
                 </div>
               </div>
@@ -155,17 +155,17 @@ const ContactBriefPage = () => {
           </div>
 
           {/* Right Column: Interactive Step Wizard */}
-          <div className="rounded-[1.8rem] border border-white/10 bg-white/[0.02] p-6 md:p-8 backdrop-blur-md">
+          <div className="surface-card-strong rounded-[1.5rem] p-5 sm:rounded-[1.8rem] md:p-8">
             
             {/* Step Progress Tracker */}
-            <div className="mb-8">
-              <div className="flex justify-between items-center text-xs font-semibold text-slate-500 mb-2">
+            <div className="mb-7 md:mb-8">
+              <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-500">
                 <span>{text(`الخطوة ${currentStep} من 4`, `Step ${currentStep} of 4`)}</span>
-                <span className="text-cyan-400 font-bold">{Math.round(progressPercentage)}%</span>
+                <span className="font-bold text-teal-600 dark:text-cyan-400">{Math.round(progressPercentage)}%</span>
               </div>
-              <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-teal-950/10 dark:bg-white/10">
                 <motion.div 
-                  className="h-full bg-gradient-to-r from-cyan-400 to-violet-400"
+                  className="h-full bg-gradient-to-r from-teal-600 to-emerald-500 dark:from-cyan-400 dark:to-teal-400"
                   animate={{ width: `${progressPercentage}%` }}
                   transition={{ duration: 0.3 }}
                 />
@@ -173,22 +173,22 @@ const ContactBriefPage = () => {
             </div>
 
             {/* Active Wizard Step Panel */}
-            <div className="min-h-[280px] mb-8">
+            <div className="min-h-[260px] mb-8">
               <AnimatePresence mode="wait">
                 
                 {/* Step 1: Project Type Selection */}
                 {currentStep === 1 && (
                   <motion.div
                     key="step1"
-                    initial={{ opacity: 0, x: isArabic ? -20 : 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: isArabic ? 20 : -20 }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
                     className="space-y-4"
                   >
-                    <h3 className="font-display text-lg md:text-xl font-bold text-white mb-2">
+                    <h3 className="mb-2 font-display text-lg font-bold text-white md:text-xl">
                       {text('ما هو نوع المشروع الأساسي الذي ترغب في بنائه؟', 'What is the main type of project you want to build?')}
                     </h3>
-                    <div className="grid sm:grid-cols-2 gap-3.5">
+                    <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:gap-3.5">
                       {PROJECT_TYPES.map(proj => {
                         const Icon = proj.icon;
                         const isSelected = projectType === proj.id;
@@ -196,18 +196,18 @@ const ContactBriefPage = () => {
                           <button
                             key={proj.id}
                             onClick={() => setProjectType(proj.id)}
-                            className={`brief-choice p-4 text-right rounded-2xl border transition-all flex flex-col justify-between items-start gap-4 ${
+                            className={`brief-choice flex flex-col items-start justify-between gap-3 rounded-2xl border p-3.5 text-right transition-all sm:gap-4 sm:p-4 ${
                               isSelected 
-                                ? 'bg-cyan-500/10 border-cyan-400 shadow-[0_0_20px_rgba(45,212,191,0.2)]'
-                                : 'bg-[#06090f]/40 border-white/10 hover:border-cyan-400/40'
+                                ? 'bg-cyan-500/10 border-teal-500 shadow-sm'
+                                : 'border-white/10 bg-[#06090f]/40 hover:border-teal-500/40'
                             }`}
                           >
-                            <div className={`p-2.5 rounded-xl border ${isSelected ? 'bg-cyan-400 text-black border-cyan-400' : 'bg-white/5 border-white/10 text-cyan-300'}`}>
-                              <Icon className="h-5 w-5" />
+                            <div className={`rounded-xl border p-2 sm:p-2.5 ${isSelected ? 'border-teal-600 bg-teal-600 text-white' : 'border-teal-500/20 bg-teal-500/10 text-teal-600 dark:text-cyan-300'}`}>
+                              <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                             </div>
                             <div>
-                              <h4 className="font-display text-sm font-bold text-white mb-1.5">{isArabic ? proj.labelAr : proj.labelEn}</h4>
-                              <p className="text-xs text-slate-400 leading-relaxed">{isArabic ? proj.descAr : proj.descEn}</p>
+                              <h4 className="mb-1 font-display text-xs font-bold text-white sm:mb-1.5 sm:text-sm">{isArabic ? proj.labelAr : proj.labelEn}</h4>
+                              <p className="text-[11px] leading-relaxed text-slate-400 sm:text-xs">{isArabic ? proj.descAr : proj.descEn}</p>
                             </div>
                           </button>
                         );
@@ -264,21 +264,21 @@ const ContactBriefPage = () => {
                       {text('هل يحتاج المشروع أي من الميزات التالية؟', 'Does your project require any of these features?')}
                     </h3>
 
-                    <div className="grid sm:grid-cols-2 gap-3">
+                    <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:gap-3">
                       {CHECKLIST_OPTIONS.map(c => {
                         const isSelected = selectedFeatures.includes(c.id);
                         return (
                           <button
                             key={c.id}
                             onClick={() => toggleFeature(c.id)}
-                            className={`brief-choice p-3.5 rounded-xl border text-right transition-all flex items-center gap-3 ${
+                            className={`brief-choice flex items-center gap-2.5 rounded-xl border p-3 text-right transition-all sm:gap-3 sm:p-3.5 ${
                               isSelected 
-                                ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300' 
-                                : 'bg-[#06090f]/40 border-white/10 hover:border-cyan-400/40 text-slate-300'
+                                ? 'bg-cyan-500/10 border-teal-500 text-teal-800 dark:text-cyan-300'
+                                : 'border-white/10 bg-[#06090f]/40 text-slate-300 hover:border-teal-500/40'
                             }`}
                           >
-                            <ListChecks className={`h-5 w-5 shrink-0 ${isSelected ? 'text-cyan-400' : 'text-slate-600'}`} />
-                            <span className="text-xs font-semibold leading-relaxed">{isArabic ? c.labelAr : c.labelEn}</span>
+                            <ListChecks className={`h-4 w-4 shrink-0 sm:h-5 sm:w-5 ${isSelected ? 'text-teal-600 dark:text-cyan-400' : 'text-slate-500'}`} />
+                            <span className="text-[11px] font-semibold leading-snug sm:text-xs sm:leading-relaxed">{isArabic ? c.labelAr : c.labelEn}</span>
                           </button>
                         );
                       })}
@@ -308,7 +308,7 @@ const ContactBriefPage = () => {
                           value={clientInfo.name}
                           onChange={(e) => setClientInfo(prev => ({ ...prev, name: e.target.value }))}
                           placeholder={text('أحمد السيد', 'e.g. John Doe')}
-                          className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+                          className="w-full rounded-xl border border-slate-300/70 bg-white/95 px-4 py-3 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-black/40 dark:text-white"
                         />
                       </div>
 
@@ -320,7 +320,7 @@ const ContactBriefPage = () => {
                           value={clientInfo.email}
                           onChange={(e) => setClientInfo(prev => ({ ...prev, email: e.target.value }))}
                           placeholder="client@company.com"
-                          className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+                          className="w-full rounded-xl border border-slate-300/70 bg-white/95 px-4 py-3 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-black/40 dark:text-white"
                         />
                       </div>
 
@@ -332,7 +332,7 @@ const ContactBriefPage = () => {
                           onChange={(e) => setClientInfo(prev => ({ ...prev, note: e.target.value }))}
                           placeholder={text('تحدث معنا عن أهداف شركتك...', 'Briefly explain your primary goals...')}
                           rows={3}
-                          className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 resize-none"
+                          className="w-full resize-none rounded-xl border border-slate-300/70 bg-white/95 px-4 py-3 text-sm text-slate-900 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-black/40 dark:text-white"
                         />
                       </div>
                     </div>
@@ -342,14 +342,14 @@ const ContactBriefPage = () => {
             </div>
 
             {/* Form Action Controls */}
-            <div className="flex justify-between items-center border-t border-white/5 pt-6">
+            <div className="flex items-center justify-between border-t border-white/10 pt-6">
               <button
                 onClick={handleBack}
                 disabled={currentStep === 1}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold border transition-colors flex items-center gap-1.5 ${
+                className={`btn-secondary flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs ${
                   currentStep === 1 
-                    ? 'border-transparent text-slate-600 cursor-not-allowed' 
-                    : 'border-white/10 text-white hover:bg-white/5'
+                    ? 'cursor-not-allowed opacity-45'
+                    : ''
                 }`}
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -360,10 +360,10 @@ const ContactBriefPage = () => {
                 <button
                   onClick={handleNext}
                   disabled={currentStep === 1 && !projectType}
-                  className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  className={`btn-primary flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs ${
                     currentStep === 1 && !projectType 
-                      ? 'bg-slate-800 text-slate-600 cursor-not-allowed' 
-                      : 'bg-white text-black hover:bg-cyan-400 hover:scale-[1.02] shadow-lg'
+                      ? 'cursor-not-allowed opacity-45'
+                      : ''
                   }`}
                 >
                   {text('التالي', 'Next')}
@@ -373,10 +373,10 @@ const ContactBriefPage = () => {
                 <button
                   onClick={handleFinalSubmit}
                   disabled={!clientInfo.name || !clientInfo.email}
-                  className={`px-6 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                  className={`btn-primary flex items-center gap-2 rounded-xl px-6 py-3 text-xs ${
                     !clientInfo.name || !clientInfo.email 
-                      ? 'bg-slate-800 text-slate-600 cursor-not-allowed' 
-                      : 'bg-gradient-to-r from-cyan-400 to-teal-400 text-black hover:scale-[1.03] shadow-[0_0_20px_rgba(45,212,191,0.3)]'
+                      ? 'cursor-not-allowed opacity-45'
+                      : ''
                   }`}
                 >
                   <Send className="h-4 w-4" />

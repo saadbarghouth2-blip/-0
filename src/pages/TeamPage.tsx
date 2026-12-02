@@ -74,18 +74,18 @@ const TeamMemberCard = ({ member, isArabic }: { member: typeof teamMembers[0]; i
   const text = (arabic: string, english: string) => clientFacingText(isArabic ? arabic : english, isArabic ? 'ar' : 'en');
 
   return (
-    <div className="perspective-1000 h-[285px] w-full relative sm:h-[360px]">
+    <div className="perspective-1000 relative h-[285px] w-full sm:h-[360px]">
       <motion.div
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6, ease: 'easeInOut' }}
         className="w-full h-full transform-style-3d relative"
       >
         {/* Front Side: General profile info */}
-        <div className="team-member-card absolute inset-0 backface-hidden flex h-full w-full flex-col justify-between rounded-[1.15rem] border border-white/10 bg-[#06090f]/75 p-4 shadow-xl sm:rounded-3xl sm:p-6">
-          <div className="flex justify-between items-start">
+        <div className="team-member-card absolute inset-0 backface-hidden flex h-full w-full flex-col justify-between rounded-[1.15rem] border border-white/10 bg-[#06090f]/75 p-3 shadow-xl sm:rounded-3xl sm:p-6">
+          <div className="flex justify-between items-start gap-1">
             {/* Avatar Circle with initials */}
             <div className={cn(
-              "w-12 h-12 rounded-2xl bg-gradient-to-br flex items-center justify-center font-black text-lg text-white shadow-lg sm:h-14 sm:w-14 sm:text-xl",
+              "flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br text-sm font-black text-white shadow-lg sm:h-14 sm:w-14 sm:rounded-2xl sm:text-xl",
               member.color
             )}>
               {member.avatar}
@@ -93,27 +93,27 @@ const TeamMemberCard = ({ member, isArabic }: { member: typeof teamMembers[0]; i
 
             <button 
               onClick={() => setIsFlipped(true)}
-              className="text-[9px] text-cyan-400 font-bold bg-cyan-500/10 border border-cyan-500/20 px-2 py-1 rounded-full flex items-center gap-1 hover:bg-cyan-500/20 sm:px-3 sm:py-1.5 sm:text-[10px]"
+              className="flex items-center gap-1 rounded-full border border-teal-500/25 bg-teal-500/10 px-2 py-1 text-[9px] font-bold text-teal-700 hover:bg-teal-500/20 dark:text-cyan-300 sm:px-3 sm:py-1.5 sm:text-[10px]"
             >
               <RefreshCw className="h-3 w-3" />
               {text('استعراض المهارات', 'Show Skills')}
             </button>
           </div>
 
-          <div className="space-y-1.5 mt-3 sm:mt-4 sm:space-y-2">
-            <h3 className="font-display text-lg font-bold text-white">
+          <div className="mt-2 space-y-1 sm:mt-4 sm:space-y-2">
+            <h3 className="font-display text-sm font-bold text-white sm:text-lg">
               {text(member.nameAr, member.nameEn)}
             </h3>
-            <p className="text-xs text-slate-400 font-medium">
+            <p className="text-[11px] font-medium text-slate-400 sm:text-xs">
               {text(member.roleAr, member.roleEn)}
             </p>
-            <p className="text-[11px] text-slate-500 leading-relaxed font-body">
+            <p className="line-clamp-3 font-body text-[10px] leading-4 text-slate-500 sm:line-clamp-none sm:text-[11px] sm:leading-relaxed">
               {text(member.bioAr, member.bioEn)}
             </p>
           </div>
 
           {/* Social connections */}
-          <div className="border-t border-white/5 pt-3 flex gap-3 text-slate-500 text-xs sm:pt-4">
+          <div className="flex gap-3 border-t border-white/10 pt-2.5 text-[11px] text-slate-500 sm:pt-4 sm:text-xs">
             <a href="#" className="hover:text-cyan-400 transition-colors flex items-center gap-1">
               <Linkedin className="h-3.5 w-3.5" />
               <span>LinkedIn</span>
@@ -261,15 +261,15 @@ const TeamPage = () => {
         </div>
 
         {/* Members Grid layout */}
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 mb-10 sm:mb-20">
+        <div className="mobile-2-cols mb-10 grid grid-cols-2 gap-2.5 sm:mb-20 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredMembers.map((member) => (
               <motion.div
                 key={member.id}
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 className="w-full"
               >
                 <TeamMemberCard member={member} isArabic={isArabic} />
@@ -279,18 +279,20 @@ const TeamPage = () => {
         </div>
 
         {/* Join our team CTA */}
-        <div className="team-cta rounded-[1.25rem] border border-cyan-400/20 bg-gradient-to-r from-cyan-500/5 via-white/[0.02] to-violet-500/5 p-4 text-center backdrop-blur-md sm:rounded-[2.2rem] sm:p-6 md:p-10">
-          <Star className="h-8 w-8 text-cyan-400 mx-auto mb-4 animate-pulse-glow" />
-          <h3 className="font-display text-xl md:text-2xl font-bold text-white mb-2">
+        <div className="team-cta surface-card-strong rounded-[1.25rem] p-4 text-center sm:rounded-[2.2rem] sm:p-6 md:p-10">
+          <div className="mx-auto mb-3 inline-flex rounded-2xl border border-teal-500/25 bg-teal-500/10 p-3 text-teal-600 dark:text-cyan-300">
+            <Star className="h-7 w-7" />
+          </div>
+          <h3 className="mb-2 font-display text-xl font-bold text-white md:text-2xl">
             {text('تريد الانضمام لفريق نطق؟', 'Want to build with Notaq?')}
           </h3>
-          <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-lg mx-auto mb-6">
+          <p className="mx-auto mb-6 max-w-lg text-xs leading-relaxed text-slate-400 md:text-sm">
             {text('نبحث دائماً عن مصممين برمجيات ومطوري فرونت إند من الشغوفين بكتابة كود نظيف وتجارب ويب هادئة وبسيطة.', 'We are always looking for passionate engineers and UX designers who care about software metrics and clean layouts.')}
           </p>
 
           <Link 
             to={localizePath('/careers')}
-            className="btn-primary inline-flex items-center gap-1.5 text-xs text-black font-bold"
+            className="btn-primary inline-flex items-center gap-1.5 text-xs sm:text-sm"
           >
             {text('استكشف الفرص الوظيفية المتاحة', 'Browse Careers & Open Positions')}
           </Link>

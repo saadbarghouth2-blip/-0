@@ -1478,14 +1478,54 @@ html[data-theme='light'] .site-dropdown-divider {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
-    border-radius: 1rem;
-    border-color: rgba(255, 255, 255, 0.13);
-    background: rgba(7, 17, 29, 0.96);
-    padding: 0.38rem;
-    padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
-    box-shadow: 0 34px 90px -48px rgba(0, 0, 0, 0.98);
+    border-radius: 1.15rem;
+    border: 1px solid rgba(13, 148, 136, 0.16);
+    background: #ffffff;
+    padding: 0.55rem;
+    padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    box-shadow: 0 24px 60px -24px rgba(11, 37, 48, 0.25);
     scrollbar-width: thin;
     scrollbar-color: rgba(45, 212, 191, 0.34) rgba(255, 255, 255, 0.06);
+  }
+
+  html:not([data-theme='light']) .site-mobile-menu-panel {
+    border-color: rgba(255, 255, 255, 0.13);
+    background: rgba(7, 17, 29, 0.96);
+    box-shadow: 0 34px 90px -48px rgba(0, 0, 0, 0.98);
+  }
+
+  html[data-theme='light'] .site-mobile-menu-backdrop {
+    background: rgba(244, 251, 249, 0.96) !important;
+    border-top-color: rgba(13, 148, 136, 0.14) !important;
+  }
+
+  html[data-theme='light'] .site-mobile-nav-group {
+    border-color: rgba(13, 148, 136, 0.16) !important;
+    background: #f8fcfb !important;
+  }
+
+  html[data-theme='light'] .site-mobile-nav-trigger {
+    color: #0b2530 !important;
+  }
+
+  html[data-theme='light'] .site-mobile-nav-trigger svg {
+    color: #0f766e !important;
+  }
+
+  html[data-theme='light'] .site-mobile-quick-link {
+    background: #ecfdf5 !important;
+    border-color: rgba(13, 148, 136, 0.25) !important;
+    color: #0f766e !important;
+  }
+
+  html[data-theme='light'] .site-mobile-nav-link {
+    background: #ffffff !important;
+    border-color: rgba(13, 148, 136, 0.18) !important;
+    color: #0b2530 !important;
+  }
+
+  html[data-theme='light'] .site-mobile-nav-link span {
+    color: #0b2530 !important;
   }
 
   .site-mobile-menu-panel::-webkit-scrollbar {
@@ -1584,17 +1624,19 @@ html[data-theme='light'] .site-dropdown-divider {
   }
 
   .site-mobile-menu-actions {
-    position: sticky;
-    bottom: 0;
+    position: relative;
     z-index: 2;
-    margin-top: 0.1rem;
-    border-radius: 0.85rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 0.35rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(13, 148, 136, 0.16);
+    background: #f4fbf9;
+    padding: 0.45rem;
+    box-shadow: none;
+  }
+
+  html:not([data-theme='light']) .site-mobile-menu-actions {
+    border-color: rgba(255, 255, 255, 0.08);
     background: rgba(7, 17, 29, 0.94);
-    padding: 0.35rem;
-    box-shadow: 0 -18px 34px -30px rgba(0, 0, 0, 0.95);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
   }
 
   .site-mobile-menu-actions .btn-primary,
@@ -3238,6 +3280,73 @@ select option {
 
 html[data-theme='light'] :is(input, textarea, select) {
   color: #0e1d30;
+}
+
+html[data-theme='light'] .contrast-select > label {
+  color: #334155;
+}
+
+html[data-theme='light'] .contrast-select-trigger {
+  background: #ffffff !important;
+  border-color: rgba(15, 118, 110, 0.24) !important;
+  color: #0b2530 !important;
+}
+
+html[data-theme='light'] .contrast-select-trigger:hover,
+html[data-theme='light'] .contrast-select-trigger:focus-visible {
+  background: #f0fdfa !important;
+  border-color: #0d9488 !important;
+}
+
+html[data-theme='light'] .contrast-select-menu {
+  background: #ffffff !important;
+  border-color: rgba(13, 148, 136, 0.35) !important;
+  box-shadow: 0 22px 60px -15px rgba(15, 23, 42, 0.2) !important;
+}
+
+html[data-theme='light'] .contrast-select-option {
+  color: #0f172a !important;
+}
+
+html[data-theme='light'] .contrast-select-option:hover,
+html[data-theme='light'] .contrast-select-option:focus-visible {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+
+html[data-theme='light'] .contrast-select-option:has(.bg-cyan-300) {
+  background: #e6faf5 !important;
+  color: #0f766e !important;
+}
+
+html[data-theme='light'] .brief-choice {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 118, 110, 0.18) !important;
+  color: #0b2530 !important;
+}
+
+html[data-theme='light'] .brief-choice :is(h1, h2, h3, h4, span) {
+  color: #0b2530 !important;
+}
+
+html[data-theme='light'] .brief-choice p,
+html[data-theme='light'] .brief-choice .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme='light'] .brief-choice:hover {
+  border-color: rgba(13, 148, 136, 0.45) !important;
+  background-color: #f4fbf9 !important;
+}
+
+html[data-theme='light'] .brief-choice.bg-cyan-500\/10 {
+  background-color: #e6faf5 !important;
+  border-color: #0d9488 !important;
+  color: #0f766e !important;
+}
+
+html[data-theme='light'] .brief-choice.bg-cyan-500\/10 :is(h4, span, svg) {
+  color: #0f766e !important;
 }
 
 html[data-theme='light'] select option {
@@ -5201,10 +5310,7 @@ html[dir='ltr'] .home-banner-ribbon {
   }
 
   .home-banner-ribbon {
-    bottom: -1.25rem;
-    width: 56%;
-    height: 3.5rem;
-    border-top-width: 0.65rem;
+    display: none;
   }
 }
 
@@ -5682,4 +5788,99 @@ html[data-theme='light'] main .salla-hero-trust-pill {
 .salla-hero-trust-pill span,
 html[data-theme='light'] main .salla-hero-trust-pill span {
   color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Zid & Salla Vibrancy + Compact Mobile Card Rhythm (Site-Wide)
+   ========================================================================== */
+html[data-theme='light'] .home-marquee {
+  background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 50%, #eff6ff 100%) !important;
+  border-color: rgba(13, 148, 136, 0.16) !important;
+}
+
+html[data-theme='light'] .salla-sector-tab.is-active {
+  background: linear-gradient(135deg, #0d9488 0%, #059669 100%) !important;
+  box-shadow: 0 10px 24px -10px rgba(13, 148, 136, 0.55) !important;
+}
+
+.salla-sector-tab:active,
+.interactive-card:active,
+.project-card:active {
+  transform: scale(0.975);
+}
+
+html[data-theme='light'] main .mobile-2-cols > .surface-card:nth-child(4n + 1) {
+  border-top: 2.5px solid #0d9488 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f2fbf8 100%) !important;
+}
+
+html[data-theme='light'] main .mobile-2-cols > .surface-card:nth-child(4n + 2) {
+  border-top: 2.5px solid #0284c7 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%) !important;
+}
+
+html[data-theme='light'] main .mobile-2-cols > .surface-card:nth-child(4n + 3) {
+  border-top: 2.5px solid #6366f1 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%) !important;
+}
+
+html[data-theme='light'] main .mobile-2-cols > .surface-card:nth-child(4n + 4) {
+  border-top: 2.5px solid #d97706 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+}
+
+html[data-theme='light'] .section-kicker {
+  background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%) !important;
+  border-color: rgba(13, 148, 136, 0.22) !important;
+  color: #0f766e !important;
+}
+
+@media (max-width: 767px) {
+  .home-banner-visual {
+    height: clamp(11.5rem, 52vw, 14.5rem);
+  }
+
+  .home-banner-content {
+    min-height: 6.2rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .home-banner-feature {
+    min-height: 4rem;
+    padding: 0.35rem 0.18rem;
+  }
+
+  .section-shell {
+    padding-inline: 0.75rem !important;
+  }
+
+  main > section:not(#hero):not(.home-banner-hero):not(.home-team-section) {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .mobile-2-cols > :is(.surface-card, .surface-card-strong, article) {
+    padding: 0.72rem !important;
+    border-radius: 0.95rem !important;
+  }
+
+  .mobile-2-cols > :is(.surface-card, .surface-card-strong, article) :is(h2, h3, h4) {
+    font-size: 0.85rem !important;
+    line-height: 1.32 !important;
+  }
+
+  .mobile-2-cols > :is(.surface-card, .surface-card-strong, article) p {
+    font-size: 0.72rem !important;
+    line-height: 1.45 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .salla-showcase-card .mobile-2-cols > div {
+    padding: 0.42rem 0.55rem !important;
+    font-size: 0.68rem !important;
+  }
 }

@@ -95,32 +95,30 @@ const FAQPage = () => {
   };
 
   return (
-    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
-      {/* Background */}
+    <div className="relative pt-5 pb-14 md:pt-8 md:pb-24">
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-cyan-600/10 blur-[200px] rounded-full animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-violet-600/10 blur-[200px] rounded-full" />
+        <div className="mobile-ornament absolute right-0 top-0 h-1/2 w-1/3 rounded-full bg-teal-500/10 blur-[180px]" />
       </div>
 
-      <div className="mx-auto max-w-4xl px-4 md:px-8">
+      <div className="section-shell mx-auto max-w-5xl">
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-16 text-center"
+          className="mb-8 text-center md:mb-12"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 mb-6">
-            <HelpCircle className="h-5 w-5 text-cyan-400" />
+          <div className="section-kicker mx-auto mb-4 inline-flex items-center gap-2">
+            <HelpCircle className="h-4 w-4 text-teal-600 dark:text-cyan-400" />
             {text('مركز المساعدة والأسئلة الشائعة', 'Help Center & FAQs')}
           </div>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-6">
+          <h1 className="mb-4 font-display text-[1.85rem] font-black leading-[1.18] text-white sm:text-4xl md:mb-5 md:text-5xl">
             {text('لديك تساؤلات؟', 'Have questions?')} <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400">
+            <span className="bg-gradient-to-r from-teal-600 via-cyan-600 to-emerald-600 bg-clip-text text-transparent dark:from-cyan-400 dark:via-blue-400 dark:to-teal-300">
               {text('نحن هنا لتبسيط التفاصيل', 'We are here to clear details')}
             </span>
           </h1>
-          <p className="text-slate-400 text-base md:text-lg max-w-xl mx-auto">
+          <p className="mx-auto max-w-xl text-sm leading-7 text-slate-400 sm:text-base md:text-lg">
             {text(
               'كل ما تريد معرفته عن طريقة عملنا، أسعارنا، ومعايير الكود والأمان التي نطبقها في كل مشروع.',
               'Everything you need to know about our workflow, billing structure, stack, and standards.'
@@ -128,29 +126,29 @@ const FAQPage = () => {
           </p>
 
           {/* Search bar */}
-          <div className="relative max-w-md mx-auto mt-10">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <div className="relative mx-auto mt-6 max-w-md md:mt-8">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={text('ابحث في مركز المساعدة...', 'Search help center...')}
-              className="w-full bg-[#06090f]/60 border border-white/10 rounded-full pl-11 pr-5 py-3 text-xs text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+              className="w-full rounded-full border border-slate-300/70 bg-white/95 py-3 pl-11 pr-5 text-xs text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-teal-600 focus:outline-none dark:border-white/15 dark:bg-[#06090f]/80 dark:text-white"
             />
           </div>
         </motion.div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2.5 justify-center mb-10">
+        <div className="mb-8 flex flex-wrap justify-center gap-2 md:mb-10 md:gap-2.5">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "faq-filter px-4 py-2 rounded-full text-xs font-bold transition-all border",
+                "faq-filter rounded-full border px-3.5 py-2 text-xs font-bold transition-all sm:px-4",
                 selectedCategory === cat 
-                  ? "bg-cyan-500/10 border-cyan-400 text-cyan-300 font-bold" 
-                  : "bg-white/5 border-white/5 text-slate-400 hover:border-cyan-400/50 hover:text-white"
+                  ? "border-teal-600 bg-teal-600 text-white shadow-sm"
+                  : "surface-card text-slate-500 hover:border-teal-500/40"
               )}
             >
               {text(categoriesAr[cat] || cat, cat)}
@@ -159,79 +157,80 @@ const FAQPage = () => {
         </div>
 
         {/* FAQ list */}
-        <div className="space-y-4 mb-20">
+        <div className="mobile-2-cols mb-14 grid grid-cols-1 gap-3 md:mb-20 md:grid-cols-2 md:gap-4">
           {filteredFaqs.length > 0 ? (
             filteredFaqs.map((faq, idx) => {
               const hasRated = helpfulRatings[idx] !== undefined;
 
               return (
-                <motion.div
+                <div
                   key={idx}
-                  layout
-                  className="faq-card rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden"
+                  className="faq-card surface-card flex flex-col justify-between overflow-hidden rounded-2xl"
                 >
-                  <div className="faq-question w-full p-5 text-right flex justify-between items-center text-xs font-bold text-white gap-4">
-                    <span className="font-display text-sm md:text-base leading-snug">{text(faq.qAr, faq.qEn)}</span>
+                  <div className="faq-question flex w-full items-center justify-between gap-3 p-4 text-right text-xs font-bold sm:p-5">
+                    <span className="font-display text-sm leading-snug sm:text-base">{text(faq.qAr, faq.qEn)}</span>
                   </div>
 
-                  <div className="faq-answer p-5 border-t border-white/5 bg-black/20 space-y-4">
-                    <p className="text-xs md:text-sm leading-relaxed text-slate-400 font-body">
+                  <div className="faq-answer flex-1 space-y-4 border-t p-4 sm:p-5">
+                    <p className="font-body text-xs leading-6 sm:text-sm sm:leading-relaxed">
                       {text(faq.aAr, faq.aEn)}
                     </p>
 
                     {/* Helpfulness Rating card */}
-                    <div className="flex justify-between items-center border-t border-white/5 pt-4 text-[10px] text-slate-500 font-semibold">
+                    <div className="flex items-center justify-between border-t border-slate-200/70 pt-3 text-[10px] font-semibold text-slate-500 dark:border-white/10">
                       <span>{text('هل كانت هذه الإجابة مفيدة؟', 'Was this answer helpful?')}</span>
                             
                       {!hasRated ? (
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5">
                           <button 
                             onClick={() => handleHelpfulClick(idx, 'yes')}
-                            className="flex items-center gap-1 bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-400 border border-white/10 px-2.5 py-1 rounded transition-colors"
+                            className="flex items-center gap-1 rounded-full border border-teal-500/20 bg-teal-500/10 px-2.5 py-1 text-teal-700 transition-colors hover:bg-teal-600 hover:text-white dark:text-emerald-300"
                           >
                             <ThumbsUp className="h-3 w-3" />
                             {text('نعم', 'Yes')}
                           </button>
                           <button 
                             onClick={() => handleHelpfulClick(idx, 'no')}
-                            className="flex items-center gap-1 bg-white/5 hover:bg-red-500/10 hover:text-red-400 border border-white/10 px-2.5 py-1 rounded transition-colors"
+                            className="flex items-center gap-1 rounded-full border border-slate-300/60 bg-white/60 px-2.5 py-1 transition-colors hover:bg-rose-500/15 hover:text-rose-600 dark:border-white/10 dark:bg-white/5"
                           >
                             <ThumbsDown className="h-3 w-3" />
                             {text('لا', 'No')}
                           </button>
                         </div>
                       ) : (
-                        <span className="text-emerald-400 font-bold">
+                        <span className="font-bold text-emerald-600 dark:text-emerald-400">
                           {text('شكرًا لك على ملاحظاتك!', 'Thank you for your feedback!')}
                         </span>
                       )}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })
           ) : (
-            <div className="text-center py-16 bg-white/[0.01] border border-white/5 rounded-3xl">
-              <HelpCircle className="h-10 w-10 text-slate-600 mx-auto mb-4" />
-              <h4 className="font-display text-base font-bold text-white mb-1">{text('لا توجد نتائج مطابقة لبحثك', 'No matching questions found')}</h4>
+            <div className="surface-card col-span-full rounded-3xl py-14 text-center">
+              <HelpCircle className="mx-auto mb-3 h-10 w-10 text-slate-400" />
+              <h4 className="mb-1 font-display text-base font-bold text-white">{text('لا توجد نتائج مطابقة لبحثك', 'No matching questions found')}</h4>
               <p className="text-xs text-slate-500">{text('جرب كتابة كلمات أبسط مثل (تصميم، صيانة، مدة التنفيذ).', 'Try terms like design, support, stack, or timeline.')}</p>
             </div>
           )}
         </div>
 
         {/* Bottom CTA Panel */}
-        <div className="rounded-[2.2rem] border border-cyan-400/20 bg-gradient-to-r from-cyan-500/5 via-white/[0.01] to-violet-500/5 p-6 md:p-8 text-center backdrop-blur-md">
-          <MessageSquare className="h-8 w-8 text-cyan-400 mx-auto mb-4 animate-bounce-subtle" />
-          <h3 className="font-display text-lg md:text-xl font-bold text-white mb-2">
+        <div className="surface-card-strong rounded-[1.5rem] p-5 text-center sm:rounded-[2.2rem] sm:p-8">
+          <div className="mx-auto mb-3 inline-flex rounded-2xl border border-teal-500/25 bg-teal-500/10 p-3 text-teal-600 dark:text-cyan-300">
+            <MessageSquare className="h-7 w-7" />
+          </div>
+          <h3 className="mb-2 font-display text-lg font-bold text-white md:text-xl">
             {text('لم تجد ما تبحث عنه بالصفحة؟', 'Still need answers?')}
           </h3>
-          <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-lg mx-auto mb-6">
+          <p className="mx-auto mb-5 max-w-lg text-xs leading-relaxed text-slate-400 md:text-sm">
             {text('تواصل مباشرة مع فريق الدعم الفني والاستشارات بنطق لنوضح لك كافة تفاصيل عقود العمل والبرمجة والتطوير.', 'Contact Notaq consultants to explore operational models, deliverables, and service scopes.')}
           </p>
 
           <Link 
             to={localizePath('/contact')}
-            className="btn-primary inline-flex items-center gap-1.5 text-xs text-black font-bold"
+            className="btn-primary inline-flex items-center gap-1.5 text-xs sm:text-sm"
           >
             {text('اطرح سؤالك على فريقنا', 'Send us your questions')}
             <ArrowUpLeft className="h-4 w-4" />

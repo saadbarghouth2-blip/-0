@@ -144,7 +144,7 @@ const ProjectCard = ({
       {/* Card Image Header */}
       <div
         className={`project-card-media theme-on-media relative shrink-0 overflow-hidden border-b border-slate-100 bg-slate-900 ${
-          compact ? 'aspect-[16/9]' : 'aspect-[16/10]'
+          compact ? 'aspect-[16/9]' : 'aspect-[16/9] sm:aspect-[16/10]'
         }`}
       >
         <ProjectImage
@@ -198,14 +198,14 @@ const ProjectCard = ({
       {/* Card Content Body */}
       <div
         className={`flex min-w-0 flex-1 flex-col ${
-          compact ? 'p-3 sm:p-4' : 'p-2.5 sm:p-4 md:p-5'
+          compact ? 'p-2.5 sm:p-4' : 'p-2 sm:p-4 md:p-5'
         }`}
       >
-        <h3 className="line-clamp-2 break-words font-display text-[12px] font-bold leading-snug text-slate-900 transition-colors duration-300 group-hover:text-teal-700 sm:text-base md:text-lg">
+        <h3 className="line-clamp-2 break-words font-display text-[11.5px] font-bold leading-snug text-slate-900 transition-colors duration-300 group-hover:text-teal-700 sm:text-base md:text-lg">
           {projectTitle}
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-[10px] leading-relaxed text-slate-600 sm:text-xs md:text-sm">
+        <p className="mt-1 line-clamp-2 text-[9.5px] leading-[1.45] text-slate-600 sm:mt-1.5 sm:text-xs md:text-sm">
           {projectExcerpt}
         </p>
 
@@ -229,11 +229,11 @@ const ProjectCard = ({
         )}
 
         {/* Action Footer */}
-        <div className="mt-auto flex items-center gap-1.5 pt-3 sm:gap-2 sm:pt-4">
+        <div className="mt-auto flex items-center gap-1 pt-2 sm:gap-2 sm:pt-4">
           {opensLive ? (
             <>
               <a
-                className="group/btn inline-flex min-h-8 flex-1 items-center justify-between rounded-xl border border-teal-200 bg-teal-50/90 px-2.5 text-[10px] font-bold text-teal-800 shadow-sm transition-all duration-300 hover:border-teal-600 hover:bg-teal-600 hover:text-white sm:min-h-10 sm:px-3.5 sm:text-xs md:text-sm"
+                className="group/btn inline-flex min-h-7 flex-1 items-center justify-between rounded-lg border border-teal-200 bg-teal-50/90 px-2 text-[9.5px] font-bold text-teal-800 shadow-sm transition-all duration-300 hover:border-teal-600 hover:bg-teal-600 hover:text-white sm:min-h-10 sm:rounded-xl sm:px-3.5 sm:text-xs md:text-sm"
                 href={project.liveUrl}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -244,15 +244,15 @@ const ProjectCard = ({
               >
                 <span className="truncate">{isArabic ? 'فتح المشروع' : 'Open live'}</span>
                 {isArabic ? (
-                  <ArrowUpLeft className="ms-1 h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/btn:-translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                  <ArrowUpLeft className="ms-1 h-3 w-3 shrink-0 transition-transform duration-300 group-hover/btn:-translate-x-0.5 group-hover/btn:-translate-y-0.5 sm:h-3.5 sm:w-3.5" />
                 ) : (
-                  <ArrowUpRight className="ms-1 h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                  <ArrowUpRight className="ms-1 h-3 w-3 shrink-0 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
                 )}
               </a>
 
               <Link
                 aria-label={isArabic ? `تفاصيل مشروع ${projectTitle}` : `${projectTitle} details`}
-                className="project-card-secondary-btn inline-flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 text-[10px] font-bold text-slate-700 transition-colors duration-200 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 sm:min-h-10 sm:px-3 sm:text-xs"
+                className="project-card-secondary-btn inline-flex min-h-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1.5 text-[9.5px] font-bold text-slate-700 transition-colors duration-200 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 sm:min-h-10 sm:rounded-xl sm:px-3 sm:text-xs"
                 onClick={(event) => {
                   event.stopPropagation();
                   trackPortfolioOpen('secondary', 'detail');
