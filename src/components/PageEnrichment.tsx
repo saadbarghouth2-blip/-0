@@ -59,7 +59,7 @@ export const RichPageSection = ({
         <p className="max-w-3xl text-sm leading-7 text-slate-400 sm:text-base md:text-lg md:leading-8">
           {getCopy(content.lead, lang)}
         </p>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 md:gap-3">
           {content.metrics.map((metric, index) => (
             <motion.div
               key={metric.value}
@@ -365,7 +365,7 @@ const MobilePageEnrichment = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2">
             <div className="surface-card rounded-[1rem] p-3">
               <p className="text-[0.72rem] font-bold text-slate-400">{lang === 'ar' ? 'قبل' : 'Before'}</p>
               <div className="mt-2 grid gap-2">

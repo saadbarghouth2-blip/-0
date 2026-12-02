@@ -400,7 +400,7 @@ const ServicesPage = () => {
         <figure className={`relative mt-3 overflow-hidden rounded-xl border p-1.5 shadow-[0_20px_60px_rgba(8,145,178,0.14)] md:mt-0 md:rounded-[1.5rem] md:p-3 ${item.imageMode === 'contain' ? 'border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 via-[#07111d] to-transparent' : 'border-white/10 bg-[#09111c]/80'}`}>
           <img
             alt={copyLegacyPair(item.imageAltAr, item.imageAltEn)}
-            className={`relative z-10 w-full ${item.imageMode === 'contain' ? 'h-[96px] object-contain drop-shadow-[0_20px_40px_rgba(45,212,191,0.18)] md:h-[190px]' : 'h-[96px] rounded-lg object-cover md:h-[190px]'}`}
+            className={`relative z-10 w-full ${item.imageMode === 'contain' ? 'h-[135px] object-contain drop-shadow-[0_20px_40px_rgba(45,212,191,0.18)] sm:h-[165px] md:h-[200px]' : 'h-[140px] rounded-xl object-cover sm:h-[170px] md:h-[200px]'}`}
             decoding="async"
             height="760"
             loading="lazy"
@@ -568,7 +568,7 @@ const ServicesPage = () => {
   usePageMetadata(getPageSeoByPath('/services', lang));
 
   return (
-    <section className="relative overflow-x-hidden pb-12 md:pb-20 pt-8 md:pt-10 lg:min-h-screen">
+    <section className="relative overflow-x-hidden pb-12 pt-0 md:pb-20 lg:min-h-screen">
       <div className="mobile-ornament absolute top-[20%] right-[-10%] h-[500px] w-[500px] rounded-full bg-cyan-700/20 blur-[150px] pointer-events-none -z-10 animate-pulse" />
       <div className="mobile-ornament absolute top-[60%] left-[-10%] h-[600px] w-[600px] rounded-full bg-violet-700/20 blur-[150px] pointer-events-none -z-10" />
 
@@ -617,7 +617,7 @@ const ServicesPage = () => {
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mobile-2-cols mt-6 grid grid-cols-2 gap-2.5 lg:grid-cols-3 xl:grid-cols-4 md:gap-3">
             {visualServiceGroups.map((group) => (
               <article
                 key={group.slug}
@@ -699,7 +699,7 @@ const ServicesPage = () => {
                   </button>
                 ))}
               </div>
-              <div className="mt-4 grid gap-2 border-t border-white/10 pt-4 sm:grid-cols-3">
+              <div className="mobile-2-cols mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-4 sm:grid-cols-3">
                 <div>
                   <p className="font-display text-2xl font-bold text-white">{visibleLibraryServices.length}</p>
                   <p className="text-xs text-slate-400">{isArabic ? 'خدمة ظاهرة' : 'visible services'}</p>
@@ -944,7 +944,7 @@ const ServicesPage = () => {
             </Link>
           </div>
 
-          <div className="min-w-0 grid gap-3 md:grid-cols-2 md:gap-4">
+          <div className="mobile-2-cols min-w-0 grid grid-cols-2 gap-2.5 md:grid-cols-2 md:gap-4">
             {faqItems.map((item, index) => renderFaqCard(item, index))}
           </div>
         </div>

@@ -526,7 +526,7 @@ const ContactPage = () => {
   };
 
   return (
-    <section className="relative overflow-x-hidden pb-0 pt-14 md:pb-4 md:pt-20">
+    <section className="relative overflow-x-hidden pb-0 pt-5 md:pb-4 md:pt-8">
       <div className="pointer-events-none absolute left-[-10%] top-10 h-[26rem] w-[26rem] rounded-full bg-cyan-500/10 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-[-8%] right-[-6%] h-[28rem] w-[28rem] rounded-full bg-violet-500/10 blur-[140px]" />
 

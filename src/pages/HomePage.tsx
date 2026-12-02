@@ -9,12 +9,17 @@ import {
   BadgeCheck,
   BrainCircuit,
   Building2,
+  CheckCircle2,
+  ExternalLink,
   Globe2,
   Layers3,
   Mail,
+  MapPinned,
+  MonitorSmartphone,
   Quote,
   Rocket,
   Sparkles,
+  ShoppingBag,
   ShoppingCart,
   GraduationCap,
   Stethoscope,
@@ -96,14 +101,17 @@ const AnimatedCounter = ({ value, duration = 2500 }: { value: string; duration?:
 };
 
 const serviceIcons = [Building2, Layers3, Rocket, BrainCircuit];
+const capabilityIcons = [Globe2, Layers3, Zap, ShieldCheck, TrendingUp, Sparkles];
+const trustSignalIcons = [Clock3, ShieldCheck, BadgeCheck, Sparkles];
+const clientResultIcons = [TrendingUp, Zap, Users, Rocket];
 
 const sectors = [
-  { ar: 'مواقع الشركات والخدمات', en: 'Corporate and service websites' },
-  { ar: 'التجارة الإلكترونية', en: 'E-commerce experiences' },
-  { ar: 'المنصات التعليمية', en: 'Educational platforms' },
-  { ar: 'حلول GIS والخرائط', en: 'GIS and mapping solutions' },
-  { ar: 'لوحات التحكم والأنظمة الخاصة', en: 'Dashboards and custom systems' },
-  { ar: 'منتجات الذكاء الاصطناعي', en: 'AI-driven products' },
+  { icon: Building2, ar: 'مواقع الشركات والخدمات', en: 'Corporate and service websites' },
+  { icon: ShoppingCart, ar: 'التجارة الإلكترونية', en: 'E-commerce experiences' },
+  { icon: GraduationCap, ar: 'المنصات التعليمية', en: 'Educational platforms' },
+  { icon: Globe2, ar: 'حلول GIS والخرائط', en: 'GIS and mapping solutions' },
+  { icon: BarChart3, ar: 'لوحات التحكم والأنظمة الخاصة', en: 'Dashboards and custom systems' },
+  { icon: BrainCircuit, ar: 'منتجات الذكاء الاصطناعي', en: 'AI-driven products' },
 ];
 
 const comparisonRows = [
@@ -598,7 +606,8 @@ const HomePage = () => {
   const mouseX = useSpring(0, { stiffness: 40, damping: 20 });
   const mouseY = useSpring(0, { stiffness: 40, damping: 20 });
   const [mobileTestimonialIndex, setMobileTestimonialIndex] = useState(0);
-  const [showMobileWorkShortcut, setShowMobileWorkShortcut] = useState(false);
+  const [laptopSceneIndex, setLaptopSceneIndex] = useState(0);
+  const [activeSallaTrackIndex, setActiveSallaTrackIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   
@@ -645,27 +654,203 @@ const HomePage = () => {
   }, []);
 
   useEffect(() => {
-    const updateMobileWorkShortcut = () => {
-      const heroBottom = heroRef.current?.getBoundingClientRect().bottom ?? window.innerHeight;
-      setShowMobileWorkShortcut(heroBottom <= 0 && window.scrollY > window.innerHeight * 1.05);
-    };
+    if (shouldReduceMotion) {
+      return undefined;
+    }
 
-    updateMobileWorkShortcut();
-    window.addEventListener('scroll', updateMobileWorkShortcut, { passive: true });
-    window.addEventListener('resize', updateMobileWorkShortcut);
+    const sceneTimer = window.setInterval(() => {
+      if (document.hidden) {
+        return;
+      }
+      setLaptopSceneIndex((current) => (current + 1) % 3);
+    }, 3800);
+
     return () => {
-      window.removeEventListener('scroll', updateMobileWorkShortcut);
-      window.removeEventListener('resize', updateMobileWorkShortcut);
+      window.clearInterval(sceneTimer);
     };
-  }, []);
+  }, [shouldReduceMotion]);
 
-  const showcaseProjects = featuredVisibleProjects.slice(0, 6);
-  const mobileShowcaseProjects = featuredVisibleProjects.slice(0, 4);
+  const showcaseProjects = featuredVisibleProjects;
+  const mobileShowcaseProjects = featuredVisibleProjects;
+  const heroAvatarProjects = featuredVisibleProjects.slice(0, 5);
+  const sallaTrackDefinitions = [
+    {
+      id: 'stores',
+      icon: ShoppingCart,
+      slug: 'reeq-store',
+      servicePath: '/services/ecommerce',
+      tabAr: 'متاجر إلكترونية',
+      tabEn: 'Online Stores',
+      badgeAr: 'تجارة إلكترونية سريعة',
+      badgeEn: 'Fast E-commerce',
+      titleAr: 'متاجر جاهزة للطلب والتحويل من أول شاشة',
+      titleEn: 'Storefronts built to convert from the first screen',
+      descAr: 'تصميم متجر متكامل يعرض منتجاتك بوضوح، مع سلة شراء سلسة وتجربة موبايل سريعة تشجع العميل على إتمام الطلب فوراً.',
+      descEn: 'Complete storefront design showcasing products cleanly with frictionless cart checkout tuned for mobile shoppers.',
+      pointsAr: ['عرض منتجات وعروض بذكاء', 'تجربة طلب مريحة على الموبايل', 'سرعة تصفح عالية في الخليج', 'ربط كامل لبيانات المنتجات'],
+      pointsEn: ['Smart merchandising showcase', 'Frictionless mobile checkout UX', 'Fast performance across the Gulf', 'Full product data integration'],
+    },
+    {
+      id: 'corporate',
+      icon: Building2,
+      slug: 'teba-store',
+      servicePath: '/services/corporate',
+      tabAr: 'قاعات وفعاليات',
+      tabEn: 'Halls & Events',
+      badgeAr: 'حضور مؤسسي مقنع',
+      badgeEn: 'Executive Venue Presence',
+      titleAr: 'مواقع قاعات وشركات تعكس هيبة علامتك التجارية',
+      titleEn: 'Venue & corporate websites built for authority and trust',
+      descAr: 'واجهات احترافية ترتب خدماتك وأعمالك وحجوزاتك في مسار بصري واضح يبني الثقة ويرفع جودة طلبات التواصل.',
+      descEn: 'Crisp corporate & venue experiences structuring services, galleries, and bookings to earn client confidence fast.',
+      pointsAr: ['تنظيم مسار اتخاذ القرار', 'عرض احترافي لقاعات وخدمات', 'تحسين الترتيب بمحركات البحث', 'تواصل مباشر وحجز سريع'],
+      pointsEn: ['Clear decision-path layout', 'Executive venue & service showcase', 'Technical SEO foundations', 'Instant WhatsApp & brief booking'],
+    },
+    {
+      id: 'systems',
+      icon: BrainCircuit,
+      slug: 'ask-saad',
+      servicePath: '/services/systems',
+      tabAr: 'أنظمة وذكاء اصطناعي',
+      tabEn: 'Systems & AI',
+      badgeAr: 'منصات تشغيل ذكية',
+      badgeEn: 'Smart Operations',
+      titleAr: 'بوابات تشغيل ولوحات تحكم مخصصة لإدارة فريقك',
+      titleEn: 'Custom operational portals, dashboards, and AI workflows',
+      descAr: 'نبني أنظمة إدارية وتشغيلية متكاملة للطلبات، الفواتير، المندوبين، والمساعدات الذكية بواجهات عربية سهلة الاستخدام.',
+      descEn: 'Bespoke admin systems for orders, billing, field teams, and AI assistants crafted in clean Arabic-first UI.',
+      pointsAr: ['لوحات تحكم بصلاحيات متعددة', 'متابعة فورية للمخزون والفواتير', 'تكامل سلس مع الذكاء الاصطناعي', 'تقارير وأداء قابل للتوسع'],
+      pointsEn: ['Role-based access dashboards', 'Real-time billing & inventory tracking', 'Practical AI assistant integration', 'Scalable enterprise architecture'],
+    },
+    {
+      id: 'edu-gis',
+      icon: MapPinned,
+      slug: 'smart-map-seven',
+      servicePath: '/services/custom-solutions',
+      tabAr: 'منصات تعليمية وخرائط GIS',
+      tabEn: 'EdTech & GIS Maps',
+      badgeAr: 'تعلّم وتجارب تفاعلية',
+      badgeEn: 'Interactive Learning',
+      titleAr: 'خرائط تفاعلية ومنصات تعليمية ممتعة على كل شاشة',
+      titleEn: 'Interactive GIS maps & educational platforms for every screen',
+      descAr: 'تجارب تعليمية وجغرافية غنية بالتفاعل والاختبارات الذكية والخرائط الحية المصممة خصيصاً للطلاب والأكاديميات.',
+      descEn: 'Rich interactive geo-dashboards, smart quizzes, and digital learning portals tailored for students and educators.',
+      pointsAr: ['خرائط GIS وتفاعل مباشر', 'بنوك أسئلة ومسارات تعلم', 'تصميم محفز وسهل على الهاتف', 'تقارير تقدم ومتابعة دقيقة'],
+      pointsEn: ['Live interactive GIS mapping', 'Smart quizzes & study paths', 'Engaging mobile-friendly UI', 'Accurate student progress analytics'],
+    },
+    {
+      id: 'mistaka',
+      icon: Sparkles,
+      slug: 'cloud-service-platform',
+      servicePath: '/services/ecommerce',
+      tabAr: 'متاجر التجميل والعناية',
+      tabEn: 'Beauty & Care Stores',
+      badgeAr: 'تجارة العناية والبشرة',
+      badgeEn: 'Saudi Beauty E-commerce',
+      titleAr: 'متجر مستكة لمنتجات العناية الفائقة والباقات',
+      titleEn: 'Mistaka integrated storefront for hair and skincare bundles',
+      descAr: 'تصميم متجر متكامل لمنتجات العناية في السوق السعودي مع عرض باقات التوفير ومستشار اختيار المنتج وتجربة طلب فورية.',
+      descEn: 'Saudi skincare & haircare e-commerce store featuring smart bundle offers, product advisor flow, and fast checkout.',
+      pointsAr: ['باقات توفير وعروض واضحة', 'مستشار ذكي لاختيار المنتج', 'تجربة شراء سريعة بالموبايل', 'تصميم يناسب السوق السعودي'],
+      pointsEn: ['Clear value bundle showcases', 'Guided skincare advisor UX', 'Fast mobile ordering checkout', 'Tailored for the Saudi market'],
+    },
+    {
+      id: 'nemora',
+      icon: ShoppingBag,
+      slug: 'nemora',
+      servicePath: '/services/ecommerce',
+      tabAr: 'متاجر الملابس والأزياء',
+      tabEn: 'Fashion & Apparel Stores',
+      badgeAr: 'براند أزياء وطباعة',
+      badgeEn: 'Modern Apparel Brand',
+      titleAr: 'متجر نيمورا للملابس المطبوعة وإبراز الهوية',
+      titleEn: 'Nemora modern apparel showcase built for brand identity',
+      descAr: 'واجهة بيع عصرية لبراند ملابس مطبوعة تبرز تفاصيل التصميم والقصّات والمقاسات وتدفع الزائر لاتخاذ قرار الشراء بسرعة.',
+      descEn: 'Modern printed apparel storefront spotlighting identity, fabrics, and sizing in a fast mobile-ready layout.',
+      pointsAr: ['إبراز بصري لقطع الملابس', 'وضوح المقاسات والألوان', 'سلة وخطوات شراء مختصرة', 'أداء سلس على شاشات الهاتف'],
+      pointsEn: ['Visual spotlight for apparel', 'Crisp size & color selectors', 'Short streamlined checkout flow', 'Silky-smooth mobile browsing'],
+    },
+  ];
+  const activeSallaTrack = sallaTrackDefinitions[activeSallaTrackIndex] ?? sallaTrackDefinitions[0];
+  const activeSallaProject =
+    featuredVisibleProjects.find((project) => project.slug === activeSallaTrack.slug) ?? showcaseProjects[0];
+  const ActiveSallaIcon = activeSallaTrack.icon;
   const mobileTestimonial = homeTestimonials[mobileTestimonialIndex] ?? homeTestimonials[0];
   const TestimonialPrevIcon = isArabic ? ArrowRight : ArrowLeft;
   const TestimonialNextIcon = isArabic ? ArrowLeft : ArrowRight;
 
   const premiumDashboardImg = encodeURI('/images/Gemini_Generated_Image_uigh61uigh61uigh.png');
+
+  const laptopScenes = [
+    {
+      id: 'web',
+      navIndex: 1,
+      badgeAr: 'خدمة تطوير الويب',
+      badgeEn: 'Web development service',
+      titleAr: 'تصميم وتطوير صفحات ويب احترافية',
+      titleEn: 'Professional website design and development',
+      subtitleAr: 'واجهات عصرية، سريعة، ومتجاوبة مع جميع الأجهزة',
+      subtitleEn: 'Modern, fast, responsive interfaces for every device',
+      promiseAr: 'نُطق — نطلق طريقًا قويًا لشركتك في مصر والخليج.',
+      promiseEn: 'Notaq — building a stronger path for your business in Egypt and the Gulf.',
+      ctaAr: 'اطلب خدمتك الآن',
+      ctaEn: 'Start now',
+      secondaryAr: 'شاهد الأعمال',
+      secondaryEn: 'View work',
+      metricValue: '99/100',
+      metricLabelAr: 'سرعة الأداء',
+      metricLabelEn: 'Speed score',
+      bars: [48, 72, 64, 94],
+    },
+    {
+      id: 'commerce',
+      navIndex: 2,
+      badgeAr: 'متاجر إلكترونية متكاملة',
+      badgeEn: 'E-commerce solutions',
+      titleAr: 'متاجر رقمية سريعة ترفع المبيعات',
+      titleEn: 'High-converting online storefronts',
+      subtitleAr: 'عرض منتجات واضح، سلة شراء سلسة، وتجربة طلب فورية',
+      subtitleEn: 'Clear merchandising, smooth cart flow, and instant checkout',
+      promiseAr: 'تصميم مخصص لهوية متجرك مع ربط الدفع والشحن.',
+      promiseEn: 'Custom brand storefronts built for seamless mobile shopping.',
+      ctaAr: 'تصفح المتاجر',
+      ctaEn: 'Explore stores',
+      secondaryAr: 'معاينة حية',
+      secondaryEn: 'Live demo',
+      metricValue: '+48%',
+      metricLabelAr: 'نمو التحويلات',
+      metricLabelEn: 'Conversion lift',
+      bars: [40, 58, 78, 96],
+    },
+    {
+      id: 'platforms',
+      navIndex: 3,
+      badgeAr: 'منصات وأنظمة ذكية',
+      badgeEn: 'Smart platforms & AI',
+      titleAr: 'لوحات تحكم وتجارب تفاعلية ذكية',
+      titleEn: 'Interactive dashboards and AI systems',
+      subtitleAr: 'تنظيم البيانات وسير العمل بواجهات عملية سريعة الفهم',
+      subtitleEn: 'Streamlined workflows and live data interfaces built to scale',
+      promiseAr: 'حلول مصممة لاحتياج فريقك وعملائك بدقة عالية.',
+      promiseEn: 'Tailored digital products engineered for clarity and speed.',
+      ctaAr: 'استكشف الحلول',
+      ctaEn: 'Explore systems',
+      secondaryAr: 'تواصل معنا',
+      secondaryEn: 'Talk to us',
+      metricValue: '24/7',
+      metricLabelAr: 'تشغيل مستقر',
+      metricLabelEn: 'Live uptime',
+      bars: [62, 74, 88, 98],
+    },
+  ];
+  const activeLaptopScene = laptopScenes[laptopSceneIndex] ?? laptopScenes[0];
+  const laptopNavItems = [
+    text('الرئيسية', 'Home'),
+    text('خدمات نُطق', 'Services'),
+    text('أعمال نُطق', 'Work'),
+    text('من نحن', 'About'),
+    text('تواصل معنا', 'Contact'),
+  ];
 
   const heroFeatures = [
     {
@@ -709,18 +894,18 @@ const HomePage = () => {
         <div className="absolute inset-0 z-0 bg-gradient-to-br from-cyan-500/0 via-violet-500/0 to-transparent transition-colors duration-700 group-hover:from-cyan-500/20 group-hover:via-violet-500/10" />
         <div className="relative z-10">
           <motion.div
-            className="inline-flex rounded-2xl border border-white/10 bg-white/5 p-2.5 text-cyan-300 shadow-[0_0_15px_rgba(45,212,191,0.2)] transition-colors duration-300 group-hover:bg-cyan-400 group-hover:text-slate-900 md:p-4"
-            whileHover={{ scale: 1.1, rotate: 10 }}
+            className="inline-flex rounded-2xl border border-teal-500/20 bg-teal-500/10 p-2.5 text-teal-600 shadow-sm transition-colors duration-300 group-hover:bg-teal-600 group-hover:text-white md:p-4"
+            whileHover={{ scale: 1.08, rotate: 6 }}
           >
-            <Icon className="h-6 w-6 md:h-8 md:w-8" />
+            <Icon className="h-5 w-5 md:h-8 md:w-8" />
           </motion.div>
-          <h3 className="mt-5 font-display text-[1.35rem] font-semibold leading-tight text-white transition-colors group-hover:text-cyan-300 md:mt-8 md:text-3xl">
+          <h3 className="mt-3.5 font-display text-[1rem] font-bold leading-snug text-white transition-colors group-hover:text-teal-700 sm:text-xl md:mt-7 md:text-2xl">
             {text(service.title, service.englishTitle ?? service.title)}
           </h3>
-          <p className="mt-2.5 text-sm leading-6 text-slate-400 transition-colors group-hover:text-slate-300 md:mt-4 md:text-base md:leading-8">
+          <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-400 transition-colors group-hover:text-slate-600 sm:line-clamp-none md:mt-4 md:text-base md:leading-8">
             {text(service.description, service.englishDescription ?? service.description)}
           </p>
-          <div className="mt-4 h-1 w-8 rounded-full bg-white/10 transition-all duration-500 group-hover:w-16 group-hover:bg-cyan-400 md:mt-6 md:w-12 md:group-hover:w-24" />
+          <div className="mt-3.5 h-1 w-8 rounded-full bg-teal-500/20 transition-all duration-500 group-hover:w-16 group-hover:bg-teal-500 md:mt-6 md:w-12 md:group-hover:w-24" />
         </div>
       </motion.div>
     );
@@ -872,26 +1057,109 @@ const HomePage = () => {
             <motion.div
               className="home-banner-laptop"
               initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+              animate={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: [0, -6, 0] }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+              }
             >
               <div className="home-banner-laptop-screen">
                 <div className="home-banner-mini-site">
                   <div className="home-banner-mini-nav">
-                    <span className="home-banner-mini-brand">Notaq</span>
-                    <span>{text('الرئيسية', 'Home')}</span>
-                    <span>{text('خدماتنا', 'Services')}</span>
-                    <span>{text('أعمالنا', 'Work')}</span>
-                    <span>{text('من نحن', 'About')}</span>
-                    <span>{text('تواصل معنا', 'Contact')}</span>
+                    <span className="home-banner-mini-brand">
+                      <span className="home-banner-mini-live-dot" />
+                      Notaq
+                    </span>
+                    {laptopNavItems.map((label, navIdx) => (
+                      <span
+                        className={navIdx === activeLaptopScene.navIndex ? 'is-active' : undefined}
+                        key={label}
+                      >
+                        {label}
+                      </span>
+                    ))}
                   </div>
+
+                  <div className="home-banner-mini-orb" />
                   <div className="home-banner-mini-wave home-banner-mini-wave-one" />
                   <div className="home-banner-mini-wave home-banner-mini-wave-two" />
-                  <div className="home-banner-mini-copy">
-                    <small>{text('خدمة تطوير الويب', 'Web development service')}</small>
-                    <p>{text('تصميم وتطوير صفحات ويب احترافية', 'Professional website design and development')}</p>
-                    <span>{text('واجهات عصرية، سريعة، ومتجاوبة مع جميع الأجهزة', 'Modern, fast, responsive interfaces for every device')}</span>
-                    <em>{text('نُطق — نطلق طريقًا قويًا لشركتك في مصر والخليج.', 'Notaq — building a stronger path for your business in Egypt and the Gulf.')}</em>
+                  <span className="home-banner-mini-particle home-banner-mini-particle-1" />
+                  <span className="home-banner-mini-particle home-banner-mini-particle-2" />
+                  <span className="home-banner-mini-particle home-banner-mini-particle-3" />
+                  <div className="home-banner-mini-sheen" />
+
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      animate={{ opacity: 1, y: 0 }}
+                      className="home-banner-mini-stage"
+                      exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                      key={activeLaptopScene.id}
+                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="home-banner-mini-copy">
+                        <small>{text(activeLaptopScene.badgeAr, activeLaptopScene.badgeEn)}</small>
+                        <p>{text(activeLaptopScene.titleAr, activeLaptopScene.titleEn)}</p>
+                        <span>{text(activeLaptopScene.subtitleAr, activeLaptopScene.subtitleEn)}</span>
+                        <em>{text(activeLaptopScene.promiseAr, activeLaptopScene.promiseEn)}</em>
+                        <div className="home-banner-mini-actions">
+                          <b>{text(activeLaptopScene.ctaAr, activeLaptopScene.ctaEn)}</b>
+                          <b>{text(activeLaptopScene.secondaryAr, activeLaptopScene.secondaryEn)}</b>
+                        </div>
+                      </div>
+
+                      <div className="home-banner-mini-widget">
+                        <div className="home-banner-mini-widget-head">
+                          <span className="home-banner-mini-widget-dots">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <span className="home-banner-mini-widget-badge">
+                            {activeLaptopScene.metricValue}
+                          </span>
+                        </div>
+                        <p className="home-banner-mini-widget-label">
+                          {text(activeLaptopScene.metricLabelAr, activeLaptopScene.metricLabelEn)}
+                        </p>
+                        <div className="home-banner-mini-bars">
+                          {activeLaptopScene.bars.map((heightPct, barIdx) => (
+                            <motion.span
+                              animate={
+                                shouldReduceMotion
+                                  ? { height: `${heightPct}%` }
+                                  : { height: [`${Math.max(24, heightPct - 26)}%`, `${heightPct}%`, `${Math.max(30, heightPct - 10)}%`, `${heightPct}%`] }
+                              }
+                              className="home-banner-mini-bar"
+                              initial={{ height: '24%' }}
+                              key={`${activeLaptopScene.id}-bar-${barIdx}`}
+                              transition={{
+                                duration: 2.2,
+                                delay: barIdx * 0.12,
+                                repeat: Infinity,
+                                repeatType: 'mirror',
+                                ease: 'easeInOut',
+                              }}
+                            />
+                          ))}
+                        </div>
+                        <div className="home-banner-mini-progress-track">
+                          <span className="home-banner-mini-progress-fill" />
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Animated gliding pointer & scene dots */}
+                  <div className="home-banner-mini-cursor" />
+                  <div className="home-banner-mini-dots">
+                    {laptopScenes.map((scene, idx) => (
+                      <span
+                        className={idx === laptopSceneIndex ? 'is-active' : undefined}
+                        key={scene.id}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
@@ -906,6 +1174,24 @@ const HomePage = () => {
             animate="show"
           >
             <div className="home-banner-contours" aria-hidden="true" />
+
+            <motion.div variants={staggerItem} className="theme-on-media mb-2.5 flex flex-wrap items-center gap-2 sm:mb-4">
+              <div className="salla-trust-avatars" aria-hidden="true">
+                {heroAvatarProjects.map((item) => (
+                  <img
+                    key={item.slug}
+                    alt=""
+                    className="h-7 w-7 rounded-full border-2 border-[#042430] object-cover object-top shadow-md sm:h-8 sm:w-8"
+                    loading="eager"
+                    src={item.thumbnailImage || item.coverImage}
+                  />
+                ))}
+              </div>
+              <span className="salla-hero-trust-pill theme-on-media inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#03262f]/85 px-3 py-1 text-[11px] font-bold text-white shadow-lg backdrop-blur-md sm:text-xs">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                <span>{text('منصات ومتاجر حية في السعودية ومصر والخليج', 'Live platforms across KSA, Egypt & GCC')}</span>
+              </span>
+            </motion.div>
 
             <motion.div variants={staggerItem} className="home-banner-service-pill">
               <Code2 className="h-5 w-5" />
@@ -992,79 +1278,242 @@ const HomePage = () => {
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 border-t border-white/10 p-3 md:flex md:border-s md:border-t-0 md:p-5">
+          <div className="border-t border-white/10 p-3 md:flex md:border-s md:border-t-0 md:p-5">
             <Link
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-3 text-center text-xs font-black text-[#031014] transition-transform hover:-translate-y-0.5 md:px-5 md:text-sm"
+              className="btn-primary inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-center text-xs font-black md:w-auto md:px-6 md:text-sm"
               onPointerDown={() => void preloadPath(localizePath('/projects'))}
               to={localizePath('/projects')}
             >
-              {text('كل الأعمال السابقة', 'All previous work')}
+              <Sparkles className="h-4 w-4" />
+              <span>{text('أحدث المشاريع', 'Latest projects')}</span>
               <ArrowUpLeft className="h-4 w-4" />
-            </Link>
-            <Link
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-3 text-center text-xs font-bold text-white transition-colors hover:bg-white/10 md:px-5 md:text-sm"
-              onPointerDown={() => void preloadPath(localizePath('/projects'))}
-              to={localizePath('/projects')}
-            >
-              {text('أحدث المشاريع', 'Latest projects')}
-              <Sparkles className="h-4 w-4 text-cyan-200" />
             </Link>
           </div>
         </div>
       </section>
 
-      <AnimatePresence>
-        {showMobileWorkShortcut ? (
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            className="fixed inset-x-3 bottom-3 z-40 md:hidden"
-            exit={{ opacity: 0, y: 18 }}
-            initial={{ opacity: 0, y: 18 }}
-          >
+      {/* SALLA-INSPIRED INTERACTIVE SOLUTIONS HUB */}
+      <section aria-label={text('حلول نُطق التفاعلية', 'Interactive Notaq Solutions')} className="section-shell py-6 md:py-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-4 flex flex-col justify-between gap-3 md:mb-6 md:flex-row md:items-end">
+            <div>
+              <p className="section-kicker mb-2 inline-flex items-center gap-1.5">
+                <MonitorSmartphone className="h-3.5 w-3.5 text-teal-500" />
+                <span>{text('سلاسة شاملة في مكان واحد', 'All-in-One Smooth Experience')}</span>
+              </p>
+              <h2 className="font-display text-xl font-black leading-snug text-white sm:text-2xl md:text-4xl">
+                {text('اختر نشاط شركتك وشاهد كيف تصنعه نُطق', 'Pick your business track & see how Notaq builds it')}
+              </h2>
+            </div>
             <Link
-              aria-label={text('افتح صفحة الأعمال السابقة', 'Open previous work page')}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-cyan-100/25 bg-cyan-300 px-4 text-sm font-black text-[#031014] shadow-[0_18px_55px_-18px_rgba(45,212,191,0.95)]"
-              onPointerDown={() => void preloadPath(localizePath('/projects'))}
+              className="hidden items-center gap-1.5 text-sm font-bold text-teal-600 hover:text-teal-500 md:inline-flex"
               to={localizePath('/projects')}
             >
-              <Layers3 className="h-4 w-4" />
-              {text('شاهد سابقة أعمالنا', 'View previous work')}
+              <span>{text('استعراض أحدث المشاريع', 'Browse latest work')}</span>
               <ArrowUpLeft className="h-4 w-4" />
             </Link>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      {/* NEW Infinite Marquee Visual Break */}
-      <section className="home-marquee relative overflow-hidden border-y border-white/5 bg-[#06090f] py-8 md:py-10">
-        <div className="section-shell md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 text-center">
-            <span className="pill border-white/10 bg-white/[0.03] text-cyan-100">
-              PREMIUM DIGITAL EXPERIENCES
-            </span>
-            <span className="pill border-cyan-400/20 bg-cyan-400/10 text-cyan-200">
-              CREATIVE STUDIO
-            </span>
           </div>
-        </div>
-        <div className="relative hidden md:flex">
-          <div className="absolute inset-0 z-10 w-full bg-gradient-to-r from-[#06090f] via-transparent to-[#06090f] pointer-events-none" />
-          <motion.div 
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ ease: "linear", duration: 30, repeat: Infinity }}
-            className="flex min-w-max items-center gap-16 px-8 md:gap-32"
-          >
-            {Array.from({length: 4}).map((_, i) => (
-              <div key={i} className="flex items-center gap-16 md:gap-32">
-                <span className="flex items-center gap-4 break-words font-display text-xl font-bold uppercase tracking-widest text-white/5 md:gap-8 md:text-5xl">
-                  PREMIUM DIGITAL EXPERIENCES <Sparkles className="h-6 w-6 text-cyan-400/20 md:h-10 md:w-10" />
-                </span>
-                <span className="flex items-center gap-4 bg-gradient-to-r from-cyan-400/20 to-violet-500/20 bg-clip-text font-display text-xl font-bold uppercase tracking-widest text-transparent md:gap-8 md:text-5xl">
-                  CREATIVE STUDIO <Rocket className="h-6 w-6 text-violet-400/20 md:h-10 md:w-10" />
-                </span>
+
+          {/* Clean 2-Column Mobile Grid / Desktop Flex Row Tabs */}
+          <div className="mobile-2-cols mb-4 grid grid-cols-2 gap-2 md:mb-6 md:flex md:flex-wrap md:gap-2.5">
+            {sallaTrackDefinitions.map((track, idx) => {
+              const TrackIcon = track.icon;
+              const isSelected = idx === activeSallaTrackIndex;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => setActiveSallaTrackIndex(idx)}
+                  className={`salla-sector-tab inline-flex min-w-0 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-[11px] font-bold transition-all duration-200 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm ${
+                    isSelected
+                      ? 'is-active border-teal-400 bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 shadow-lg'
+                      : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-teal-400/40'
+                  }`}
+                >
+                  <TrackIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <span className="truncate">{text(track.tabAr, track.tabEn)}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Interactive Split Showcase Card */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSallaTrack.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="salla-showcase-card surface-card-strong grid items-center gap-4 overflow-hidden rounded-[1.35rem] border border-white/12 p-3.5 sm:p-5 md:gap-8 md:rounded-[2rem] md:p-8 lg:grid-cols-[1.05fr_0.95fr]"
+            >
+              {/* Clean 16:10 Framed Preview Image */}
+              <div className="relative overflow-hidden rounded-[1rem] border border-white/15 bg-slate-900 shadow-lg md:rounded-[1.5rem] aspect-[16/10] lg:order-2">
+                {activeSallaProject ? (
+                  <img
+                    alt={text(activeSallaProject.title, activeSallaProject.englishTitle)}
+                    className="hero-backdrop-media h-full w-full object-cover object-top"
+                    loading="eager"
+                    src={activeSallaProject.coverImage}
+                  />
+                ) : null}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/75 to-transparent" />
+                <div className="theme-on-media absolute bottom-2.5 start-2.5 end-2.5 flex items-center justify-between gap-2 sm:bottom-3 sm:start-3 sm:end-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md sm:text-xs">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span>{activeSallaProject ? text(activeSallaProject.title, activeSallaProject.englishTitle) : ''}</span>
+                  </span>
+                </div>
               </div>
-            ))}
-          </motion.div>
+
+              {/* Clean Description + 2-col Mobile Feature Highlights + Dual Action Buttons */}
+              <div className="space-y-3 sm:space-y-4 lg:order-1">
+                <div className="inline-flex items-center gap-2 rounded-xl border border-teal-500/20 bg-teal-500/10 px-3 py-1.5 text-teal-600">
+                  <ActiveSallaIcon className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-extrabold">{text(activeSallaTrack.badgeAr, activeSallaTrack.badgeEn)}</span>
+                </div>
+
+                <h3 className="font-display text-lg font-black leading-snug text-white sm:text-2xl md:text-3xl">
+                  {text(activeSallaTrack.titleAr, activeSallaTrack.titleEn)}
+                </h3>
+
+                <p className="text-xs leading-6 text-slate-400 sm:text-sm sm:leading-7 md:text-base">
+                  {text(activeSallaTrack.descAr, activeSallaTrack.descEn)}
+                </p>
+
+                <div className="mobile-2-cols grid grid-cols-2 gap-2 pt-1">
+                  {(isArabic ? activeSallaTrack.pointsAr : activeSallaTrack.pointsEn).map((point) => (
+                    <div
+                      key={point}
+                      className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 text-[11px] font-semibold text-slate-300 sm:px-3 sm:text-xs"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-500" />
+                      <span className="truncate">{point}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mobile-2-cols grid grid-cols-2 gap-2 pt-1 sm:flex sm:flex-wrap sm:gap-3">
+                  {activeSallaProject?.liveUrl ? (
+                    <a
+                      className="btn-primary justify-center px-3 py-2.5 text-xs sm:px-5 sm:py-3 sm:text-sm"
+                      href={activeSallaProject.liveUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <span className="truncate">{text('معاينة حية', 'Live demo')}</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  ) : null}
+                  <Link
+                    className="btn-secondary justify-center px-3 py-2.5 text-xs sm:px-5 sm:py-3 sm:text-sm"
+                    to={localizePath(activeSallaTrack.servicePath)}
+                  >
+                    <span className="truncate">{text('تفاصيل المسار', 'Explore track')}</span>
+                    <ArrowUpLeft className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* Seamless News-Style Social & Integrations Ticker */}
+      <section aria-label={text('تكاملات القنوات والمنصات', 'Social & ecosystem integrations')} className="home-marquee relative overflow-hidden border-y border-white/10 bg-[#060d14] py-3.5 md:py-4">
+        <div className="mx-auto flex max-w-[96rem] items-center gap-3 px-3 sm:px-6">
+          <div className="hidden shrink-0 items-center gap-2 rounded-full border border-teal-500/25 bg-teal-500/10 px-3 py-1.5 text-xs font-extrabold text-teal-700 md:inline-flex">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+            <span>{text('تكاملات حية', 'Live Integrations')}</span>
+          </div>
+
+          <div className="notaq-ticker-viewport">
+            <div className="notaq-ticker-track">
+              {[0, 1].map((dupIndex) => (
+                <div
+                  key={dupIndex}
+                  aria-hidden={dupIndex === 1}
+                  className="notaq-ticker-group"
+                  dir={isArabic ? 'rtl' : 'ltr'}
+                >
+                  {/* WhatsApp */}
+                  <span className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-emerald-500/20 bg-white px-3.5 py-1.5 shadow-sm md:px-4 md:py-2">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
+                      <svg aria-hidden="true" className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.5-8.42ZM12.06 21.84h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.45 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                      </svg>
+                    </span>
+                    <span className="whitespace-nowrap text-xs font-bold text-slate-800 sm:text-sm">
+                      {text('ربط فوري لطلبات واتساب للأعمال', 'Instant WhatsApp Business order flow')}
+                    </span>
+                  </span>
+
+                  {/* Instagram */}
+                  <span className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-pink-500/20 bg-white px-3.5 py-1.5 shadow-sm md:px-4 md:py-2">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f58529_0%,#dd2a7b_55%,#8134af_100%)] text-white shadow-sm">
+                      <svg aria-hidden="true" className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.1 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+                      </svg>
+                    </span>
+                    <span className="whitespace-nowrap text-xs font-bold text-slate-800 sm:text-sm">
+                      {text('تحويل زوار إنستجرام مباشرة للشراء', 'Turn Instagram visitors into buyers')}
+                    </span>
+                  </span>
+
+                  {/* Facebook */}
+                  <span className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-blue-500/20 bg-white px-3.5 py-1.5 shadow-sm md:px-4 md:py-2">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-sm">
+                      <svg aria-hidden="true" className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M13.5 22v-8.25h2.77l.41-3.22H13.5V8.48c0-.93.26-1.56 1.6-1.56h1.7V4.04c-.3-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.36H7.37v3.22h2.79V22h3.34Z" />
+                      </svg>
+                    </span>
+                    <span className="whitespace-nowrap text-xs font-bold text-slate-800 sm:text-sm">
+                      {text('تكامل حملات فيسبوك وقياس التحويلات', 'Facebook Pixel & campaign tracking')}
+                    </span>
+                  </span>
+
+                  {/* Google Search & SEO */}
+                  <span className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-sky-500/20 bg-white px-3.5 py-1.5 shadow-sm md:px-4 md:py-2">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm">
+                      <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.47H12v4.68h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.83Z" />
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3a7.17 7.17 0 0 1-10.7-3.77H1.35v3.1A12 12 0 0 0 12 24Z" />
+                        <path fill="#FBBC05" d="M5.36 14.33A7.2 7.2 0 0 1 5.36 9.67V6.57H1.35a12 12 0 0 0 0 10.86l4.01-3.1Z" />
+                        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.35 6.57l4.01 3.1A7.16 7.16 0 0 1 12 4.75Z" />
+                      </svg>
+                    </span>
+                    <span className="whitespace-nowrap text-xs font-bold text-slate-800 sm:text-sm">
+                      {text('سرعة عالية وتصدر نتائج بحث جوجل', 'Fast load speed & Google SEO')}
+                    </span>
+                  </span>
+
+                  {/* TikTok */}
+                  <span className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-slate-500/20 bg-white px-3.5 py-1.5 shadow-sm md:px-4 md:py-2">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white shadow-sm">
+                      <svg aria-hidden="true" className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2.88-2.88c.31 0 .6.05.88.14V9.4a6.35 6.35 0 0 0-.88-.06 6.33 6.33 0 1 0 6.33 6.33V8.76a8.2 8.2 0 0 0 4.77 1.52V6.84c-.34 0-.68-.05-1-.15Z" />
+                      </svg>
+                    </span>
+                    <span className="whitespace-nowrap text-xs font-bold text-slate-800 sm:text-sm">
+                      {text('صفحات هبوط سريعة لحملات تيك توك', 'Fast landing pages for TikTok ads')}
+                    </span>
+                  </span>
+
+                  {/* LinkedIn */}
+                  <span className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-sky-700/20 bg-white px-3.5 py-1.5 shadow-sm md:px-4 md:py-2">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0A66C2] text-white shadow-sm">
+                      <svg aria-hidden="true" className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-3.13-1.67-4.58-3.9-4.58-1.8 0-2.6.99-3.05 1.68V8.5h-3.38c.04.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1.01 1.85 2.49V19.5h3.38v-6.48h-.27Z" />
+                      </svg>
+                    </span>
+                    <span className="whitespace-nowrap text-xs font-bold text-slate-800 sm:text-sm">
+                      {text('واجهات أعمال مقنعة لشركاء لينكدإن', 'Executive B2B trust presence')}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1083,53 +1532,75 @@ const HomePage = () => {
               title={text('افهم القيمة بسرعة، ثم اختر خطوتك التالية بثقة', 'Understand the value quickly, then choose your next step with confidence')}
             />
             <div className="mobile-2-cols grid grid-cols-2 gap-3 md:grid-cols-4">
-              {trustSignals.map((signal, index) => (
-                <motion.div
-                  key={signal.label.en}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.06 }}
-                  className="rounded-[1.25rem] border border-white/10 bg-white/[0.035] p-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.22)] md:rounded-[1.7rem] md:p-5"
-                >
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200/80 md:text-xs">{signal.value}</p>
-                  <h3 className="mt-2 font-display text-[0.98rem] font-bold leading-6 text-white md:text-lg">
-                    {text(signal.label.ar, signal.label.en)}
-                  </h3>
-                  <p className="mt-1.5 text-[11px] leading-5 text-slate-500 md:text-sm md:leading-6">
-                    {text(signal.note.ar, signal.note.en)}
-                  </p>
-                </motion.div>
-              ))}
+              {trustSignals.map((signal, index) => {
+                const TrustIcon = trustSignalIcons[index % trustSignalIcons.length];
+                return (
+                  <motion.div
+                    key={signal.label.en}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.06 }}
+                    className="surface-card rounded-[1.25rem] border border-white/10 bg-white/[0.035] p-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.22)] md:rounded-[1.7rem] md:p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200/80 md:text-xs">{signal.value}</p>
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-teal-500/15 text-teal-500">
+                        <TrustIcon className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-[0.98rem] font-bold leading-6 text-white md:text-lg">
+                      {text(signal.label.ar, signal.label.en)}
+                    </h3>
+                    <p className="mt-1.5 text-[11px] leading-5 text-slate-500 md:text-sm md:leading-6">
+                      {text(signal.note.ar, signal.note.en)}
+                    </p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 
           <div className="mobile-2-cols mt-8 grid grid-cols-2 gap-3 md:mt-12 md:gap-4 lg:grid-cols-3">
-            {companyCapabilities.map((capability, index) => (
-              <motion.article
-                key={capability.title.en}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                whileHover={{ y: -6 }}
-                className={`group relative overflow-hidden rounded-[1.3rem] border border-white/10 bg-gradient-to-br ${capability.tone} p-3.5 transition-colors hover:border-white/20 sm:p-5 md:rounded-[2rem] md:p-6`}
-              >
-                <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-cyan-200 sm:h-11 sm:w-11 sm:rounded-2xl">
-                  <BadgeCheck className="h-5 w-5" />
-                </div>
-                <h3 className="font-display text-base font-bold leading-6 text-white sm:text-lg md:text-xl">
-                  {text(capability.title.ar, capability.title.en)}
-                </h3>
-                <p className="mt-2 text-[11px] leading-5 text-slate-300 sm:text-sm sm:leading-6">
-                  {text(capability.description.ar, capability.description.en)}
-                </p>
-                <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-6 text-slate-500 md:text-sm">
-                  {text(capability.proof.ar, capability.proof.en)}
-                </p>
-              </motion.article>
-            ))}
+            {companyCapabilities.map((capability, index) => {
+              const CapabilityIcon = capabilityIcons[index % capabilityIcons.length];
+              const isBentoLead = index === 0;
+              return (
+                <motion.article
+                  key={capability.title.en}
+                  initial={shouldReduceMotion ? false : { opacity: 0.94, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: Math.min(index * 0.04, 0.2), duration: 0.32 }}
+                  whileHover={{ y: -5 }}
+                  className={`surface-card group relative overflow-hidden rounded-[1.3rem] border border-white/10 bg-gradient-to-br ${capability.tone} p-3.5 transition-colors hover:border-teal-400/35 sm:p-5 md:rounded-[2rem] md:p-6 ${
+                    isBentoLead ? 'col-span-2 lg:col-span-2' : ''
+                  }`}
+                >
+                  <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-teal-500/20 bg-teal-500/10 text-teal-600 transition-transform duration-300 group-hover:scale-110 sm:h-11 sm:w-11 sm:rounded-2xl">
+                      <CapabilityIcon className="h-5 w-5" />
+                    </div>
+                    {isBentoLead ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-teal-500/25 bg-teal-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-teal-700 sm:text-xs">
+                        <Zap className="h-3 w-3 shrink-0" />
+                        <span>{text('بنية مرنة وسرعة فائقة', 'High-Speed Bento Architecture')}</span>
+                      </span>
+                    ) : null}
+                  </div>
+                  <h3 className={`font-display font-bold leading-6 text-white ${isBentoLead ? 'text-base sm:text-xl md:text-2xl' : 'text-sm sm:text-lg md:text-xl'}`}>
+                    {text(capability.title.ar, capability.title.en)}
+                  </h3>
+                  <p className="mt-2 text-[11px] leading-5 text-slate-300 sm:text-sm sm:leading-6">
+                    {text(capability.description.ar, capability.description.en)}
+                  </p>
+                  <p className="mt-3.5 border-t border-white/10 pt-3 text-[11px] leading-5 text-slate-500 sm:mt-5 sm:pt-4 sm:text-xs sm:leading-6 md:text-sm">
+                    {text(capability.proof.ar, capability.proof.en)}
+                  </p>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1201,18 +1672,22 @@ const HomePage = () => {
               )}
             </motion.p>
             <div className="flex flex-wrap gap-2.5 md:gap-3">
-              {sectors.map((sector, idx) => (
-                <motion.span 
-                  key={sector.en} 
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="pill cursor-pointer text-xs font-medium shadow-[0_5px_15px_-5px_rgba(45,212,191,0.2)] transition-colors hover:border-cyan-400/60 hover:bg-cyan-400/30 sm:text-sm"
-                >
-                  {text(sector.ar, sector.en)}
-                </motion.span>
-              ))}
+              {sectors.map((sector, idx) => {
+                const SectorIcon = sector.icon;
+                return (
+                  <motion.span
+                    key={sector.en}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: idx * 0.1 }}
+                    viewport={{ once: true }}
+                    className="pill cursor-pointer text-xs font-semibold shadow-[0_5px_15px_-5px_rgba(45,212,191,0.2)] transition-colors hover:border-cyan-400/60 hover:bg-cyan-400/30 sm:text-sm"
+                  >
+                    <SectorIcon className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                    {text(sector.ar, sector.en)}
+                  </motion.span>
+                );
+              })}
             </div>
                 <Link className="btn-secondary group mt-2 text-base shadow-[0_5px_20px_rgba(255,255,255,0.05)] md:mt-4 md:text-lg" to={localizePath('/about')}>
               {text('اكتشف قصتنا بالكامل', 'Discover our full story')}
@@ -1296,32 +1771,41 @@ const HomePage = () => {
                 <span className="text-slate-500 text-sm font-semibold">{text('وكالة تقليدية', 'Traditional agency')}</span>
               </div>
             </div>
-            {/* Mobile: stacked rows */}
+            {/* Mobile: compact 2-column comparison cards */}
+            <div className="mobile-2-cols grid grid-cols-2 gap-2.5 p-2.5 md:hidden">
+              {comparisonRows.map((row) => (
+                <div
+                  key={`${row.criteriaEn}-mob`}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 transition-colors"
+                >
+                  <p className="text-xs font-bold leading-snug text-white">{text(row.criteriaAr, row.criteriaEn)}</p>
+                  <div className="mt-2.5 space-y-1.5">
+                    <span className="inline-flex w-full items-center gap-1 rounded-xl border border-teal-500/25 bg-teal-500/12 px-2.5 py-1.5 text-[11px] font-bold text-teal-700">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                      <span className="truncate">{text(row.notaqAr, row.notaqEn)}</span>
+                    </span>
+                    <p className="px-1 text-[10px] leading-4 text-slate-500">
+                      {text('تقليدي:', 'Other:')} {text(row.tradAr, row.tradEn)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {/* Desktop Layout */}
             {comparisonRows.map((row, i) => (
               <motion.div
                 key={row.criteriaEn}
-                initial={{ opacity: 0 }}
+                initial={shouldReduceMotion ? false : { opacity: 0.94 }}
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: Math.min(i * 0.03, 0.15), duration: 0.25 }}
+                className="hidden md:block"
               >
-                {/* Mobile Layout */}
-                <div className="flex flex-col gap-3 border-b border-white/5 p-4 transition-colors hover:bg-white/[0.02] md:hidden">
-                  <span className="text-sm font-medium text-slate-300">{text(row.criteriaAr, row.criteriaEn)}</span>
-                  <div className="grid gap-2">
-                    <span className="inline-flex max-w-full items-center rounded-full bg-cyan-400/10 px-3 py-1.5 text-xs font-bold text-cyan-300">
-                      {text(row.notaqAr, row.notaqEn)}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-600">vs</span>
-                    <span className="text-xs leading-6 text-slate-400">{text(row.tradAr, row.tradEn)}</span>
-                  </div>
-                </div>
-                {/* Desktop Layout */}
-                <div className="hidden md:grid grid-cols-3 border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors group">
+                <div className="grid grid-cols-3 border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors group">
                   <div className="p-5 text-slate-300 text-sm font-medium flex items-center">{text(row.criteriaAr, row.criteriaEn)}</div>
                   <div className="p-5 text-center border-x border-white/5 flex items-center justify-center">
                     <span className="text-cyan-400 font-bold text-sm bg-cyan-400/10 px-3 py-1 rounded-full">
-                      {text(row.notaqAr, row.notaqEn)}
+                      ⚡ {text(row.notaqAr, row.notaqEn)}
                     </span>
                   </div>
                   <div className="p-5 text-center flex items-center justify-center">
@@ -1358,7 +1842,7 @@ const HomePage = () => {
             </Link>
           </div>
 
-          <div className="grid gap-4 md:hidden">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:hidden">
             {services.map((service, index) => renderHomeServiceCard(service, index))}
           </div>
           <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-4">
@@ -1382,49 +1866,76 @@ const HomePage = () => {
             />
             <div className="decision-path-panel rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-5 md:rounded-[2.2rem] md:p-7">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-200/80">Visitor Journey</p>
-              <div className="decision-path-grid mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="decision-path-grid mobile-2-cols mt-4 grid grid-cols-2 gap-2.5 md:mt-5 md:gap-3 sm:grid-cols-2">
                 {clientJourney.map((step) => (
-                  <div key={step.phase} className="decision-path-step rounded-[1.1rem] border border-white/8 bg-[#06090f]/55 p-4">
-                    <div className="flex items-center gap-3">
-                      <span className="font-display text-lg font-black text-cyan-300">{step.phase}</span>
-                      <h3 className="text-sm font-bold text-white">{text(step.title.ar, step.title.en)}</h3>
+                  <div key={step.phase} className="decision-path-step rounded-[1rem] border border-white/8 bg-[#06090f]/55 p-3 md:rounded-[1.1rem] md:p-4">
+                    <div className="flex items-center gap-2 md:gap-3">
+                      <span className="font-display text-sm font-black text-cyan-300 md:text-lg">{step.phase}</span>
+                      <h3 className="text-xs font-bold text-white md:text-sm">{text(step.title.ar, step.title.en)}</h3>
                     </div>
-                    <p className="mt-2 text-xs leading-6 text-slate-400">{text(step.handoff.ar, step.handoff.en)}</p>
+                    <p className="mt-1.5 text-[11px] leading-5 text-slate-400 md:mt-2 md:text-xs md:leading-6">{text(step.handoff.ar, step.handoff.en)}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-3">
-            {servicePackages.map((pack, index) => (
-              <motion.article
-                key={pack.name.en}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                className={`relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-gradient-to-br ${pack.accent} p-5 md:rounded-[2.2rem] md:p-7`}
-              >
-                <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-white/5 blur-3xl" />
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
-                  {text('مناسب لـ', 'Best for')}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-slate-300">{text(pack.bestFor.ar, pack.bestFor.en)}</p>
-                <h3 className="mt-5 font-display text-2xl font-bold leading-9 text-white">
-                  {text(pack.name.ar, pack.name.en)}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-400">{text(pack.promise.ar, pack.promise.en)}</p>
-                <div className="mt-6 space-y-2 border-t border-white/10 pt-5">
-                  {pack.deliverables.map((deliverable) => (
-                    <div key={deliverable.en} className="flex items-start gap-2 text-sm leading-6 text-slate-300">
-                      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
-                      <span>{text(deliverable.ar, deliverable.en)}</span>
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 lg:grid-cols-3 md:gap-4">
+            {servicePackages.map((pack, index) => {
+              const PackIcon = [Building2, ShoppingCart, BrainCircuit][index % 3] ?? Rocket;
+              const isHighlightedPack = index === 1;
+              return (
+                <motion.article
+                  key={pack.name.en}
+                  initial={shouldReduceMotion ? false : { opacity: 0.94, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: Math.min(index * 0.06, 0.2), duration: 0.32 }}
+                  className={`relative flex flex-col overflow-hidden rounded-[1.2rem] border bg-gradient-to-br ${pack.accent} p-3.5 transition-all hover:border-teal-400/45 md:rounded-[2.2rem] md:p-7 ${
+                    isHighlightedPack ? 'border-teal-400/50 shadow-[0_20px_50px_-30px_rgba(20,184,166,0.45)]' : 'border-white/10'
+                  }`}
+                >
+                  <div className="mb-2.5 flex items-center justify-between gap-2 md:mb-4">
+                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-teal-500/20 bg-teal-500/10 text-teal-600 md:h-11 md:w-11 md:rounded-2xl">
+                      <PackIcon className="h-4 w-4 md:h-5 md:w-5" />
                     </div>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
+                    {isHighlightedPack ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-sm md:text-xs">
+                        <Sparkles className="h-3 w-3" />
+                        <span>{text('الأكثر مرونة', 'Most Flexible')}</span>
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500 md:text-[11px] md:tracking-[0.2em]">
+                    {text('مناسب لـ', 'Best for')}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-300 md:mt-2 md:text-sm md:leading-7">{text(pack.bestFor.ar, pack.bestFor.en)}</p>
+                  <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-white md:mt-4 md:text-2xl md:leading-9">
+                    {text(pack.name.ar, pack.name.en)}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-3 md:text-sm md:leading-7">{text(pack.promise.ar, pack.promise.en)}</p>
+                  <div className="mt-3 space-y-1.5 border-t border-white/10 pt-2.5 md:mt-6 md:space-y-2 md:pt-5">
+                    {pack.deliverables.map((deliverable) => (
+                      <div key={deliverable.en} className="flex items-start gap-1.5 text-[11px] leading-4 text-slate-300 md:gap-2 md:text-sm md:leading-6">
+                        <BadgeCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-500 md:h-4 md:w-4" />
+                        <span>{text(deliverable.ar, deliverable.en)}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <Link
+                    className={`mt-auto inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-bold transition-all md:mt-6 md:min-h-11 md:text-sm ${
+                      isHighlightedPack
+                        ? 'btn-primary w-full'
+                        : 'btn-secondary w-full'
+                    }`}
+                    to={localizePath('/contact/brief')}
+                  >
+                    <span>{text('اطلب هذا المسار', 'Start this track')}</span>
+                    <ArrowUpLeft className="h-3.5 w-3.5 md:h-4 md:w-4" />
+                  </Link>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1472,7 +1983,7 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="decision-path-grid grid grid-cols-2 gap-3 md:hidden">
+          <div className="mobile-2-cols decision-path-grid grid grid-cols-2 gap-2.5 md:hidden">
             {processCards.map((step, index) => renderProcessStepCard(step, index))}
           </div>
           <div className="decision-path-grid hidden gap-6 md:grid md:grid-cols-2 xl:grid-cols-4">
@@ -1502,16 +2013,16 @@ const HomePage = () => {
             </Link>
           </div>
 
-          <div className="grid gap-4 md:hidden">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:hidden">
             {mobileShowcaseProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} emphasis={project.featured ? 'latest' : 'default'} linkMode="live" project={project} />
             ))}
-            <Link className="btn-primary mt-1 inline-flex min-h-12 items-center justify-center gap-2" to={localizePath('/projects')}>
-              {text('عرض كل الأعمال السابقة', 'View all previous work')}
-              <ArrowUpLeft className="h-4 w-4" />
-            </Link>
           </div>
-          <div className="hidden gap-12 md:grid md:grid-cols-2 xl:grid-cols-3">
+          <Link className="btn-primary mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 md:hidden" to={localizePath('/projects')}>
+            {text('عرض أحدث المشاريع', 'View latest projects')}
+            <ArrowUpLeft className="h-4 w-4" />
+          </Link>
+          <div className="hidden gap-6 md:grid md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
             {showcaseProjects.map((project, idx) => (
               <motion.div
                 key={project.slug}
@@ -1520,7 +2031,7 @@ const HomePage = () => {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
               >
-                <ProjectCard project={project} />
+                <ProjectCard emphasis={project.featured ? 'latest' : 'default'} linkMode="live" project={project} />
               </motion.div>
             ))}
           </div>
@@ -1583,17 +2094,17 @@ const HomePage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap md:gap-5 md:pt-4"
+                className="mobile-2-cols grid grid-cols-2 gap-2.5 pt-3 sm:flex sm:flex-wrap md:gap-5 md:pt-4"
               >
-              <Link className="btn-primary group text-base shadow-[0_15px_40px_rgba(45,212,191,0.5)] hover:shadow-[0_20px_60px_rgba(45,212,191,0.7)] md:px-10 md:py-5 md:text-xl" to={localizePath('/contact')}>
-                  {text('ناقش احتياج شركتك', 'Discuss your company need')}
-                  <ArrowUpLeft className="h-5 w-5 transition-transform group-hover:-translate-y-1 md:h-6 md:w-6" />
+              <Link className="btn-primary group w-full justify-center px-3 py-3 text-xs shadow-[0_15px_40px_rgba(45,212,191,0.5)] hover:shadow-[0_20px_60px_rgba(45,212,191,0.7)] sm:w-auto sm:text-base md:px-10 md:py-5 md:text-xl" to={localizePath('/contact')}>
+                  <span className="truncate">{text('ناقش احتياج شركتك', 'Discuss your company need')}</span>
+                  <ArrowUpLeft className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 md:h-6 md:w-6" />
                 </Link>
-                <a className="btn-secondary glass-card group flex items-center gap-3 break-all text-sm hover:bg-white/10 md:px-8 md:py-4 md:text-lg" href={`mailto:${portfolioProfile.email}`}>
-                  <motion.span whileHover={{ rotate: 15 }} className="rounded-full border border-cyan-400/30 bg-cyan-400/20 p-2.5 text-cyan-300 shadow-inner transition-colors group-hover:bg-cyan-400 group-hover:text-black md:p-3">
-                    <Mail className="h-5 w-5 md:h-6 md:w-6" />
+                <a className="btn-secondary contact-direct-btn group flex w-full items-center justify-center gap-2 px-3 py-3 text-xs sm:w-auto sm:gap-3 sm:text-sm md:px-8 md:py-4 md:text-lg" href={`mailto:${portfolioProfile.email}`}>
+                  <motion.span whileHover={{ rotate: 15 }} className="contact-direct-btn-icon inline-flex rounded-full border border-teal-500/30 bg-teal-500/15 p-1.5 shadow-inner transition-colors sm:p-2 md:p-2.5">
+                    <Mail className="h-4 w-4 md:h-5 md:w-5" />
                   </motion.span>
-                  {text('راسلنا مباشرة', 'Email us directly')}
+                  <span className="truncate">{text('راسلنا مباشرة', 'Email us directly')}</span>
                 </a>
               </motion.div>
             </div>
@@ -1666,45 +2177,45 @@ const HomePage = () => {
               )}
             </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-5">
             {successStories.map((story, index) => {
               const StoryIcon = story.icon;
               return (
                 <motion.div
                   key={story.titleEn}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0.94, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: Math.min(index * 0.05, 0.2), duration: 0.3 }}
                   whileHover={{ y: -6 }}
-                  className="group relative overflow-hidden rounded-[1.6rem] border border-white/8 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-6 backdrop-blur-lg transition-all md:rounded-[2.5rem] md:p-8"
+                  className="group relative overflow-hidden rounded-[1.2rem] border border-white/8 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-3 backdrop-blur-lg transition-all md:rounded-[2.5rem] md:p-8"
                 >
                   <div className="absolute inset-0 z-0 bg-gradient-to-br from-transparent via-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className={`absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gradient-to-br ${story.colorEn} opacity-5 group-hover:opacity-15 blur-3xl transition-opacity duration-500`} />
 
-                  <div className="relative z-10 space-y-5">
-                    <div className="flex items-start justify-between">
-                      <div className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${story.colorEn} shadow-lg`}>
-                        <StoryIcon className="h-7 w-7 text-white" />
+                  <div className="relative z-10 space-y-2.5 md:space-y-5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className={`inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${story.colorEn} shadow-lg md:h-14 md:w-14 md:rounded-2xl`}>
+                        <StoryIcon className="h-4 w-4 text-white md:h-7 md:w-7" />
                       </div>
-                      <span className="inline-flex rounded-full bg-cyan-400/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-cyan-300 border border-cyan-400/20">
+                      <span className="inline-flex rounded-full bg-cyan-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300 border border-cyan-400/20 md:px-2.5 md:py-1 md:text-[11px] md:tracking-widest">
                         {text(story.categoryAr, story.categoryEn)}
                       </span>
                     </div>
 
-                    <div className="space-y-2">
-                      <h3 className="text-lg md:text-xl font-bold text-white leading-tight">{text(story.titleAr, story.titleEn)}</h3>
-                      <p className="text-sm leading-6 text-slate-400">{text(story.descAr, story.descEn)}</p>
+                    <div className="space-y-1.5 md:space-y-2">
+                      <h3 className="text-sm md:text-xl font-bold text-white leading-snug">{text(story.titleAr, story.titleEn)}</h3>
+                      <p className="text-xs leading-5 text-slate-400 md:text-sm md:leading-6">{text(story.descAr, story.descEn)}</p>
                     </div>
 
-                    <div className="border-t border-white/10 pt-4 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <TrendingUp className="h-4 w-4 text-cyan-400" />
-                        <p className="text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400">
+                    <div className="border-t border-white/10 pt-2.5 space-y-1 md:pt-4 md:space-y-2">
+                      <div className="flex items-center gap-1.5 md:gap-2">
+                        <TrendingUp className="h-3.5 w-3.5 shrink-0 text-cyan-400 md:h-4 md:w-4" />
+                        <p className="text-xs md:text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400">
                           {text(story.resultAr, story.resultEn)}
                         </p>
                       </div>
-                      <p className="text-xs text-slate-500">{text('المدة:', 'Timeline:')} {text(story.timelineAr, story.timelineEn)}</p>
+                      <p className="text-[11px] text-slate-500 md:text-xs">{text('المدة:', 'Timeline:')} {text(story.timelineAr, story.timelineEn)}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -1797,22 +2308,24 @@ const HomePage = () => {
               )}
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {clientResults.map((result, index) => (
-              <motion.div
-                key={result.metricEn}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group relative overflow-hidden rounded-[1.6rem] border border-white/8 bg-gradient-to-br from-white/[0.03] to-transparent p-5 backdrop-blur-md transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/[0.05] hover:shadow-[0_20px_50px_rgba(45,212,191,0.15)] md:rounded-[2rem] md:p-6"
-              >
-                <div className="absolute inset-0 z-0 bg-gradient-to-br from-transparent via-transparent to-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="mobile-2-cols grid grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-4 md:gap-4">
+            {clientResults.map((result, index) => {
+              const ResultIcon = clientResultIcons[index % clientResultIcons.length];
+              return (
+                <motion.div
+                  key={result.metricEn}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="surface-card group relative overflow-hidden rounded-[1.6rem] border border-white/8 bg-gradient-to-br from-white/[0.03] to-transparent p-4 backdrop-blur-md transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/[0.05] hover:shadow-[0_20px_50px_rgba(45,212,191,0.15)] sm:p-5 md:rounded-[2rem] md:p-6"
+                >
+                  <div className="absolute inset-0 z-0 bg-gradient-to-br from-transparent via-transparent to-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                <div className="relative z-10 space-y-4">
-                  <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${result.iconBg} shadow-lg md:h-14 md:w-14`}>
-                    <Zap className="h-6 w-6 text-white md:h-7 md:w-7" />
-                  </div>
+                  <div className="relative z-10 space-y-3 sm:space-y-4">
+                    <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${result.iconBg} shadow-lg sm:h-12 sm:w-12 md:h-14 md:w-14`}>
+                      <ResultIcon className="h-5 w-5 text-white sm:h-6 sm:w-6 md:h-7 md:w-7" />
+                    </div>
 
                   <div>
                     <p className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400 drop-shadow-sm mb-1">
@@ -1829,7 +2342,8 @@ const HomePage = () => {
                   </div>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1855,31 +2369,31 @@ const HomePage = () => {
               )}
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
             {teamHighlights.map((team, index) => (
               <motion.div
                 key={team.roleEn}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.12, type: 'spring', bounce: 0.3 }}
+                initial={shouldReduceMotion ? false : { opacity: 0.94, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: Math.min(index * 0.05, 0.2), duration: 0.3 }}
                 whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-[1.6rem] border border-white/8 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-6 backdrop-blur-lg transition-all md:rounded-[2.5rem] md:p-8"
+                className="group relative overflow-hidden rounded-[1.2rem] border border-white/8 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-3 backdrop-blur-lg transition-all md:rounded-[2.5rem] md:p-8"
               >
                 <div className="absolute inset-0 z-0 bg-gradient-to-br from-transparent via-white/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className={`absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br ${team.colorEn} opacity-10 group-hover:opacity-20 blur-2xl transition-opacity duration-500`} />
 
-                <div className="relative z-10 space-y-5">
-                  <div className={`inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${team.colorEn} shadow-lg`}>
-                    <Users className="h-8 w-8 text-white" />
+                <div className="relative z-10 space-y-2.5 md:space-y-5">
+                  <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${team.colorEn} shadow-lg md:h-16 md:w-16 md:rounded-2xl`}>
+                    <Users className="h-5 w-5 text-white md:h-8 md:w-8" />
                   </div>
 
                   <div>
-                    <p className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400 mb-2">
+                    <p className="text-2xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-400 mb-1 md:mb-2">
                       {text(team.countAr, team.countEn)}
                     </p>
-                    <h3 className="text-lg md:text-xl font-bold text-white mb-2">{text(team.roleAr, team.roleEn)}</h3>
-                    <p className="text-sm leading-6 text-slate-400">{text(team.expertiseAr, team.expertiseEn)}</p>
+                    <h3 className="text-sm md:text-xl font-bold text-white mb-1 md:mb-2">{text(team.roleAr, team.roleEn)}</h3>
+                    <p className="text-xs leading-5 text-slate-400 md:text-sm md:leading-6">{text(team.expertiseAr, team.expertiseEn)}</p>
                   </div>
 
                   <div className="h-1 w-0 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500 transition-all duration-500 group-hover:w-12" />
@@ -1905,7 +2419,7 @@ const HomePage = () => {
               </span>
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 lg:grid-cols-3 md:gap-4">
             {keyFeatures.map((feature, index) => {
               const FeatureIcon = feature.icon;
               return (
@@ -1916,17 +2430,17 @@ const HomePage = () => {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
                   whileHover={{ y: -4, scale: 1.02 }}
-                  className="group relative overflow-hidden rounded-[1.6rem] border border-white/8 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-5 backdrop-blur-md transition-all md:rounded-[2rem] md:p-6"
+                  className="group relative overflow-hidden rounded-[1.15rem] border border-white/8 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-3 backdrop-blur-md transition-all md:rounded-[2rem] md:p-6"
                 >
                   <div className="absolute inset-0 z-0 bg-gradient-to-br from-transparent via-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                  <div className="relative z-10 space-y-4">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-violet-500/20 text-cyan-400 group-hover:from-cyan-400/40 group-hover:to-violet-500/40 transition-colors duration-300">
-                      <FeatureIcon className="h-6 w-6" />
+                  <div className="relative z-10 space-y-2.5 md:space-y-4">
+                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400/20 to-violet-500/20 text-cyan-400 group-hover:from-cyan-400/40 group-hover:to-violet-500/40 transition-colors duration-300 md:h-12 md:w-12 md:rounded-xl">
+                      <FeatureIcon className="h-4 w-4 md:h-6 md:w-6" />
                     </div>
 
                     <div>
-                      <h3 className="font-display text-base md:text-lg font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
+                      <h3 className="font-display text-sm md:text-lg font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
                         {text(feature.featureAr, feature.featureEn)}
                       </h3>
                       <p className="text-sm text-slate-400 leading-6 group-hover:text-slate-300 transition-colors">
@@ -1987,7 +2501,7 @@ const HomePage = () => {
               )}
             </p>
 
-            <div className="mt-7 grid grid-cols-3 gap-2">
+            <div className="mobile-2-cols mt-6 grid grid-cols-3 gap-2">
               {frequentlyAskedQuestions.slice(0, 3).map((item, index) => {
                 const visual = faqVisuals[index];
                 const Icon = visual.icon;
@@ -2042,9 +2556,9 @@ const HomePage = () => {
                     className="absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent"
                   />
 
-                  <div className="relative z-10 flex w-full items-start gap-4 p-4 text-start md:p-6">
-                    <span className={`mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[1.15rem] bg-gradient-to-br ${visual.accent} text-white shadow-xl ${visual.glow}`}>
-                      <Icon className="h-5 w-5" />
+                  <div className="relative z-10 flex w-full items-start gap-3 p-3.5 text-start md:gap-4 md:p-6">
+                    <span className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.95rem] bg-gradient-to-br ${visual.accent} text-white shadow-xl ${visual.glow} md:mt-1 md:h-12 md:w-12 md:rounded-[1.15rem]`}>
+                      <Icon className="h-4 w-4 md:h-5 md:w-5" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-2">
@@ -2134,7 +2648,7 @@ const HomePage = () => {
               )}
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="mobile-2-cols grid grid-cols-2 md:grid-cols-3 gap-2.5 md:gap-6">
             {/* Case Studies Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}

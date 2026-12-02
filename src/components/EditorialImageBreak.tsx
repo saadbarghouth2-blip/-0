@@ -53,7 +53,7 @@ const EditorialImageBreak = ({
         width={1200}
         height={800}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#06090f]/88 via-[#06090f]/14 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#06090f]/35 via-transparent to-transparent" />
     </motion.figure>
   );
 

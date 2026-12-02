@@ -78,7 +78,7 @@ const ProcessPage = () => {
   usePageMetadata(getPageSeoByPath('/process', lang));
 
   return (
-    <div className="relative pt-10 pb-16 md:pt-24 md:pb-32">
+    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-cyan-600/10 blur-[200px] rounded-full animate-pulse" />

@@ -45,7 +45,7 @@ const PricingPage = () => {
   usePageMetadata(getPageSeoByPath('/pricing', lang));
 
   return (
-    <main className="relative overflow-hidden pt-10 pb-16 md:pt-24 md:pb-28">
+    <main className="relative overflow-hidden pt-5 pb-16 md:pt-8 md:pb-28">
       <div className="pointer-events-none absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,0.18),transparent_34%),linear-gradient(180deg,rgba(5,10,18,0),rgba(5,10,18,0.82))]" />
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 md:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">

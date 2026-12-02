@@ -79,7 +79,7 @@ const ContactBriefPage = () => {
   const progressPercentage = (currentStep / 4) * 100;
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-20">
+    <section className="relative overflow-hidden pb-20 pt-5 md:pb-28 md:pt-8">
       {/* Background Ornaments */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="mobile-ornament absolute right-[-8%] top-16 h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[150px]" />

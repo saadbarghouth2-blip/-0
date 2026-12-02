@@ -327,7 +327,7 @@ const AboutPage = () => {
   usePageMetadata(getPageSeoByPath('/about', lang));
 
   return (
-    <section ref={containerRef} className="relative pb-16 pt-10 md:min-h-screen md:pb-24 md:pt-24">
+    <section ref={containerRef} className="relative pb-16 pt-0 md:min-h-screen md:pb-24">
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="mobile-ornament absolute top-[10%] left-[-20%] h-[80vw] w-[80vw] rounded-full bg-cyan-600/10 opacity-70 blur-[180px] animate-pulse" />
         <div className="mobile-ornament absolute bottom-[20%] right-[-10%] h-[60vw] w-[60vw] rounded-full bg-violet-600/10 opacity-60 blur-[150px]" />
@@ -483,7 +483,7 @@ const AboutPage = () => {
 
           <div className="mx-auto mt-10 max-w-6xl md:mt-20">
             <h3 className="mb-5 text-center font-display text-xl font-bold text-white md:mb-10 md:text-3xl">{content.traitsTitle}</h3>
-            <div className="grid gap-3 md:hidden">
+            <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:hidden">
               {traits.map((item, index) => renderTraitCard(item, index))}
             </div>
             <div className="hidden gap-4 md:grid md:grid-cols-2 md:gap-5">
@@ -504,9 +504,9 @@ const AboutPage = () => {
                   ? 'نعرض طريقة التفكير، منهجية التسليم، ودلائل الثقة بشكل واضح. هذا يجعل الشركة تبدو منظمة لأن التجربة نفسها منظمة.'
                   : 'You see the thinking, delivery method, and trust proof clearly. The company feels organized because the experience itself is organized.'}
               </p>
-              <div className="mt-6 grid grid-cols-2 gap-3">
+              <div className="mobile-2-cols mt-4 grid grid-cols-2 gap-2.5 md:mt-6 md:gap-3">
                 {trustSignals.map((signal) => (
-                  <div key={signal.label.en} className="rounded-[1.15rem] border border-white/8 bg-[#06090f]/45 p-4">
+                  <div key={signal.label.en} className="rounded-[1rem] border border-white/8 bg-[#06090f]/45 p-3 md:rounded-[1.15rem] md:p-4">
                     <p className="font-display text-lg font-bold text-cyan-200">{signal.value}</p>
                     <p className="mt-1 text-xs leading-5 text-slate-400">{isArabic ? signal.label.ar : signal.label.en}</p>
                   </div>

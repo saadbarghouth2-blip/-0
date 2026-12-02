@@ -43,11 +43,11 @@ const PageImageShowcaseSection = ({ showcase }: PageImageShowcaseProps) => {
         transition={{ duration: 0.45 }}
         viewport={{ once: true, amount: 0.25 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        className={`group overflow-hidden rounded-lg border border-slate-200 bg-white p-1.5 shadow-sm ${wrapperClassName}`}
+        className={`group overflow-hidden rounded-2xl border border-teal-500/15 bg-white p-2 shadow-[0_14px_38px_-24px_rgba(11,37,48,0.22)] transition-all duration-500 hover:border-teal-500/35 hover:shadow-[0_22px_50px_-24px_rgba(13,148,136,0.28)] ${wrapperClassName}`}
       >
         <ProjectImage
           alt={imageAlt(image)}
-          className={`${className} transition-transform duration-700 group-hover:scale-[1.015]`}
+          className={`${className} transition-transform duration-700 group-hover:scale-[1.025]`}
           loading="lazy"
           src={image.src}
           width={1200}
@@ -73,15 +73,15 @@ const PageImageShowcaseSection = ({ showcase }: PageImageShowcaseProps) => {
     <div className="grid gap-3 sm:grid-cols-2">
         {renderImage(
           primaryImage,
-          'h-[220px] w-full rounded-md object-cover sm:h-[300px]',
+          'h-[220px] w-full rounded-xl object-cover sm:h-[300px]',
         )}
         {renderImage(
           secondaryImage,
-          'h-[220px] w-full rounded-md object-cover sm:h-[300px]',
+          'h-[220px] w-full rounded-xl object-cover sm:h-[300px]',
         )}
         {renderImage(
           tertiaryImage,
-          'h-[220px] w-full rounded-md object-cover sm:col-span-2 sm:h-[280px]',
+          'h-[220px] w-full rounded-xl object-cover sm:col-span-2 sm:h-[280px]',
         )}
     </div>
   );
@@ -90,11 +90,11 @@ const PageImageShowcaseSection = ({ showcase }: PageImageShowcaseProps) => {
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {renderImage(
           primaryImage,
-          'h-[220px] w-full rounded-md object-cover sm:h-[300px] lg:h-[320px]',
+          'h-[220px] w-full rounded-xl object-cover sm:h-[300px] lg:h-[320px]',
         )}
         {renderImage(
           secondaryImage,
-          'h-[220px] w-full rounded-md object-cover sm:h-[300px] lg:h-[260px]',
+          'h-[220px] w-full rounded-xl object-cover sm:h-[300px] lg:h-[260px]',
         )}
     </div>
   );

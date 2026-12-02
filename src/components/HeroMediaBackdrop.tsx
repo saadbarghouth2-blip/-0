@@ -19,7 +19,7 @@ const HeroMediaBackdrop = ({ media, fallbackMedia, isArabic }: HeroMediaBackdrop
       <motion.img
         alt={fallbackAlt}
         animate={{ scale: 1.04 }}
-        className="h-full w-full scale-[1.04] object-cover opacity-100 saturate-[1.08] contrast-[1.04]"
+        className="hero-backdrop-media h-full w-full scale-[1.04] object-cover object-[center_22%] opacity-100 saturate-[1.08] contrast-[1.04]"
         fetchPriority="high"
         initial={{ scale: 1.12 }}
         loading="eager"
@@ -32,7 +32,7 @@ const HeroMediaBackdrop = ({ media, fallbackMedia, isArabic }: HeroMediaBackdrop
         <motion.video
           aria-label={mediaAlt}
           autoPlay
-          className="absolute inset-0 h-full w-full scale-[1.04] object-cover opacity-100 saturate-[1.08] contrast-[1.04]"
+          className="hero-backdrop-media absolute inset-0 h-full w-full scale-[1.04] object-cover object-[center_22%] opacity-100 saturate-[1.08] contrast-[1.04]"
           initial={{ scale: 1.1 }}
           animate={{ scale: 1.04 }}
           loop
@@ -43,15 +43,15 @@ const HeroMediaBackdrop = ({ media, fallbackMedia, isArabic }: HeroMediaBackdrop
         />
       ) : null}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#03060b]/55 via-[#06090f]/28 to-[#06090f]/92" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#03060b]/24 via-[#06090f]/45 to-[#06090f]/98 md:from-[#03060b]/50 md:via-[#06090f]/28 md:to-[#06090f]/92" />
       <div
         className={`pointer-events-none absolute inset-0 ${
           isArabic
-            ? 'bg-gradient-to-l from-[#03191c]/90 via-[#06090f]/58 to-[#06090f]/34'
-            : 'bg-gradient-to-r from-[#03191c]/90 via-[#06090f]/58 to-[#06090f]/34'
+            ? 'bg-gradient-to-l from-[#03191c]/75 via-[#06090f]/52 to-[#06090f]/28 md:from-[#03191c]/90 md:via-[#06090f]/58 md:to-[#06090f]/34'
+            : 'bg-gradient-to-r from-[#03191c]/75 via-[#06090f]/52 to-[#06090f]/28 md:from-[#03191c]/90 md:via-[#06090f]/58 md:to-[#06090f]/34'
         }`}
       />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#06090f] to-transparent md:h-56" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#06090f] via-[#06090f]/86 to-transparent md:h-56 md:via-[#06090f]/35" />
     </div>
   );
 };

@@ -187,7 +187,7 @@ const TeamPage = () => {
   usePageMetadata(getPageSeoByPath('/team', lang));
 
   return (
-    <div className="team-page relative pb-10 pt-6 md:pb-24 md:pt-20">
+    <div className="team-page relative pb-10 pt-5 md:pb-24 md:pt-8">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-cyan-600/10 blur-[200px] rounded-full animate-pulse" />

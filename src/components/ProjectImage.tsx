@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 interface ProjectImageProps {
   src?: string;
@@ -6,6 +6,7 @@ interface ProjectImageProps {
   className?: string;
   fallbackSrc?: string;
   fallbacks?: string[];
+  fallback?: ReactNode;
   loading?: 'eager' | 'lazy';
   sizes?: string;
   fetchPriority?: 'high' | 'low' | 'auto';
@@ -19,6 +20,7 @@ const ProjectImage = ({
   className,
   fallbackSrc,
   fallbacks = [],
+  fallback,
   loading = 'lazy',
   sizes,
   fetchPriority,
@@ -32,6 +34,10 @@ const ProjectImage = ({
   );
 
   if (hasFailed || sources.length === 0) {
+    if (fallback) {
+      return <>{fallback}</>;
+    }
+
     return (
       <div
         aria-label={alt}

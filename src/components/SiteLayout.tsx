@@ -1236,7 +1236,7 @@ const SiteLayout = () => {
         </AnimatePresence>
       </motion.header>
       {/* Spacer to push content below fixed navbar */}
-      <div className="h-[60px] lg:h-[88px]" aria-hidden="true" />
+      <div className="h-[56px] lg:h-[74px]" aria-hidden="true" />
 
       <main id="main-content" aria-label={t('header.skipToContent')} className="relative overflow-x-hidden">
         {import.meta.env.SSR ? (

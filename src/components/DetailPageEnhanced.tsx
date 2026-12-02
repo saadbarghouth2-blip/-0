@@ -129,7 +129,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="service-detail-content relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-20"
+      className="service-detail-content relative overflow-hidden pb-20 pt-0 md:pb-28 md:pt-0"
     >
       {/* Animated background */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
@@ -143,7 +143,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative left-1/2 right-1/2 -mx-[50vw] flex min-h-[30rem] w-screen items-end overflow-hidden px-3 pb-5 pt-12 sm:min-h-[34rem] sm:px-6 sm:pb-7 sm:pt-20 md:min-h-[42rem] md:px-10 md:pb-10 md:pt-[7.5rem] lg:min-h-[46rem] lg:px-14"
+          className="relative left-1/2 right-1/2 -mx-[50vw] -mt-[56px] flex min-h-[30rem] w-screen items-end overflow-hidden px-3.5 pb-6 pt-44 sm:min-h-[34rem] sm:px-6 sm:pb-7 sm:pt-32 md:min-h-[42rem] md:px-10 md:pb-10 md:pt-40 lg:-mt-[74px] lg:min-h-[46rem] lg:px-14"
         >
           <HeroMediaBackdrop fallbackMedia={heroFallbackMedia} isArabic={isArabic} media={heroMedia} />
           <div className={heroGridClass}>
@@ -158,7 +158,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className={`${heroComposition === 'centered' ? 'mx-auto max-w-[14ch]' : heroComposition === 'split-media' ? 'max-w-[13ch]' : 'max-w-[12ch]'} mt-4 font-display text-[2.45rem] font-black leading-[1.04] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)] sm:text-[3.35rem] md:text-7xl lg:text-[5.25rem]`}
+                className={`${heroComposition === 'centered' ? 'mx-auto max-w-[15ch]' : heroComposition === 'split-media' ? 'max-w-[15ch]' : 'max-w-[15ch]'} mt-2 font-display text-[1.5rem] font-black leading-[1.15] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)] sm:text-[2.6rem] md:mt-4 md:text-6xl lg:text-[4.85rem] lg:leading-[1.06]`}
               >
                 {heroTitle ? text(heroTitle) : text(page.title)}
               </motion.h1>
@@ -166,7 +166,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className={`${heroComposition === 'centered' ? 'mx-auto' : ''} mt-5 max-w-3xl text-base font-semibold leading-8 text-slate-100 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)] md:text-xl md:leading-9`}
+                className={`${heroComposition === 'centered' ? 'mx-auto' : ''} mt-2.5 max-w-3xl text-[0.82rem] font-medium leading-6 text-slate-100/95 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)] sm:text-base sm:leading-7 md:mt-5 md:text-xl md:leading-9`}
               >
                 {heroLead ? text(heroLead) : text(page.summary)}
               </motion.p>
@@ -192,7 +192,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
               <p className="mt-2 text-sm leading-7 text-white">{text(page.promise)}</p>
 
               {/* Metrics */}
-              <div className="mt-5 grid gap-2">
+              <div className="mobile-2-cols mt-3 grid grid-cols-2 gap-2 md:mt-5">
                 {page.metrics.slice(0, 2).map((metric, idx) => (
                   <motion.div
                     key={`${metric.value}-${metric.label.en}`}
@@ -370,12 +370,12 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
             <h2 className="font-display text-3xl font-bold text-white mb-8">
               {isArabic ? 'مصفوفة القرار' : 'Decision matrix'}
             </h2>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
               {page.decisionMatrix.map((item) => (
-                <div key={item.label.en} className="rounded-xl border border-white/10 bg-white/[0.035] p-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-cyan-300">{text(item.label)}</p>
-                  <h3 className="mt-3 font-display text-xl font-bold text-white">{text(item.value)}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-400">{text(item.note)}</p>
+                <div key={item.label.en} className="rounded-xl border border-white/10 bg-white/[0.035] p-3 md:p-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-cyan-300 md:text-xs">{text(item.label)}</p>
+                  <h3 className="mt-2 font-display text-sm font-bold leading-snug text-white md:mt-3 md:text-xl">{text(item.value)}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-3 md:text-sm md:leading-7">{text(item.note)}</p>
                 </div>
               ))}
             </div>
@@ -387,16 +387,16 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-16 md:mt-24"
+            className="mt-12 md:mt-24"
           >
-            <h2 className="font-display text-3xl font-bold text-white mb-8">
+            <h2 className="font-display text-2xl font-bold text-white mb-5 md:text-3xl md:mb-8">
               {isArabic ? 'سيناريوهات واقعية' : 'Real scenarios'}
             </h2>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 md:gap-4">
               {page.scenarios.map((item) => (
-                <div key={item.title.en} className="rounded-xl border border-cyan-500/15 bg-cyan-500/5 p-5">
-                  <h3 className="font-display text-xl font-bold text-white">{text(item.title)}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-400">{text(item.body)}</p>
+                <div key={item.title.en} className="rounded-xl border border-cyan-500/15 bg-cyan-500/5 p-3 md:p-5">
+                  <h3 className="font-display text-sm font-bold leading-snug text-white md:text-xl">{text(item.title)}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-3 md:text-sm md:leading-7">{text(item.body)}</p>
                 </div>
               ))}
             </div>
@@ -408,17 +408,17 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.62 }}
-            className="mt-16 md:mt-24"
+            className="mt-12 md:mt-24"
           >
-            <h2 className="font-display text-3xl font-bold text-white mb-8">
+            <h2 className="font-display text-2xl font-bold text-white mb-5 md:text-3xl md:mb-8">
               {isArabic ? 'مخرجات وأدوات العمل' : 'Tools and deliverables'}
             </h2>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
               {page.toolsDeliverables.map((item) => (
-                <div key={item.name.en} className="rounded-xl border border-white/10 bg-white/[0.035] p-5">
-                  <h3 className="font-display text-xl font-bold text-white">{text(item.name)}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-400">{text(item.description)}</p>
-                  <p className="mt-4 border-t border-white/10 pt-3 text-xs font-semibold text-emerald-300">{text(item.impact)}</p>
+                <div key={item.name.en} className="rounded-xl border border-white/10 bg-white/[0.035] p-3 md:p-5">
+                  <h3 className="font-display text-sm font-bold leading-snug text-white md:text-xl">{text(item.name)}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-3 md:text-sm md:leading-7">{text(item.description)}</p>
+                  <p className="mt-2.5 border-t border-white/10 pt-2 text-[11px] font-semibold text-emerald-300 md:mt-4 md:pt-3 md:text-xs">{text(item.impact)}</p>
                 </div>
               ))}
             </div>

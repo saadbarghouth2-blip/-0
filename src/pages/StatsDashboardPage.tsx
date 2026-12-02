@@ -259,7 +259,7 @@ const StatsDashboard = () => {
   ];
 
   return (
-    <div className="relative pt-6 pb-10 md:pt-24 md:pb-32">
+    <div className="relative pt-5 pb-10 md:pt-8 md:pb-32">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-cyan-600/10 blur-[200px] rounded-full animate-pulse" />
@@ -359,7 +359,7 @@ const StatsDashboard = () => {
               </div>
 
               {/* High-Tech Regional Mesh Map Container */}
-              <div className="stats-map-container relative min-h-[300px] overflow-hidden rounded-[1.4rem] border border-slate-200/80 bg-slate-50/70 p-2 shadow-inner dark:border-white/10 dark:bg-[#06101a]/90 md:min-h-[400px] md:rounded-[1.6rem]">
+              <div className="stats-map-container relative min-h-[210px] overflow-hidden rounded-[1.4rem] border border-slate-200/80 bg-slate-50/70 p-2 shadow-inner dark:border-white/10 dark:bg-[#06101a]/90 md:min-h-[400px] md:rounded-[1.6rem]">
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px]" />
 
                 {/* Floating Top Ribbon */}
@@ -377,7 +377,7 @@ const StatsDashboard = () => {
                 </div>
 
                 {/* Regional SVG Map */}
-                <svg viewBox="0 0 500 320" className="relative z-10 h-full min-h-[300px] w-full md:min-h-[400px]" aria-label={text('خريطة انتشار نطق', 'Notaq reach map')}>
+                <svg viewBox="0 0 500 320" className="relative z-10 h-full min-h-[210px] w-full md:min-h-[400px]" aria-label={text('خريطة انتشار نطق', 'Notaq reach map')}>
                   <defs>
                     <linearGradient id="meshGrad" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stopColor="#0d9488" stopOpacity="0.8" />

@@ -264,7 +264,7 @@ const CaseStudyCard = ({ study, isArabic }: { study: typeof caseStudies[0]; isAr
                 className="space-y-6"
               >
                 {/* SVG Progress Rings */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:gap-4">
                   {study.results.metrics.map((metric, i) => {
                     const radius = 24;
                     const strokeWidth = 4;
@@ -393,7 +393,7 @@ const CaseStudiesPage = () => {
   usePageMetadata(getPageSeoByPath('/case-studies', lang));
 
   return (
-    <div className="relative pt-10 pb-16 md:pt-24 md:pb-32">
+    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
       {/* Background Decorations */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="mobile-ornament absolute top-[5%] left-[-15%] h-[70vw] w-[70vw] rounded-full bg-cyan-600/10 opacity-70 blur-[180px] animate-pulse" />
@@ -434,9 +434,9 @@ const CaseStudiesPage = () => {
             <h2 className="font-display text-2xl font-bold text-white md:text-3xl leading-snug">
               {text('افهم منهجية التفكير، لا الشكل فقط', 'Understand the thinking, not only the final screen')}
             </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mobile-2-cols mt-5 grid grid-cols-2 gap-2.5 md:mt-6 md:gap-4 sm:grid-cols-2">
               {clientJourney.slice(0, 4).map((step) => (
-                <div key={step.phase} className="rounded-[1.2rem] border border-white/5 bg-[#06090f]/75 p-4 flex flex-col justify-between">
+                <div key={step.phase} className="rounded-[1rem] border border-white/5 bg-[#06090f]/75 p-3 md:rounded-[1.2rem] md:p-4 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-cyan-300 uppercase tracking-widest block mb-2">Phase {step.phase}</span>
                     <h3 className="font-display text-sm font-bold text-white">{text(step.title.ar, step.title.en)}</h3>

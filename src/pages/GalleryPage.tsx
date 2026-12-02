@@ -290,7 +290,7 @@ const Gallery = () => {
   usePageMetadata(getPageSeoByPath('/gallery', lang));
 
   return (
-    <div className="relative pt-10 pb-16 md:pt-24 md:pb-32">
+    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-cyan-600/10 blur-[220px] rounded-full" />

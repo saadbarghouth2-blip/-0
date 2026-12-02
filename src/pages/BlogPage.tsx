@@ -62,7 +62,7 @@ const BlogPage = () => {
   const activeCategoryLabel = activeCategory ? text(activeCategory.labelAr, activeCategory.labelEn) : selectedCategory;
 
   return (
-    <section className="section-shell pb-12 md:pb-20 pt-10 md:pt-14 lg:pt-20">
+    <section className="section-shell pb-12 pt-0 md:pb-20">
       <PageHero
         description={text(
           'أفكار وحقائق تقنية تساعد شركتك على اتخاذ قرارات واثقة في التصميم، تنظيم المحتوى، وسرعة الأداء البرمجي قبل الاستثمار في خطط التنفيذ الكبرى.',
@@ -210,7 +210,7 @@ const BlogPage = () => {
 
         {/* Blog Post List (Magazine Grid Card Layout) */}
         {gridPosts.length > 0 ? (
-          <div className="grid gap-3 md:gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-3 mb-16 md:mb-20">
+          <div className="mobile-2-cols grid gap-2.5 md:gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-3 mb-12 md:mb-20">
             {gridPosts.map((post, index) => (
               <motion.div
                 key={post.slug}

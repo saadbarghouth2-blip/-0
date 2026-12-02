@@ -76,7 +76,7 @@ const BlogDetailPage = () => {
   const takeaways = isArabic ? post.keyTakeawaysAr : post.keyTakeawaysEn;
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-12 md:pt-20">
+    <section className="relative overflow-hidden pb-20 pt-5 md:pt-8">
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute left-[-6%] top-12 h-[26rem] w-[26rem] rounded-full bg-cyan-500/10 blur-[130px]" />
         <div className="absolute bottom-[-8%] right-[-8%] h-[30rem] w-[30rem] rounded-full bg-violet-500/10 blur-[150px]" />

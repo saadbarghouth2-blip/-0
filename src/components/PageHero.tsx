@@ -180,7 +180,7 @@ const PageHero = ({
     <motion.section
       animate="visible"
       className={cn(
-        'relative left-1/2 right-1/2 -mx-[50vw] flex min-h-[auto] w-screen items-end overflow-hidden px-3 pb-4 pt-5 sm:min-h-[36rem] sm:px-4 sm:pb-7 sm:pt-20 md:min-h-[40rem] md:px-10 md:pb-10 md:pt-24 lg:min-h-[42rem] lg:px-14',
+        'relative left-1/2 right-1/2 -mx-[50vw] -mt-[56px] flex min-h-[auto] w-screen items-end overflow-hidden px-3 pb-4 pt-5 sm:min-h-[36rem] sm:px-4 sm:pb-7 sm:pt-20 md:min-h-[40rem] md:px-10 md:pb-10 md:pt-28 lg:-mt-[74px] lg:min-h-[42rem] lg:px-14',
         className,
       )}
       initial={shouldReduceMotion ? false : 'hidden'}
@@ -189,24 +189,24 @@ const PageHero = ({
     >
       <HeroMediaBackdrop fallbackMedia={media} isArabic={isArabic} media={backgroundMedia} />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-5 md:gap-7">
-        <motion.div variants={revealItem} className={cn('max-w-4xl space-y-3 md:space-y-5', isArabic ? 'text-right' : 'text-left')}>
-          <p className="section-kicker inline-flex max-w-max items-center border-cyan-300/35 bg-[#06151c]/62 px-2.5 md:px-3 py-1.5 md:py-2 text-[0.55rem] md:text-[0.62rem] lg:text-[0.72rem] tracking-[0.14em] text-cyan-50 shadow-[0_18px_55px_-36px_rgba(45,212,191,0.8)] backdrop-blur-2xl">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-4 pt-6 sm:gap-5 sm:pt-12 md:gap-7 md:pt-14">
+        <motion.div variants={revealItem} className={cn('max-w-4xl space-y-2.5 md:space-y-5', isArabic ? 'text-right' : 'text-left')}>
+          <p className="section-kicker inline-flex max-w-max items-center border-cyan-300/35 bg-[#06151c]/70 px-2.5 py-1 text-[0.65rem] tracking-[0.12em] text-cyan-50 shadow-[0_18px_55px_-36px_rgba(45,212,191,0.8)] backdrop-blur-2xl md:px-3 md:py-2 md:text-[0.72rem]">
             <Sparkles className={`${isArabic ? 'ml-1.5 md:ml-2' : 'mr-1.5 md:mr-2'} inline h-3 md:h-3.5 w-3 md:w-3.5 text-cyan-300`} />
             {displayKicker}
           </p>
 
-          <div className="space-y-2 md:space-y-4">
-            <h1 className="max-w-[12ch] font-display text-lg sm:text-[2rem] md:text-4xl lg:text-[5.35rem] font-semibold leading-[1.08] md:leading-[1.04] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)]">
+          <div className="space-y-1.5 md:space-y-4">
+            <h1 className="max-w-[16ch] font-display text-[1.45rem] sm:text-[2.15rem] md:text-5xl lg:text-[5.15rem] font-semibold leading-[1.15] md:leading-[1.06] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)]">
               {displayTitle}
             </h1>
-            <p className="max-w-3xl text-xs sm:text-[0.95rem] md:text-lg lg:text-xl font-semibold leading-5 sm:leading-7 md:leading-8 lg:leading-9 text-slate-100 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)]">
+            <p className="max-w-3xl text-[0.82rem] sm:text-[0.95rem] md:text-lg lg:text-xl font-medium leading-6 sm:leading-7 md:leading-8 lg:leading-9 text-slate-100/95 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)]">
               {displayDescription}
             </p>
           </div>
 
           {(displayPrimaryAction || displaySecondaryAction) ? (
-            <div className="flex flex-col gap-2 md:gap-2.5 pt-1.5 md:pt-2 sm:flex-row sm:flex-wrap lg:gap-4 lg:pt-3">
+            <div className="mobile-2-cols grid grid-cols-2 gap-2 pt-1.5 sm:flex sm:flex-wrap sm:gap-2.5 md:pt-2 lg:gap-4 lg:pt-3 [&>*]:justify-center [&>*]:px-3 [&>*]:py-2.5 [&>*]:text-xs sm:[&>*]:px-5 sm:[&>*]:py-3 sm:[&>*]:text-sm">
               {displayPrimaryAction ? renderAction(displayPrimaryAction, 'primary') : null}
               {displaySecondaryAction ? renderAction(displaySecondaryAction, 'secondary') : null}
             </div>

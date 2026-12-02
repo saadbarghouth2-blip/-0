@@ -48,22 +48,24 @@ const ServiceDetailEnhancedPage = () => {
       className="relative"
     >
       {/* Breadcrumb */}
-      <div className="border-b border-white/10 sticky top-[60px] md:top-[88px] z-40 bg-slate-900/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center gap-2">
+      <div className="pointer-events-none absolute inset-x-0 top-3 z-40 lg:top-4">
+        <div className="mx-auto flex max-w-7xl items-center px-4 md:px-8">
+          <div className="theme-on-media pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/75 px-3.5 py-1.5 text-xs text-white shadow-lg backdrop-blur-md">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors"
+            className="flex items-center gap-1 text-slate-200 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <Link
             to={localizePath('/services')}
-            className="text-slate-400 hover:text-slate-200 transition-colors"
+            className="text-slate-200 hover:text-white transition-colors"
           >
             {text('الخدمات', 'Services')}
           </Link>
           <span className="text-slate-500">/</span>
-          <span className="text-cyan-300 font-medium">{service.eyebrow.ar.split(' ')[0]}</span>
+          <span className="font-semibold text-cyan-300">{service.eyebrow.ar.split(' ')[0]}</span>
+          </div>
         </div>
       </div>
 

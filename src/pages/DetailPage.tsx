@@ -348,11 +348,11 @@ const DetailStoryPanel = ({
           {text(page.summary)}
         </p>
 
-        <div className={`mt-6 grid gap-3 ${isDashboard ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+        <div className={`mobile-2-cols mt-5 grid grid-cols-2 gap-2.5 md:mt-6 md:gap-3 ${isDashboard ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           {page.deliverables.slice(0, isDashboard ? 3 : 4).map((item, index) => (
-            <div key={item.en} className="rounded-[1.1rem] border border-white/8 bg-[#06090f]/55 p-4">
-              <span className="font-display text-2xl font-black text-white/15">0{index + 1}</span>
-              <p className="mt-2 text-sm font-bold leading-6 text-slate-200">{text(item)}</p>
+            <div key={item.en} className="rounded-[0.95rem] border border-white/8 bg-[#06090f]/55 p-3 md:rounded-[1.1rem] md:p-4">
+              <span className="font-display text-lg font-black text-white/20 md:text-2xl">0{index + 1}</span>
+              <p className="mt-1.5 text-xs font-bold leading-5 text-slate-200 md:mt-2 md:text-sm md:leading-6">{text(item)}</p>
             </div>
           ))}
         </div>
@@ -366,17 +366,17 @@ const InsightsBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockP
     initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="detail-world-block detail-block-insights surface-card-strong motion-sheen rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7"
+    className="detail-world-block detail-block-insights surface-card-strong motion-sheen rounded-[1.5rem] p-4 md:rounded-[2rem] md:p-7"
   >
-    <p className="section-kicker mb-5">
+    <p className="section-kicker mb-4 md:mb-5">
       <Sparkles className="h-4 w-4" />
       {getBlockHeading(page, 'insights', isArabic)}
     </p>
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 md:gap-3">
       {getInsights(page)?.slice(0, 6).map((item) => (
-        <div key={item.title.en} className="rounded-[1.1rem] border border-white/8 bg-white/[0.035] p-4">
-          <h3 className="font-display text-base font-bold text-white">{text(item.title)}</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-400">{text(item.body)}</p>
+        <div key={item.title.en} className="rounded-[0.95rem] border border-white/8 bg-white/[0.035] p-3 md:rounded-[1.1rem] md:p-4">
+          <h3 className="font-display text-sm font-bold text-white md:text-base">{text(item.title)}</h3>
+          <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-2 md:text-sm md:leading-6">{text(item.body)}</p>
         </div>
       ))}
     </div>
@@ -446,17 +446,17 @@ const MatrixBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockPro
     viewport={{ once: true }}
     className="detail-world-block detail-block-matrix surface-card-strong rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7"
   >
-    <p className="section-kicker mb-5">{getBlockHeading(page, 'matrix', isArabic)}</p>
-    <div className="grid gap-3 md:grid-cols-3">
+    <p className="section-kicker mb-4 md:mb-5">{getBlockHeading(page, 'matrix', isArabic)}</p>
+    <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
       {getDecisionMatrix(page).slice(0, 6).map((item) => (
         <motion.div
           key={item.label.en}
           whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-          className="rounded-[1.1rem] border border-white/8 bg-white/[0.035] p-4"
+          className="rounded-[0.95rem] border border-white/8 bg-white/[0.035] p-3 md:rounded-[1.1rem] md:p-4"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">{text(item.label)}</p>
-          <h3 className="mt-3 font-display text-lg font-bold text-white">{text(item.value)}</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-400">{text(item.note)}</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-cyan-300 md:text-xs md:tracking-[0.16em]">{text(item.label)}</p>
+          <h3 className="mt-2 font-display text-sm font-bold text-white md:mt-3 md:text-lg">{text(item.value)}</h3>
+          <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-2 md:text-sm md:leading-6">{text(item.note)}</p>
         </motion.div>
       ))}
     </div>
@@ -468,14 +468,14 @@ const ScenariosBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlock
     initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="detail-world-block detail-block-scenarios rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5 md:rounded-[2rem] md:p-7"
+    className="detail-world-block detail-block-scenarios rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 md:rounded-[2rem] md:p-7"
   >
-    <p className="section-kicker mb-5">{getBlockHeading(page, 'scenarios', isArabic)}</p>
-    <div className="grid gap-3 md:grid-cols-3">
+    <p className="section-kicker mb-4 md:mb-5">{getBlockHeading(page, 'scenarios', isArabic)}</p>
+    <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
       {getScenarios(page).slice(0, 3).map((item) => (
-        <div key={item.title.en} className="rounded-[1.1rem] border border-white/8 bg-[#06090f]/45 p-4">
-          <h3 className="font-display text-lg font-bold text-white">{text(item.title)}</h3>
-          <p className="mt-2 text-sm leading-7 text-slate-400">{text(item.body)}</p>
+        <div key={item.title.en} className="rounded-[0.95rem] border border-white/8 bg-[#06090f]/45 p-3 md:rounded-[1.1rem] md:p-4">
+          <h3 className="font-display text-sm font-bold text-white md:text-lg">{text(item.title)}</h3>
+          <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-2 md:text-sm md:leading-7">{text(item.body)}</p>
         </div>
       ))}
     </div>
@@ -487,14 +487,14 @@ const ProofBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProp
     initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="detail-world-block detail-block-proof surface-card-strong motion-sheen rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7"
+    className="detail-world-block detail-block-proof surface-card-strong motion-sheen rounded-[1.5rem] p-4 md:rounded-[2rem] md:p-7"
   >
-    <p className="section-kicker mb-5">{getBlockHeading(page, 'proof', isArabic)}</p>
-    <div className="grid gap-3 md:grid-cols-3">
+    <p className="section-kicker mb-4 md:mb-5">{getBlockHeading(page, 'proof', isArabic)}</p>
+    <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
       {getProofPoints(page).map((item) => (
-        <div key={item.title.en} className="rounded-[1.1rem] border border-cyan-300/15 bg-cyan-300/8 p-4">
-          <h3 className="font-display text-lg font-bold text-white">{text(item.title)}</h3>
-          <p className="mt-2 text-sm leading-7 text-slate-300">{text(item.body)}</p>
+        <div key={item.title.en} className="rounded-[0.95rem] border border-cyan-300/15 bg-cyan-300/8 p-3 md:rounded-[1.1rem] md:p-4">
+          <h3 className="font-display text-sm font-bold text-white md:text-lg">{text(item.title)}</h3>
+          <p className="mt-1.5 text-xs leading-5 text-slate-300 md:mt-2 md:text-sm md:leading-7">{text(item.body)}</p>
         </div>
       ))}
     </div>
@@ -570,18 +570,18 @@ const StatsCounterBlock = ({ page, shouldReduceMotion, text }: WorldBlockProps) 
       initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="grid gap-3 md:grid-cols-3"
+      className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3"
     >
       {page.statsCounter.map((item, index) => (
         <div
           key={index}
-          className="surface-card-strong rounded-[1.5rem] p-5 border border-white/10 hover:border-cyan-400/30 transition-all duration-300"
+          className="surface-card-strong rounded-[1.1rem] p-3 border border-white/10 hover:border-cyan-400/30 transition-all duration-300 md:rounded-[1.5rem] md:p-5"
         >
-          <h4 className="font-display text-4xl font-black bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+          <h4 className="font-display text-2xl font-black bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent md:text-4xl">
             {item.number}
           </h4>
-          <p className="mt-2 text-sm font-bold text-white">{text(item.label)}</p>
-          <p className="mt-1 text-xs text-slate-400 leading-5">{text(item.description)}</p>
+          <p className="mt-1.5 text-xs font-bold text-white md:mt-2 md:text-sm">{text(item.label)}</p>
+          <p className="mt-1 text-[11px] text-slate-400 leading-4 md:text-xs md:leading-5">{text(item.description)}</p>
         </div>
       ))}
     </motion.div>
@@ -596,17 +596,17 @@ const ToolsDeliverablesBlock = ({ isArabic, page, shouldReduceMotion, text }: Wo
       initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="surface-card-strong rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7 space-y-6"
+      className="surface-card-strong rounded-[1.35rem] p-4 md:rounded-[2rem] md:p-7 space-y-4 md:space-y-6"
     >
       <p className="section-kicker mb-2">
         <Briefcase className="h-4 w-4" />
         {isArabic ? 'أدوات ومخرجات متقدمة' : 'Advanced Tools & Deliverables'}
       </p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 md:gap-4">
         {page.toolsDeliverables.map((item, index) => (
           <div
             key={index}
-            className="rounded-[1.1rem] border border-white/8 bg-[#06090f]/45 p-4 hover:border-cyan-400/30 transition-all duration-300 flex gap-4"
+            className="rounded-[1rem] border border-white/8 bg-[#06090f]/45 p-3 hover:border-cyan-400/30 transition-all duration-300 flex flex-col gap-2.5 md:flex-row md:gap-4 md:rounded-[1.1rem] md:p-4"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
               {renderIcon(item.icon) ?? <FileCode className="h-5 w-5" />}
@@ -795,9 +795,9 @@ const DetailPage = () => {
     pageExperience.contentRhythm === 'magazine'
       ? 'grid gap-5 lg:grid-cols-[0.9fr_1.1fr]'
       : pageExperience.contentRhythm === 'cardsDense'
-        ? 'grid gap-3 md:grid-cols-2 xl:grid-cols-3'
+        ? 'mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 md:gap-3 xl:grid-cols-3'
         : pageExperience.contentRhythm === 'dashboardGrid'
-          ? 'grid gap-3 md:grid-cols-3'
+          ? 'mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3'
           : pageExperience.contentRhythm === 'storyScroll'
             ? 'grid gap-5'
             : 'grid gap-4';
@@ -856,42 +856,42 @@ const DetailPage = () => {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="relative left-1/2 right-1/2 -mx-[50vw] flex min-h-[30rem] w-screen items-end overflow-hidden px-3 pb-5 pt-12 sm:min-h-[34rem] sm:px-6 sm:pb-7 sm:pt-20 md:min-h-[42rem] md:px-10 md:pb-10 md:pt-[7.5rem] lg:min-h-[46rem] lg:px-14">
+        <div className="relative left-1/2 right-1/2 -mx-[50vw] -mt-[56px] flex min-h-[30rem] w-screen items-end overflow-hidden px-3.5 pb-6 pt-44 sm:min-h-[34rem] sm:px-6 sm:pb-7 sm:pt-32 md:min-h-[42rem] md:px-10 md:pb-10 md:pt-36 lg:-mt-[74px] lg:min-h-[46rem] lg:px-14">
           <HeroMediaBackdrop fallbackMedia={detailHeroFallbackMedia} isArabic={isArabic} media={detailHeroMedia} />
 
           <div className={`${heroGridClass} theme-on-media`}>
             <div className={heroTextClass}>
-              <Link className="section-kicker inline-flex border-cyan-300/35 bg-[#06151c]/62 text-cyan-50 shadow-[0_18px_55px_-36px_rgba(45,212,191,0.8)] backdrop-blur-2xl" to={localizePath(displayPage.parentPath)}>
+              <Link className="section-kicker inline-flex border-cyan-300/35 bg-[#06151c]/72 px-2.5 py-1 text-[0.68rem] text-cyan-50 shadow-[0_18px_55px_-36px_rgba(45,212,191,0.8)] backdrop-blur-2xl md:px-3 md:py-1.5 md:text-xs" to={localizePath(displayPage.parentPath)}>
                 {text(displayPage.parentLabel)}
               </Link>
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-cyan-200/90 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)]">
+              <p className="mt-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-cyan-200/95 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)] md:mt-6 md:text-xs">
                 {text(displayPage.eyebrow)}
               </p>
-              <h1 className={`${heroTitleClass} mt-4 font-display text-[2.45rem] font-black leading-[1.04] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)] sm:text-[3.35rem] md:text-7xl lg:text-[5.25rem]`}>
+              <h1 className={`${heroTitleClass} mt-2 font-display text-[1.5rem] font-black leading-[1.15] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)] sm:text-[2.6rem] md:mt-4 md:text-6xl lg:text-[4.85rem] lg:leading-[1.06]`}>
                 {text(displayPage.title)}
               </h1>
-              <p className={`${heroComposition === 'centered' ? 'mx-auto' : ''} mt-5 max-w-3xl text-base font-semibold leading-8 text-slate-100 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)] md:text-xl md:leading-9`}>
+              <p className={`${heroComposition === 'centered' ? 'mx-auto' : ''} mt-2.5 max-w-3xl text-[0.82rem] font-medium leading-6 text-slate-100/95 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)] sm:text-base sm:leading-7 md:mt-5 md:text-xl md:leading-9`}>
                 {text(displayPage.summary)}
               </p>
             </div>
 
             <div className={`${heroComposition === 'centered' || heroComposition === 'metrics-bottom' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr]' : 'grid gap-3'}`}>
-              <div className="rounded-[1.35rem] border border-white/12 bg-[#061016]/58 p-4 shadow-[0_20px_60px_-38px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[1.6rem] md:p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200/85">
+              <div className="rounded-[1.15rem] border border-white/12 bg-[#061016]/72 p-3 shadow-[0_20px_60px_-38px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[1.6rem] md:p-5">
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cyan-200/90 md:text-xs">
                   {isArabic ? 'لمن هذا؟' : 'Best for'}
                 </p>
-                <p className="mt-2 text-sm leading-7 text-slate-200">{text(displayPage.audience)}</p>
-                <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-cyan-200/85">
+                <p className="mt-1.5 text-xs leading-5 text-slate-200 md:mt-2 md:text-sm md:leading-7">{text(displayPage.audience)}</p>
+                <p className="mt-3 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cyan-200/90 md:mt-5 md:text-xs">
                   {isArabic ? 'الوعد' : 'Promise'}
                 </p>
-                <p className="mt-2 text-sm leading-7 text-white">{text(displayPage.promise)}</p>
+                <p className="mt-1.5 text-xs leading-5 text-white md:mt-2 md:text-sm md:leading-7">{text(displayPage.promise)}</p>
               </div>
 
-              <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="mobile-2-cols grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
                 {metrics.map((metric) => (
-                  <div key={`${metric.value}-${metric.label.en}`} className="rounded-[1rem] border border-white/12 bg-[#061016]/58 p-3 shadow-[0_20px_60px_-42px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
-                    <p className="font-display text-2xl font-black text-cyan-300">{metric.value}</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-300">{text(metric.label)}</p>
+                  <div key={`${metric.value}-${metric.label.en}`} className="rounded-[0.9rem] border border-white/12 bg-[#061016]/72 p-2.5 shadow-[0_20px_60px_-42px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[1rem] md:p-3">
+                    <p className="font-display text-lg font-black text-cyan-300 md:text-2xl">{metric.value}</p>
+                    <p className="mt-0.5 text-[11px] leading-4 text-slate-300 md:mt-1 md:text-xs md:leading-5">{text(metric.label)}</p>
                   </div>
                 ))}
               </div>
@@ -903,20 +903,20 @@ const DetailPage = () => {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.18 }}
-          className="decision-path-grid detail-phase-grid mt-10 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4"
+          className="decision-path-grid detail-phase-grid mobile-2-cols mt-8 grid grid-cols-2 gap-2.5 md:mt-10 md:gap-4 xl:grid-cols-4"
         >
           {phases.map((phase, index) => (
             <motion.article
               key={phase.label}
               whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.01 }}
-              className="decision-path-step surface-card interactive-card rounded-[1.35rem] p-4 md:rounded-[1.7rem] md:p-5"
+              className="decision-path-step surface-card interactive-card rounded-[1.1rem] p-3 md:rounded-[1.7rem] md:p-5"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-cyan-300 font-display text-sm font-black text-slate-950">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-cyan-300 font-display text-xs font-black text-slate-950 md:h-9 md:w-9 md:text-sm">
                 {index + 1}
               </span>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{phase.label}</p>
-              <h2 className="mt-3 font-display text-xl font-bold leading-tight text-white">{text(phase.title)}</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-400">{text(phase.body)}</p>
+              <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-300 md:mt-4 md:text-xs md:tracking-[0.2em]">{phase.label}</p>
+              <h2 className="mt-1.5 font-display text-sm font-bold leading-snug text-white md:mt-3 md:text-xl md:leading-tight">{text(phase.title)}</h2>
+              <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-3 md:text-sm md:leading-7">{text(phase.body)}</p>
             </motion.article>
           ))}
         </motion.div>
