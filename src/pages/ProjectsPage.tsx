@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import ProjectCard from '../components/ProjectCard';
-import { curatedShowcaseSlugs, featuredVisibleProjects } from '../data/portfolio';
+import { curatedShowcaseSlugs, visibleProjects } from '../data/portfolio';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { getPageSeoByPath } from '../lib/pageSeo';
@@ -37,10 +37,10 @@ const ProjectsPage = () => {
   };
 
   const orderedProjects = useMemo(() => {
-    return [...featuredVisibleProjects].sort((left, right) => {
+    return [...visibleProjects].sort((left, right) => {
       const leftRank = curatedOrderIndex.get(left.slug) ?? Number.MAX_SAFE_INTEGER;
       const rightRank = curatedOrderIndex.get(right.slug) ?? Number.MAX_SAFE_INTEGER;
-      return leftRank - rightRank;
+      return leftRank - rightRank || left.title.localeCompare(right.title, 'ar');
     });
   }, []);
 

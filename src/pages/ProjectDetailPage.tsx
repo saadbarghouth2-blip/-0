@@ -80,6 +80,16 @@ const ProjectDetailPage = () => {
   const techStack = project.techStack;
   const experience = project.experience;
   const gallery = [...new Set([project.coverImage, ...(project.screenshots ?? [])])];
+  const projectShowcase = {
+    ...pageImageShowcases.projectDetail,
+    images: gallery.slice(0, 3).map((src, index) => ({
+      src,
+      altAr: `لقطة ${index + 1} من مشروع ${title}`,
+      altEn: `${title} project preview ${index + 1}`,
+      captionAr: '',
+      captionEn: '',
+    })),
+  };
   const alternateProjects = getProjectAlternates(project);
   const relatedProjects = visibleProjects
     .filter((item) => item.slug !== project.slug && item.familyKey !== project.familyKey)
@@ -192,7 +202,7 @@ const ProjectDetailPage = () => {
           ))}
         </div>
 
-        <PageImageShowcaseSection showcase={pageImageShowcases.projectDetail} />
+        <PageImageShowcaseSection showcase={projectShowcase} />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[0.62fr_0.38fr]">
           <div className="space-y-6">
