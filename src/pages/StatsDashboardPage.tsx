@@ -6,6 +6,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { getPageSeoByPath } from '../lib/pageSeo';
 import { clientFacingText } from '../lib/repairText';
+import './RegionalStats.css';
 
 // Scroll-triggered counter component
 const CountUp = ({ target, value }: { target: number; value: string }) => {
@@ -86,9 +87,8 @@ const StatsDashboard = () => {
       flag: '🇪🇬',
       roleAr: 'المقر الرئيسي ومركز التطوير والهندسة البرمجية',
       roleEn: 'Core Engineering & Operations HQ',
-      badgeX: 45,
-      badgeY: 158,
-      badgeWidth: 116,
+      badgeX: 93,
+      badgeY: 192,
     },
     {
       id: 'jo',
@@ -101,9 +101,8 @@ const StatsDashboard = () => {
       flag: '🇯🇴',
       roleAr: 'بوابات معرفية وتطبيقات تدريب تفاعلية',
       roleEn: 'Educational Portals & Knowledge Platforms',
-      badgeX: 125,
-      badgeY: 48,
-      badgeWidth: 102,
+      badgeX: 145,
+      badgeY: 52,
     },
     {
       id: 'sa',
@@ -116,9 +115,8 @@ const StatsDashboard = () => {
       flag: '🇸🇦',
       roleAr: 'متاجر إلكترونية كبرى ومنصات أعمال SaaS',
       roleEn: 'Enterprise E-Commerce & Scalable SaaS',
-      badgeX: 185,
-      badgeY: 202,
-      badgeWidth: 122,
+      badgeX: 239,
+      badgeY: 227,
     },
     {
       id: 'kw',
@@ -131,9 +129,8 @@ const StatsDashboard = () => {
       flag: '🇰🇼',
       roleAr: 'بوابات دفع وتطبيقات تجارة سريعة',
       roleEn: 'Fintech Solutions & Rapid Commerce',
-      badgeX: 248,
-      badgeY: 65,
-      badgeWidth: 105,
+      badgeX: 268,
+      badgeY: 55,
     },
     {
       id: 'qa',
@@ -146,9 +143,8 @@ const StatsDashboard = () => {
       flag: '🇶🇦',
       roleAr: 'واجهات حجز رقمية وتجارب مستخدم ممتازة',
       roleEn: 'Digital Booking & Interactive Portals',
-      badgeX: 300,
-      badgeY: 108,
-      badgeWidth: 98,
+      badgeX: 407,
+      badgeY: 96,
     },
     {
       id: 'ae',
@@ -161,9 +157,8 @@ const StatsDashboard = () => {
       flag: '🇦🇪',
       roleAr: 'منصات عقارية فاخرة وتجارب علامات تجارية',
       roleEn: 'Premium Real Estate & Brand Experiences',
-      badgeX: 360,
-      badgeY: 202,
-      badgeWidth: 114,
+      badgeX: 412,
+      badgeY: 224,
     },
   ] as const;
 
@@ -180,6 +175,12 @@ const StatsDashboard = () => {
     { year: '2025', value: 92 },
     { year: '2026', value: 140 },
   ];
+
+  const activeMarket = regionalNodes.find((node) => node.id === activeMarketId) ?? regionalNodes[0];
+  const commerceAndSystems = industryMix[0].value + industryMix[1].value;
+  const [previousYear, latestYear] = growthMix.slice(-2);
+  const annualChange = latestYear.value - previousYear.value;
+  const growthCeiling = Math.ceil(Math.max(...growthMix.map((row) => row.value)) / 30) * 30;
 
   usePageMetadata(getPageSeoByPath('/stats', lang));
 
@@ -325,62 +326,35 @@ const StatsDashboard = () => {
         <NewImageStories />
 
         {/* Regional Reach & Portfolio Mix */}
-        <div className="mb-10 grid gap-4 lg:mb-14 lg:grid-cols-[1.18fr_0.82fr]">
+        <div className="stats-region mb-10 lg:mb-14">
           <motion.section
             initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="stats-reach-card relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,rgba(8,18,30,0.92),rgba(6,9,15,0.72))] p-4 shadow-[0_24px_90px_rgba(0,0,0,0.35)] md:rounded-[2rem] md:p-7"
+            className="stats-reach-card"
+            aria-labelledby="regional-projects"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(45,212,191,0.16),transparent_34%),radial-gradient(circle_at_18%_80%,rgba(139,92,246,0.12),transparent_30%)]" />
-            <div className="relative z-10 grid gap-5 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-              <div>
-                <span className="stats-reach-kicker text-[11px] font-black uppercase tracking-[0.18em] text-cyan-300">
-                  {text('انتشار إقليمي منظم', 'Organized regional reach')}
-                </span>
-                <h3 className="stats-reach-title mt-3 font-display text-2xl font-bold leading-9 text-white md:text-4xl md:leading-[1.25]">
-                  {text('مشاريع منشورة في مصر والخليج بواجهة واحدة واضحة', 'Published work across Egypt and the Gulf in one clear view')}
-                </h3>
-                <p className="stats-reach-desc mt-3 text-sm leading-7 text-slate-300 md:text-base md:leading-8">
-                  {text(
-                    'الخريطة تعرض نطاق انتشار نُطق بشكل أبسط: دول رئيسية، نقاط واضحة، ومؤشرات تكفي لفهم حجم الحضور بدون ازدحام بصري.',
-                    'The map keeps Notaq’s reach easy to read: key countries, clear nodes, and enough signal without visual clutter.',
-                  )}
-                </p>
-                <div className="mt-5 grid grid-cols-3 gap-2">
-                  {[
-                    { value: '+180', labelAr: 'مشروع', labelEn: 'projects' },
-                    { value: '6', labelAr: 'أسواق', labelEn: 'markets' },
-                    { value: '4', labelAr: 'عائلات خدمات', labelEn: 'service tracks' },
-                  ].map((item) => (
-                    <div key={item.labelEn} className="stats-reach-metric-box rounded-2xl border border-white/10 bg-white/[0.045] p-3">
-                      <p className="stats-metric-value text-lg font-black text-cyan-200">{item.value}</p>
-                      <p className="stats-metric-label mt-1 text-[11px] font-semibold text-slate-400">{text(item.labelAr, item.labelEn)}</p>
-                    </div>
-                  ))}
+            <h2 id="regional-projects" className="stats-reach-title">
+              {text('مشاريع نُطق في مصر والأردن والخليج', 'Notaq projects in Egypt, Jordan and the Gulf')}
+            </h2>
+            <dl className="region-totals">
+              {[
+                { value: '180+', label: text('مشروع', 'Projects') },
+                { value: regionalNodes.length, label: text('أسواق', 'Markets') },
+                { value: 4, label: text('عائلات خدمات', 'Service tracks') },
+              ].map(({ value, label }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd dir="ltr">{value}</dd>
                 </div>
-              </div>
-
-              {/* High-Tech Regional Mesh Map Container */}
-              <div className="stats-map-container relative min-h-[210px] overflow-hidden rounded-[1.4rem] border border-slate-200/80 bg-slate-50/70 p-2 shadow-inner dark:border-white/10 dark:bg-[#06101a]/90 md:min-h-[400px] md:rounded-[1.6rem]">
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px]" />
-
-                {/* Floating Top Ribbon */}
-                <div className="absolute left-3 right-3 top-3 z-20 flex items-center justify-between pointer-events-none">
-                  <div className="flex items-center gap-2 rounded-full border border-teal-500/20 bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-md dark:border-teal-400/25 dark:bg-[#08121f]/90 dark:text-slate-100">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                    </span>
-                    <span>{text('تغطية إقليمية نشطة ومباشرة', 'Live Regional Network Mesh')}</span>
-                  </div>
-                  <div className="hidden items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-1 text-[10px] font-semibold text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#08121f]/80 dark:text-slate-300 sm:flex">
-                    <span>MENA • 6 Markets</span>
-                  </div>
-                </div>
-
-                {/* Regional SVG Map */}
-                <svg viewBox="0 0 500 320" className="relative z-10 h-full min-h-[210px] w-full md:min-h-[400px]" aria-label={text('خريطة انتشار نطق', 'Notaq reach map')}>
+              ))}
+            </dl>
+            <p id="market-hint" className="stats-reach-desc">
+              {text('اختر دولة لمعرفة عدد المشاريع وطبيعة العمل فيها.', 'Select a country to see its project count and areas of work.')}
+            </p>
+            <div className="stats-map-container">
+              <div className="region-map" role="group" aria-labelledby="market-hint">
+                <svg viewBox="0 15 500 265" aria-hidden="true">
                   <defs>
                     <linearGradient id="meshGrad" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stopColor="#0d9488" stopOpacity="0.8" />
@@ -406,16 +380,8 @@ const StatsDashboard = () => {
                     <line x1="20" y1="280" x2="480" y2="280" />
                   </g>
 
-                  {/* Latitude & Longitude Labels */}
-                  <text x="35" y="74" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none">32°N</text>
-                  <text x="35" y="144" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none">26°N</text>
-                  <text x="35" y="214" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none">20°N</text>
-                  <text x="160" y="310" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none" textAnchor="middle">35°E</text>
-                  <text x="240" y="310" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none" textAnchor="middle">45°E</text>
-                  <text x="320" y="310" className="fill-slate-400 dark:fill-slate-600 text-[8px] font-mono select-none" textAnchor="middle">52°E</text>
-
                   {/* Compass Rose */}
-                  <g transform="translate(465, 48)" className="opacity-70 select-none">
+                  <g transform="translate(465, 50)" className="opacity-70 select-none">
                     <circle cx="0" cy="0" r="10" className="fill-none stroke-slate-300 dark:stroke-slate-700 stroke-1" />
                     <path d="M 0 -8 L 3 0 L 0 -2 L -3 0 Z" className="fill-teal-600 dark:fill-teal-400" />
                     <path d="M 0 8 L 3 0 L 0 2 L -3 0 Z" className="fill-slate-400 dark:fill-slate-600" />
@@ -461,132 +427,33 @@ const StatsDashboard = () => {
                   <path d="M 245 178 Q 300 155 350 145" fill="none" stroke="url(#meshGrad)" strokeWidth="2" strokeLinecap="round" />
                   <path d="M 350 145 Q 380 155 415 175" fill="none" stroke="url(#meshGrad)" strokeWidth="2" strokeLinecap="round" />
 
-                  {/* Regional Node Pins & Floating Badges */}
-                  {regionalNodes.map((node) => {
-                    const isSelected = activeMarketId === node.id;
-                    return (
-                      <g
-                        key={node.id}
-                        className="cursor-pointer transition-transform duration-200"
-                        onClick={() => setActiveMarketId(node.id)}
-                        onMouseEnter={() => setActiveMarketId(node.id)}
-                      >
-                        {/* Pulsing Aura */}
-                        <circle
-                          cx={node.cx}
-                          cy={node.cy}
-                          r={isSelected ? 18 : 12}
-                          className={`${isSelected ? 'fill-teal-500/30' : 'fill-teal-500/15'} animate-ping`}
-                        />
-                        {/* Outer Glow Ring */}
-                        <circle
-                          cx={node.cx}
-                          cy={node.cy}
-                          r={isSelected ? 10 : 7}
-                          className={`${isSelected ? 'fill-teal-500/40 stroke-teal-400 stroke-2' : 'fill-teal-500/20 stroke-teal-500/50 stroke-1.5'}`}
-                        />
-                        {/* Center Jewel */}
-                        <circle
-                          cx={node.cx}
-                          cy={node.cy}
-                          r={isSelected ? 5 : 3.5}
-                          className="fill-white stroke-teal-700 stroke-1.5 shadow-md"
-                        />
-
-                        {/* Stem line to floating badge */}
-                        <line
-                          x1={node.cx}
-                          y1={node.cy}
-                          x2={node.badgeX + node.badgeWidth / 2}
-                          y2={node.badgeY + 12}
-                          className="stroke-teal-600/30 dark:stroke-cyan-400/30 stroke-1"
-                          strokeDasharray="2 3"
-                        />
-
-                        {/* Floating Glass Pill Badge */}
-                        <g transform={`translate(${node.badgeX}, ${node.badgeY})`}>
-                          <rect
-                            width={node.badgeWidth}
-                            height="25"
-                            rx="12.5"
-                            className={`${
-                              isSelected
-                                ? 'fill-teal-700 stroke-teal-500 shadow-lg dark:fill-teal-600 dark:stroke-teal-300'
-                                : 'fill-white stroke-slate-200/90 shadow-sm hover:stroke-teal-400 dark:fill-[#0c1827] dark:stroke-white/15 dark:hover:stroke-teal-400/60'
-                            } stroke-1 transition-all duration-200`}
-                          />
-                          {/* Flag */}
-                          <text x="12" y="16.5" className="text-[10px] select-none" textAnchor="middle">
-                            {node.flag}
-                          </text>
-                          {/* Country Name */}
-                          <text
-                            x="25"
-                            y="16"
-                            className={`text-[10.5px] font-bold select-none ${
-                              isSelected ? 'fill-white' : 'fill-slate-800 dark:fill-slate-100'
-                            }`}
-                            textAnchor="start"
-                          >
-                            {text(node.labelAr, node.labelEn)}
-                          </text>
-                          {/* Count Pill */}
-                          <rect
-                            x={node.badgeWidth - 28}
-                            y="4.5"
-                            width="23"
-                            height="16"
-                            rx="8"
-                            className={`${
-                              isSelected
-                                ? 'fill-white/20'
-                                : 'fill-teal-50 border border-teal-200 dark:fill-teal-500/15 dark:border-teal-500/30'
-                            }`}
-                          />
-                          <text
-                            x={node.badgeWidth - 16.5}
-                            y="16"
-                            className={`text-[9.5px] font-black select-none ${
-                              isSelected ? 'fill-white' : 'fill-teal-700 dark:fill-teal-300'
-                            }`}
-                            textAnchor="middle"
-                          >
-                            {node.count}
-                          </text>
-                        </g>
-                      </g>
-                    );
-                  })}
+                  {regionalNodes.map((node) => (
+                    <g key={node.id} className="region-pin" onMouseEnter={() => setActiveMarketId(node.id)} onClick={() => setActiveMarketId(node.id)}>
+                      <line x1={node.cx} y1={node.cy} x2={node.badgeX} y2={node.badgeY} stroke="currentColor" strokeDasharray="3 3" />
+                      <circle cx={node.cx} cy={node.cy} r={activeMarketId === node.id ? 18 : 13} fill="currentColor" fillOpacity=".2" />
+                      <circle cx={node.cx} cy={node.cy} r={activeMarketId === node.id ? 9 : 6} stroke="white" strokeWidth="2" fill="currentColor" />
+                    </g>
+                  ))}
                 </svg>
-
-                {/* Interactive Bottom Market HUD Banner */}
-                {(() => {
-                  const activeMarket = regionalNodes.find((n) => n.id === activeMarketId) || regionalNodes[0];
-                  return (
-                    <div className="stats-map-hud absolute bottom-2.5 inset-x-2.5 z-20 rounded-xl border border-slate-200/90 bg-white/95 p-2.5 shadow-md backdrop-blur-md dark:border-white/10 dark:bg-[#07111c]/90 flex items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="text-xl shrink-0 select-none">{activeMarket.flag}</span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-slate-900 dark:text-white truncate text-xs md:text-sm">
-                              {text(activeMarket.labelAr, activeMarket.labelEn)}
-                            </span>
-                            <span className="rounded-full bg-teal-500/15 text-teal-800 dark:text-teal-300 border border-teal-500/25 px-2 py-0.5 text-[10px] font-black shrink-0">
-                              {activeMarket.count} {text('مشروع حي', 'active projects')}
-                            </span>
-                          </div>
-                          <p className="text-[10.5px] text-slate-600 dark:text-slate-300 truncate mt-0.5">
-                            {text(activeMarket.roleAr, activeMarket.roleEn)}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="hidden sm:flex items-center gap-1.5 text-[10.5px] font-bold text-teal-700 dark:text-teal-400 shrink-0 bg-teal-500/10 rounded-full px-2.5 py-1 border border-teal-500/20">
-                        <span className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
-                        <span>{text('نطاق معتمد', 'Verified Market')}</span>
-                      </div>
-                    </div>
-                  );
-                })()}
+                {regionalNodes.map((node) => (
+                  <button
+                    key={node.id}
+                    className="region-country"
+                    type="button"
+                    aria-pressed={activeMarketId === node.id}
+                    aria-controls="market-info"
+                    onClick={() => setActiveMarketId(node.id)}
+                    onMouseEnter={() => setActiveMarketId(node.id)}
+                    style={{ left: `${node.badgeX / 5}%`, top: `${((node.badgeY - 15) / 265) * 100}%` }}
+                  >
+                    <span>{text(node.labelAr, node.labelEn)}<b>{node.count}</b></span>
+                  </button>
+                ))}
+              </div>
+              <div id="market-info" className="stats-map-hud" role="status" aria-atomic="true">
+                <strong><span aria-hidden="true">{activeMarket.flag}</span> {text(activeMarket.labelAr, activeMarket.labelEn)}</strong>
+                <b>{activeMarket.count} {text('مشروع حي', 'active projects')}</b>
+                <p>{text(activeMarket.roleAr, activeMarket.roleEn)}</p>
               </div>
             </div>
           </motion.section>
@@ -596,72 +463,69 @@ const StatsDashboard = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}
-            className="rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-4 backdrop-blur-md md:rounded-[2rem] md:p-6"
+            className="portfolio-breakdown"
+            aria-label={text('بيانات المشاريع', 'Portfolio data')}
           >
-            <div className="flex flex-wrap gap-2 border-b border-white/10 pb-3">
-              <button
-                onClick={() => setActiveChartTab('industries')}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${activeChartTab === 'industries' ? 'bg-cyan-300 text-slate-950' : 'bg-white/[0.05] text-slate-300 hover:bg-white/[0.08]'}`}
-              >
-                {text('حسب القطاع', 'By sector')}
-              </button>
-              <button
-                onClick={() => setActiveChartTab('growth')}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${activeChartTab === 'growth' ? 'bg-cyan-300 text-slate-950' : 'bg-white/[0.05] text-slate-300 hover:bg-white/[0.08]'}`}
-              >
-                {text('النمو السنوي', 'Annual growth')}
-              </button>
+            <div className="portfolio-switch" role="group" aria-label={text('اختر الرسم البياني', 'Choose a chart')}>
+              {(['industries', 'growth'] as const).map((tab) => (
+                <button
+                  type="button"
+                  key={tab}
+                  aria-pressed={activeChartTab === tab}
+                  aria-controls="portfolio-chart"
+                  onClick={() => setActiveChartTab(tab)}
+                >
+                  {tab === 'industries' ? text('حسب القطاع', 'By sector') : text('النمو السنوي', 'Annual growth')}
+                </button>
+              ))}
             </div>
 
-            {activeChartTab === 'industries' ? (
-              <div className="mt-5 space-y-4">
-                <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-300">{text('مزيج الأعمال', 'Work mix')}</p>
-                  <h4 className="mt-2 text-xl font-bold text-white">{text('توزيع بسيط يوضح أين يتركز العمل', 'A simpler view of where the work is focused')}</h4>
-                </div>
-                <div className="space-y-3">
-                  {industryMix.map((item) => (
-                    <div key={item.labelEn}>
-                      <div className="mb-1.5 flex items-center justify-between gap-3 text-xs font-bold text-slate-300">
+            <div id="portfolio-chart">
+              {activeChartTab === 'industries' ? (
+                <>
+                  <h2>{text('توزيع المشاريع حسب القطاع', 'Project share by sector')}</h2>
+                  <ul className="portfolio-sectors">
+                    {industryMix.map((item) => (
+                      <li key={item.labelEn}>
                         <span>{text(item.labelAr, item.labelEn)}</span>
-                        <span className="text-cyan-200">{item.value}%</span>
+                        <strong dir="ltr">{item.value}%</strong>
+                        <div className="portfolio-track" aria-hidden="true">
+                          <div className={item.color} style={{ width: `${item.value}%` }} />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="portfolio-insight">
+                    <bdi dir="ltr">{commerceAndSystems}%</bdi>
+                    {text('من المشاريع تقع ضمن قطاعَي المتاجر والأنظمة.', 'of projects are in commerce and systems combined.')}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2>{text('معدل النمو السنوي', 'Year-over-year growth')}</h2>
+                  <div className="portfolio-growth" dir="ltr">
+                    {[0, 1, 2, 3].map((tick) => (
+                      <span key={tick} aria-hidden="true" style={{ bottom: `${tick / 3 * 100}%` }}>{tick * growthCeiling / 3}%</span>
+                    ))}
+                    {growthMix.map((item) => (
+                      <div key={item.year}>
+                        <span className="portfolio-year">{item.year}</span>
+                        <div className="portfolio-column" style={{ height: `${item.value / growthCeiling * 100}%` }}>
+                          <strong>+{item.value}%</strong>
+                        </div>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${item.value}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.7 }}
-                          className={`h-full rounded-full ${item.color}`}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="mt-5 space-y-5">
-                <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.18em] text-cyan-300">{text('إيقاع النمو', 'Growth pace')}</p>
-                  <h4 className="mt-2 text-xl font-bold text-white">{text('تصاعد تدريجي بدون مبالغة في العرض', 'A steady rise without overcomplicating the view')}</h4>
-                </div>
-                <div className="stats-growth-chart flex h-52 items-end gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
-                  {growthMix.map((item) => (
-                    <div key={item.year} className="flex h-full flex-1 flex-col justify-end gap-2 text-center">
-                      <motion.div
-                        initial={{ height: 0 }}
-                        whileInView={{ height: `${Math.min(item.value, 140) / 1.4}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7 }}
-                        className="min-h-8 rounded-t-xl bg-gradient-to-t from-cyan-500/45 to-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.18)]"
-                      />
-                      <span className="text-[11px] font-bold text-slate-400">{item.year}</span>
-                      <span className="text-xs font-black text-cyan-200">+{item.value}%</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+                    ))}
+                  </div>
+                  <p className="portfolio-insight">
+                    <bdi dir="ltr">+{annualChange}</bdi>
+                    {text(
+                      `نقطة مئوية في معدل النمو بين ${previousYear.year} و${latestYear.year}.`,
+                      `percentage points in growth from ${previousYear.year} to ${latestYear.year}.`,
+                    )}
+                  </p>
+                </>
+              )}
+            </div>
           </motion.aside>
         </div>
 

@@ -26,7 +26,11 @@ const checks = [
   },
   {
     file: 'src/pages/StatsDashboardPage.tsx',
-    needles: ['min-h-[210px]', 'mb-10 md:mb-14', 'gap-3 md:gap-6'],
+    needles: ['className="region-map"', 'mb-10 md:mb-14', 'gap-3 md:gap-6'],
+  },
+  {
+    file: 'src/pages/RegionalStats.css',
+    needles: ['.region-map > svg { display: block; width: 100%; height: auto;', 'min-width: 44px', 'min-height: 44px'],
   },
   {
     file: 'src/pages/DetailPage.tsx',
