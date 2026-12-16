@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { createElement, lazy } from 'react';
 import type { ComponentType } from 'react';
 import { stripLanguagePrefix } from './localizedPath';
 
@@ -34,7 +34,14 @@ const pageLoaders = {
   subPagesPortal: () => import('../pages/SubPagesPortalPage'),
 } satisfies Record<string, PageLoader>;
 
-const createLazyPage = (loader: PageLoader) => lazy(loader);
+const readyPages = new Map<PageLoader, ComponentType>();
+
+const createLazyPage = (loader: PageLoader) => {
+  const LazyPage = lazy(loader);
+  return function RoutePage() {
+    return createElement(readyPages.get(loader) ?? LazyPage);
+  };
+};
 
 export const HomePage = createLazyPage(pageLoaders.home);
 export const AboutPage = createLazyPage(pageLoaders.about);
@@ -115,7 +122,7 @@ const preloadLoader = (loader: PageLoader) => {
   }
 
   const loaderPromise = loader()
-    .then(() => undefined)
+    .then((page) => { readyPages.set(loader, page.default); })
     .catch(() => {
       preloadedLoaders.delete(loader);
     });

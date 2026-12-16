@@ -1,3 +1,5 @@
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, ArrowUpLeft, ClipboardCheck, ChevronRight, Code } from 'lucide-react';
 import { useState } from 'react';
@@ -87,7 +89,7 @@ const ProcessPage = () => {
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="mb-10 text-center md:mb-16"
         >
@@ -108,6 +110,8 @@ const ProcessPage = () => {
             )}
           </p>
         </motion.div>
+
+        <NotaqFilm id="journey" />
 
         {/* Step-by-Step Interactive Timeline Flowchart */}
         <div className="mb-14 grid items-start gap-6 lg:mb-20 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
@@ -152,7 +156,7 @@ const ProcessPage = () => {
           </div>
 
           {/* Right: Detailed Content Showcase for Active Step */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={activeStepIndex}
               initial={{ opacity: 0, y: 10 }}
@@ -225,6 +229,8 @@ const ProcessPage = () => {
           </AnimatePresence>
 
         </div>
+
+        <NewImageStories />
 
         {/* Action Call Section */}
         <div className="surface-card-strong rounded-[1.5rem] p-5 text-center sm:rounded-[2.2rem] sm:p-8">

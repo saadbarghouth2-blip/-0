@@ -19,6 +19,8 @@ import SectionTitle from '../components/SectionTitle';
 import EditorialImageBreak from '../components/EditorialImageBreak';
 import PageHero from '../components/PageHero';
 import PageImageShowcaseSection from '../components/PageImageShowcase';
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import { useLanguage } from '../hooks/useLanguage';
 import { useIsMobile } from '../hooks/use-mobile';
 import { usePageMetadata } from '../hooks/usePageMetadata';
@@ -376,7 +378,7 @@ const ServicesPage = () => {
   const renderServiceDepthCard = (item: ServiceDepthItem, index: number) => (
     <motion.div
       className="relative pt-0 md:sticky md:top-24 md:pt-8"
-      initial={isMobile ? false : { opacity: 0, y: 50 }}
+      initial={isMobile ? false : { opacity: 0.92, y: 8 }}
       key={item.titleEn}
       style={{ zIndex: index, marginTop: index === 0 ? '0' : undefined }}
       transition={{ duration: 0.6 }}
@@ -424,7 +426,7 @@ const ServicesPage = () => {
     return (
       <motion.div
         key={service.title}
-        initial={isMobile ? false : { opacity: 0, y: 30 }}
+        initial={isMobile ? false : { opacity: 0.92, y: 8 }}
         {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-50px' } } : {})}
         transition={{ duration: 0.5, delay: index * 0.1 }}
         className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[1.55rem] border border-white/10 p-4 glass-card transition-all duration-500 hover:-translate-y-2 hover:border-cyan-400/40 md:rounded-[2.5rem] md:p-8 ${gridClass}`}
@@ -460,7 +462,7 @@ const ServicesPage = () => {
     return (
       <motion.article
         key={service.slug}
-        initial={isMobile ? false : { opacity: 0, y: 18 }}
+        initial={isMobile ? false : { opacity: 0.92, y: 18 }}
         {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 } } : {})}
         transition={{ duration: 0.35, delay: Math.min(index * 0.025, 0.25) }}
         className={`group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br ${service.accent} p-2.5 text-xs shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/35 md:rounded-[1.35rem] md:p-4 md:text-sm`}
@@ -470,7 +472,7 @@ const ServicesPage = () => {
           <span className="inline-flex max-w-full rounded-full border border-white/10 bg-white/8 px-3 py-1 text-[0.72rem] font-semibold text-cyan-100 backdrop-blur-md">
             {family ? copyPair(family.label) : service.familyId}
           </span>
-          <span className="shrink-0 font-display text-sm font-bold text-white/35">
+          <span className="shrink-0 font-display text-sm font-bold text-slate-300">
             {String(index + 1).padStart(2, '0')}
           </span>
         </div>
@@ -520,7 +522,7 @@ const ServicesPage = () => {
   const renderServiceProcessCard = (step: (typeof processSteps)[number], index: number) => (
     <div key={step.title} className={processCardClass}>
       <div className="mb-2 flex items-center gap-3">
-        <span className="font-display text-xl font-bold text-cyan-400/50 transition-colors group-hover:text-cyan-400 md:text-2xl">
+        <span className="shrink-0 whitespace-nowrap font-display text-xl font-bold text-cyan-400/50 transition-colors group-hover:text-cyan-400 md:text-2xl">
           0{index + 1}
         </span>
         <h3 className="font-display text-[1.05rem] font-bold text-white transition-colors group-hover:text-cyan-300 md:text-2xl">
@@ -536,7 +538,7 @@ const ServicesPage = () => {
   const renderFaqCard = (item: (typeof faqItems)[number], index: number) => (
     <motion.article
       key={item.questionEn}
-      initial={isMobile ? false : { opacity: 0, y: 18 }}
+      initial={isMobile ? false : { opacity: 0.92, y: 18 }}
       {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 } } : {})}
       transition={{ duration: 0.35, delay: index * 0.04 }}
       className={faqCardClass}
@@ -657,7 +659,7 @@ const ServicesPage = () => {
           </div>
         </section>
 
-        <div className="mb-12 md:mb-20 lg:mb-32">
+        <div className="mb-12 md:mb-16">
           <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
             <SectionTitle
               description={
@@ -741,7 +743,9 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        <div className="relative mb-12 md:mb-20 lg:mb-32">
+        <NewImageStories />
+
+        <div className="relative mb-12 md:mb-16">
           <div className="grid gap-6 md:gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
             <div className="lg:sticky lg:top-24">
               <SectionTitle
@@ -766,7 +770,7 @@ const ServicesPage = () => {
               {servicePackages.map((pack, index) => (
                 <motion.article
                   key={pack.name.en}
-                  initial={isMobile ? false : { opacity: 0, y: 20 }}
+                  initial={isMobile ? false : { opacity: 0.92, y: 8 }}
                   {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
                   transition={{ delay: index * 0.08 }}
                   className={`service-package-card relative overflow-hidden rounded-[1.2rem] border border-slate-200 bg-gradient-to-br ${pack.accent} p-3 shadow-[0_24px_60px_-45px_rgba(15,23,42,0.55)] sm:p-4 md:rounded-[1.7rem] md:p-5`}
@@ -830,7 +834,7 @@ const ServicesPage = () => {
           </div>
 
           <motion.div
-            initial={isMobile ? false : { opacity: 0, y: 28, scale: 0.98 }}
+            initial={isMobile ? false : { opacity: 0.92, y: 8, scale: 0.98 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, amount: 0.25 }}
             whileInView={isMobile ? undefined : { opacity: 1, y: 0, scale: 1 }}
@@ -863,7 +867,7 @@ const ServicesPage = () => {
         <EditorialImageBreak imageId="trust-workshop" variant="offset" reverse className="mb-12 md:mb-20" />
         <PageImageShowcaseSection showcase={pageImageShowcases.services} />
 
-        <div className="relative mb-20 md:mb-32">
+        <div className="relative mb-10 md:mb-16">
           <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="rounded-[1.8rem] border border-white/10 bg-[#08111c]/80 p-5 shadow-[0_30px_80px_rgba(0,0,0,0.24)] md:rounded-[2.6rem] md:p-8">
               <p className="section-kicker mb-5">{isArabic ? 'ملفات التسليم' : 'Handoff Assets'}</p>
@@ -874,7 +878,7 @@ const ServicesPage = () => {
                 {deliveryArtifacts.map((artifact, index) => (
                   <motion.div
                     key={artifact.title.en}
-                    initial={isMobile ? false : { opacity: 0, x: isArabic ? 24 : -24 }}
+                    initial={isMobile ? false : { opacity: 0.92, x: isArabic ? 24 : -24 }}
                     {...(!isMobile ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true } } : {})}
                     transition={{ delay: index * 0.07 }}
                     className="rounded-[1rem] border border-white/8 bg-white/[0.035] p-3"
@@ -907,7 +911,9 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        <div className="relative mb-20 md:mb-32">
+        <NotaqFilm id="services" />
+
+        <div className="relative mb-10 md:mb-16">
           <div className="absolute inset-x-0 h-full bg-gradient-to-r from-transparent via-cyan-900/20 to-transparent blur-3xl pointer-events-none -z-10" />
           <div className="glass-card flex flex-col items-start justify-between gap-8 rounded-[2rem] border-y border-white/10 bg-[#0b1220]/80 p-5 shadow-[0_0_80px_rgba(45,212,191,0.1)] md:flex-row md:items-center md:gap-10 md:rounded-[4rem] md:p-16 lg:gap-0">
             <div className={scopeSplitClass}>
@@ -931,7 +937,7 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        <div className="mb-20 grid gap-6 md:gap-12 lg:mb-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+        <div className="mb-10 grid gap-6 md:gap-12 lg:mb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
           <div className="min-w-0 space-y-5 md:space-y-6">
             <SectionTitle
               description={content.faqDescription}
@@ -949,12 +955,12 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        <div className="mx-auto mt-16 mb-16 max-w-7xl px-4 md:mt-24">
+        <div className="mx-auto mt-16 mb-16 max-w-7xl px-4 md:mt-14">
           <div className="mobile-2-cols grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
             {guaranteeCards.map((item, index) => (
               <motion.div
                 key={item.titleEn}
-                initial={isMobile ? false : { opacity: 0, y: 20 }}
+                initial={isMobile ? false : { opacity: 0.92, y: 8 }}
                 {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
                 transition={{ delay: index * 0.1 }}
                 className="surface-card group flex items-start gap-2.5 rounded-[1.2rem] border border-white/8 p-3 transition-all hover:border-cyan-400/30 sm:p-4 md:gap-5 md:rounded-[2rem] md:p-6"

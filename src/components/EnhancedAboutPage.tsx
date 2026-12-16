@@ -72,7 +72,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="relative overflow-hidden"
@@ -86,7 +86,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
       <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-32">
         {/* Hero Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
@@ -101,7 +101,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
 
         {/* Stats */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="mobile-2-cols grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 md:mb-20"
@@ -126,7 +126,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
 
         {/* Story Sections */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="mb-20"
@@ -134,7 +134,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
           {story.map((section, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
+              initial={{ opacity: 0.92, x: i % 2 === 0 ? -20 : 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
               className={`mb-16 ${i % 2 === 0 ? '' : ''}`}
@@ -149,7 +149,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
 
         {/* Mission & Vision */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           className="grid md:grid-cols-2 gap-12 mb-20"
@@ -173,7 +173,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
         {/* Core Values */}
         {coreValues.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             className="mb-20"
@@ -203,7 +203,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
         {/* Timeline */}
         {timeline.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             className="mb-20"
@@ -217,7 +217,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
                 {timeline.map((item, i) => (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                    initial={{ opacity: 0.92, x: i % 2 === 0 ? -30 : 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     className={`flex ${i % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
                   >
@@ -241,7 +241,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
         {/* Team */}
         {team.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
@@ -256,7 +256,7 @@ export const EnhancedAboutPage: React.FC<EnhancedAboutPageProps> = ({
                   className="surface-card rounded-xl overflow-hidden group"
                 >
                   <div className="h-64 overflow-hidden relative">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={member.image}
                       alt={text(member.name)}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"

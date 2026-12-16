@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import type { FC } from 'react';
 
 import { AllSubPagesOverview } from '../components/SubPagesOverview';
@@ -26,6 +27,8 @@ const SubPagesPortalPage: FC = () => {
       </div>
 
       <AllSubPagesOverview />
+      <NewImageStories />
+
     </div>
   );
 };

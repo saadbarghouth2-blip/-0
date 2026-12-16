@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Users2, Award, Calendar, RefreshCw, Linkedin, Globe, Cpu, Trophy, Star } from 'lucide-react';
 import { useState } from 'react';
@@ -198,9 +199,9 @@ const TeamPage = () => {
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-center md:mb-24"
+          className="mb-8 text-center md:mb-14"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 mb-6">
             <Users2 className="h-4 w-4 text-cyan-400 md:h-5 md:w-5" />
@@ -240,6 +241,8 @@ const TeamPage = () => {
             <p className="text-xs text-slate-500 mt-1 font-semibold">{text('تم تسليمها للشركات', 'Delivered digital assets')}</p>
           </div>
         </div>
+
+        <NewImageStories />
 
         {/* Department Filters */}
         <div className="team-filters mb-8 flex flex-wrap justify-center gap-2 sm:mb-12 sm:gap-2.5">

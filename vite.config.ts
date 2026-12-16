@@ -8,6 +8,8 @@ export default defineConfig(({ command, mode }) => {
   const isProd = mode === 'production' || command === 'build';
   return {
     base: '/',
+    // A concurrent production build replaces media files while Windows holds them open.
+    server: { watch: { ignored: ['**/dist/**'] } },
     plugins: [
       !isProd && inspectAttr(),
       react()

@@ -10,6 +10,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
 import HeroMediaBackdrop from './HeroMediaBackdrop';
+import NewImageStories from './NewImageStories';
+import { serviceLibrary } from '../data/serviceLibrary';
 import { enrichmentMediaById } from '../data/enrichmentMedia';
 import { getPageEnrichment } from '../data/pageEnrichment';
 import { useLanguage } from '../hooks/useLanguage';
@@ -124,9 +126,13 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
     );
   }
 
+  const family = serviceLibrary.find((item) => item.slug === page.slug)?.familyId;
+  const sideMenu = family === 'systems' || family === 'operations' || family === 'ai';
+  const compareCards = family === 'sales' || family === 'marketing';
+
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="service-detail-content relative overflow-hidden pb-20 pt-0 md:pb-28 md:pt-0"
@@ -140,7 +146,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         {/* Hero Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="relative left-1/2 right-1/2 -mx-[50vw] -mt-[56px] flex min-h-[30rem] w-screen items-end overflow-hidden px-3.5 pb-6 pt-44 sm:min-h-[34rem] sm:px-6 sm:pb-7 sm:pt-32 md:min-h-[42rem] md:px-10 md:pb-10 md:pt-40 lg:-mt-[74px] lg:min-h-[46rem] lg:px-14"
@@ -155,7 +161,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                 {text(page.eyebrow)}
               </p>
               <motion.h1
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className={`${heroComposition === 'centered' ? 'mx-auto max-w-[15ch]' : heroComposition === 'split-media' ? 'max-w-[15ch]' : 'max-w-[15ch]'} mt-2 font-display text-[1.5rem] font-black leading-[1.15] text-white drop-shadow-[0_18px_36px_rgba(0,0,0,0.62)] sm:text-[2.6rem] md:mt-4 md:text-6xl lg:text-[4.85rem] lg:leading-[1.06]`}
@@ -163,7 +169,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                 {heroTitle ? text(heroTitle) : text(page.title)}
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className={`${heroComposition === 'centered' ? 'mx-auto' : ''} mt-2.5 max-w-3xl text-[0.82rem] font-medium leading-6 text-slate-100/95 drop-shadow-[0_10px_24px_rgba(0,0,0,0.72)] sm:text-base sm:leading-7 md:mt-5 md:text-xl md:leading-9`}
@@ -174,7 +180,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
             {/* Quick Info Card */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="rounded-[1.35rem] border border-white/12 bg-[#061016]/58 p-4 shadow-[0_20px_60px_-38px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[1.6rem] md:p-5"
@@ -196,7 +202,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                 {page.metrics.slice(0, 2).map((metric, idx) => (
                   <motion.div
                     key={`${metric.value}-${metric.label.en}`}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ x: -6 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 + idx * 0.1 }}
                     className="rounded-[1rem] border border-white/8 bg-white/[0.035] p-3 hover:bg-white/[0.055] transition-colors"
@@ -210,22 +216,25 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
           </div>
         </motion.div>
 
+        <NewImageStories />
+
         {/* Detailed Sections with Tabs */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 md:mt-24"
+          className={`mt-8 md:mt-12 ${sideMenu ? 'grid items-start gap-4 lg:grid-cols-[minmax(12rem,1fr)_3fr] lg:gap-8' : ''}`}
         >
-          <div className="mb-8">
-            <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+          <div className={sideMenu ? '' : 'mb-5'}>
+            <div className={`flex flex-wrap gap-2 border-b border-white/10 pb-4 ${sideMenu ? 'lg:flex-col lg:border-e lg:border-b-0 lg:pe-4' : ''}`}>
               {page.sections.map((section, idx) => (
                 <motion.button
                   key={idx}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setActiveTab(idx)}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                  aria-pressed={activeTab === idx}
+                  className={`min-h-11 text-start px-4 py-2 rounded-lg font-medium transition-all ${
                     activeTab === idx
                       ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/30'
                       : 'text-slate-400 hover:text-slate-300'
@@ -238,28 +247,28 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
           </div>
 
           {/* Tab Content */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={activeTab}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="grid gap-8 md:grid-cols-2"
+              className={`grid gap-8 ${page.sections[activeTab].image ? 'md:grid-cols-2' : ''}`}
             >
               <div>
-                <h3 className="font-display text-2xl font-bold text-white mb-4">
+                <h2 className="font-display text-2xl font-bold text-white mb-4">
                   {text(page.sections[activeTab].title)}
-                </h3>
+                </h2>
                 <p className="text-slate-300 leading-7 mb-6">{text(page.sections[activeTab].body)}</p>
 
                 {/* Feature Points */}
                 {page.features && page.features.length > 0 && (
-                  <div className="space-y-3">
-                    {page.features.map((feature, idx) => (
+                  <div className={`grid gap-3 ${page.sections[activeTab].image ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+                    {page.features.filter((feature) => text(feature.description) !== text(page.sections[activeTab].body)).map((feature, idx) => (
                       <motion.div
                         key={idx}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: idx * 0.1 }}
                         className="flex gap-3 p-3 rounded-lg border border-white/5 hover:border-cyan-500/30 transition-colors"
@@ -278,13 +287,14 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
               {/* Right side visual */}
               {page.sections[activeTab].image && (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={false}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5 }}
-                  className="rounded-xl overflow-hidden border border-white/10 h-96 bg-gradient-to-br from-slate-800 to-slate-900"
+                  className="rounded-xl overflow-hidden border border-white/10 aspect-[4/3] bg-gradient-to-br from-slate-800 to-slate-900"
                 >
                   <img
                     src={page.sections[activeTab].image}
+                    loading="lazy"
                     alt={text(page.sections[activeTab].title)}
                     className="w-full h-full object-cover"
                   />
@@ -297,22 +307,22 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
         {/* Comparison Section */}
         {page.comparison && page.comparison.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-16 md:mt-24"
+            className="mt-10 md:mt-14"
           >
             <h2 className="font-display text-3xl font-bold text-white mb-8">
-              {isArabic ? 'ما الفرق؟' : 'The Difference'}
+              {isArabic ? `مقارنة: ${text(page.title)}` : `A closer look at ${text(page.title)}`}
             </h2>
-            <div className="grid gap-4">
+            <div className={`grid gap-4 ${compareCards ? 'md:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]' : ''}`}>
               {page.comparison.map((item, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="surface-card grid gap-3 rounded-xl p-4 transition-colors md:grid-cols-3 md:gap-4 md:p-5"
+                  className={`surface-card grid gap-3 rounded-xl p-4 md:gap-4 md:p-5 ${compareCards ? 'content-start' : 'md:grid-cols-[minmax(7rem,0.4fr)_1fr_1fr] md:items-center'}`}
                 >
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500 mb-2">
@@ -320,13 +330,15 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="w-full min-w-0 rounded-lg bg-red-500/20 px-3 py-2 text-sm leading-7 text-red-300">
+                    <p className="w-full min-w-0 rounded-lg bg-slate-500/10 px-3 py-2 text-sm leading-7 text-slate-300">
+                      <strong>{isArabic ? 'قبل' : 'Before'} · </strong>
                       {text(item.before)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Zap className="h-4 w-4 shrink-0 text-green-400" />
-                    <p className="w-full min-w-0 rounded-lg bg-green-500/20 px-3 py-2 text-sm leading-7 text-green-300">
+                    <p className="w-full min-w-0 rounded-lg bg-teal-500/10 px-3 py-2 text-sm leading-7 text-slate-300">
+                      <Zap aria-hidden="true" className="me-1 inline h-4 w-4 text-teal-600" />
+                      <strong>{isArabic ? 'بعد' : 'After'} · </strong>
                       {text(item.after)}
                     </p>
                   </div>
@@ -338,7 +350,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
         {page.timeline && page.timeline.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.55 }}
             className="mt-16 md:mt-24"
@@ -346,9 +358,9 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
             <h2 className="font-display text-3xl font-bold text-white mb-8">
               {isArabic ? 'مراحل التنفيذ التفصيلية' : 'Detailed execution stages'}
             </h2>
-            <div className="grid gap-4">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {page.timeline.map((item) => (
-                <div key={item.phase} className="grid gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5 md:grid-cols-[5rem_1fr]">
+                <div key={item.phase} className="grid content-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-5">
                   <span className="font-display text-3xl font-black text-cyan-300">{item.phase}</span>
                   <div>
                     <h3 className="font-display text-xl font-bold text-white">{text(item.title)}</h3>
@@ -362,7 +374,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
         {page.decisionMatrix && page.decisionMatrix.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.58 }}
             className="mt-16 md:mt-24"
@@ -384,7 +396,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
         {page.scenarios && page.scenarios.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mt-12 md:mt-24"
@@ -405,7 +417,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
         {page.toolsDeliverables && page.toolsDeliverables.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.62 }}
             className="mt-12 md:mt-24"
@@ -427,7 +439,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
         {page.checklist && page.checklist.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.64 }}
             className="mt-16 md:mt-24"
@@ -449,7 +461,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
         {/* FAQs */}
         {page.faq && page.faq.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="mt-16 md:mt-24"
@@ -473,7 +485,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
                     </div>
                   </div>
                   <motion.div
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0.92, y: 8 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-30px' }}
                     transition={{ duration: 0.25 }}
@@ -489,7 +501,7 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
 
         {/* CTA Section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
           className="mt-16 md:mt-24"

@@ -232,7 +232,7 @@ const rawBlogPosts: BlogPost[] = [
     readTimeEn: '9 min',
     categoryAr: 'الذكاء الاصطناعي والتقنية',
     categoryEn: 'AI & Technology',
-    coverImage: blogImage('Gemini_Generated_Image_nfqqnnfqqnnfqqnn.png'),
+    coverImage: blogImage('hero-background.webp'),
     publishedAt: '2024-11-10',
     tagsAr: ['ذكاء اصطناعي', 'تصميم المنتجات', 'تجربة المستخدم'],
     tagsEn: ['AI', 'Product Design', 'User Experience'],

@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion } from 'framer-motion';
 import {
   ArrowUpLeft,
@@ -207,7 +208,7 @@ const ProjectDetailPage = () => {
         <div className="mt-12 grid gap-6 lg:grid-cols-[0.62fr_0.38fr]">
           <div className="space-y-6">
             <motion.article
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
                className="surface-card rounded-[1.8rem] p-5 md:rounded-[2.2rem] md:p-8"
@@ -220,7 +221,7 @@ const ProjectDetailPage = () => {
             </motion.article>
 
             <motion.article
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: 0.05 }}
@@ -234,7 +235,7 @@ const ProjectDetailPage = () => {
             </motion.article>
 
             <motion.article
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: 0.1 }}
@@ -322,7 +323,7 @@ const ProjectDetailPage = () => {
               {gallery.map((image, index) => (
                 <motion.div
                   key={`${project.slug}-gallery-${index}`}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0.92, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: index * 0.06 }}
@@ -356,6 +357,8 @@ const ProjectDetailPage = () => {
             </div>
           </div>
         )}
+
+        <NewImageStories />
 
         <div className="mt-12 md:mt-16">
           <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">

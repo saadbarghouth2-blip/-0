@@ -46,7 +46,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
       className="py-20 md:py-28 relative"
     >
@@ -59,7 +59,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
         {/* Header */}
         {(title || subtitle) && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
@@ -71,7 +71,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
         {/* Categories Filter */}
         {categories.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="flex flex-wrap gap-3 justify-center mb-12"
           >
@@ -111,7 +111,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
                 className="faq-card rounded-lg border border-slate-800 overflow-hidden"
@@ -131,7 +131,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
 
                 {/* Answer */}
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0.92, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.25 }}
@@ -195,7 +195,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
         {/* No Results */}
         {filteredItems.length === 0 && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             className="text-center py-12"
           >
@@ -206,7 +206,7 @@ export const EnhancedFAQ: React.FC<EnhancedFAQProps> = ({
 
         {/* Contact CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           className="mt-16 p-8 rounded-lg bg-gradient-to-r from-slate-900/50 to-slate-900/30 border border-slate-800 text-center"

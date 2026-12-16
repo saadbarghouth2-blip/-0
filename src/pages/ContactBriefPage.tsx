@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, ClipboardList, Send,
@@ -174,7 +175,7 @@ const ContactBriefPage = () => {
 
             {/* Active Wizard Step Panel */}
             <div className="min-h-[260px] mb-8">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 
                 {/* Step 1: Project Type Selection */}
                 {currentStep === 1 && (
@@ -386,6 +387,8 @@ const ContactBriefPage = () => {
             </div>
           </div>
         </div>
+        <NewImageStories />
+
       </div>
     </section>
   );

@@ -6,6 +6,7 @@ export interface EnrichmentMediaAsset {
   id: string;
   type: EnrichmentMediaType;
   src: string;
+  previewSrc?: string;
   sourceUrl: string;
   licenseName: string;
   licenseUrl: string;
@@ -88,6 +89,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
     id: 'about-team-review',
     type: 'video',
     src: '/media/enrichment/about-team-review-pexels.mp4',
+    previewSrc: '/media/preview/about-team-review-pexels.mp4',
     sourceUrl: 'https://www.pexels.com/video/6561559/',
     licenseName: 'Pexels License',
     licenseUrl: pexelsLicenseUrl,
@@ -127,6 +129,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
     id: 'services-code-build',
     type: 'video',
     src: '/media/enrichment/services-code-build-pexels.mp4',
+    previewSrc: '/media/preview/services-code-build-pexels.mp4',
     sourceUrl: 'https://www.pexels.com/video/3209828/',
     licenseName: 'Pexels License',
     licenseUrl: pexelsLicenseUrl,
@@ -205,6 +208,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
     id: 'blog-writing',
     type: 'video',
     src: '/media/enrichment/blog-writing-pexels.mp4',
+    previewSrc: '/media/preview/blog-writing-pexels.mp4',
     sourceUrl: 'https://www.pexels.com/video/857195/',
     licenseName: 'Pexels License',
     licenseUrl: pexelsLicenseUrl,
@@ -244,6 +248,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
     id: 'testimonials-client-call',
     type: 'video',
     src: '/media/enrichment/testimonials-client-call-pexels.mp4',
+    previewSrc: '/media/preview/testimonials-client-call-pexels.mp4',
     sourceUrl: 'https://www.pexels.com/video/2792370/',
     licenseName: 'Pexels License',
     licenseUrl: pexelsLicenseUrl,
@@ -283,6 +288,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
     id: 'contact-organizing-tasks',
     type: 'video',
     src: '/media/enrichment/contact-organizing-tasks-pexels.mp4',
+    previewSrc: '/media/preview/contact-organizing-tasks-pexels.mp4',
     sourceUrl: 'https://www.pexels.com/video/7989671/',
     licenseName: 'Pexels License',
     licenseUrl: pexelsLicenseUrl,
@@ -529,7 +535,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
   {
     id: 'detail-blueprint-board',
     type: 'image',
-    src: '/images/notaq_web_identity_01.png',
+    src: '/images/notaq-brand-mark.webp',
     sourceUrl: '/images/notaq_web_identity_01.png',
     licenseName: 'Notaq internal asset',
     licenseUrl: '/images/notaq_web_identity_01.png',
@@ -646,7 +652,7 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
   {
     id: 'detail-collaboration-room',
     type: 'image',
-    src: '/images/ChatGPT Image Apr 8, 2026, 11_26_40 AM.png',
+    src: '/images/about-team.webp',
     sourceUrl: '/images/ChatGPT Image Apr 8, 2026, 11_26_40 AM.png',
     licenseName: 'Notaq internal asset',
     licenseUrl: '/images/ChatGPT Image Apr 8, 2026, 11_26_40 AM.png',

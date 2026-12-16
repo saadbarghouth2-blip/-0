@@ -39,7 +39,7 @@ const PageImageShowcaseSection = ({ showcase }: PageImageShowcaseProps) => {
 
     return (
       <motion.figure
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        initial={{ opacity: 0.92, y: 18, scale: 0.98 }}
         transition={{ duration: 0.45 }}
         viewport={{ once: true, amount: 0.25 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -102,7 +102,7 @@ const PageImageShowcaseSection = ({ showcase }: PageImageShowcaseProps) => {
   return (
     <section className="section-shell py-10 md:py-24">
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0.92, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.45 }}

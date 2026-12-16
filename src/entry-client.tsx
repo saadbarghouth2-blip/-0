@@ -5,6 +5,7 @@ import './index.css';
 import App from './App';
 import { LanguageProvider } from './hooks/useLanguage';
 import { initializeAnalytics } from './lib/analytics';
+import { preloadPath } from './lib/pageLoaders';
 
 const container = document.getElementById('root');
 
@@ -25,7 +26,8 @@ const app = (
 );
 
 if (container.hasChildNodes()) {
-  hydrateRoot(container, app);
+  // Keep the prerendered content visible while the current route and its styles load.
+  void preloadPath(location.pathname).then(() => hydrateRoot(container, app));
 } else {
   createRoot(container).render(app);
 }

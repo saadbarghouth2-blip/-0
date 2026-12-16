@@ -22,6 +22,8 @@ import {
 import { Link } from 'react-router-dom';
 
 import PageImageShowcaseSection from '../components/PageImageShowcase';
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import PageHero from '../components/PageHero';
 import { useLanguage } from '../hooks/useLanguage';
 import { useIsMobile } from '../hooks/use-mobile';
@@ -96,7 +98,7 @@ const timelineSteps: TimelineStep[] = [
     en: 'Content architecture',
     arDesc: 'نعيد ترتيب المعلومات بحيث تقود الزائر للفهم والقرار.',
     enDesc: 'We restructure information so it guides visitors toward understanding and action.',
-    img: '/images/Gemini_Generated_Image_8b3hvo8b3hvo8b3h.png',
+    img: '/images/about-work.webp',
   },
   {
     ar: 'تأثير الواجهة',
@@ -112,7 +114,7 @@ const timelineSteps: TimelineStep[] = [
     en: 'Modern build',
     arDesc: 'ننفذ بأدوات قوية تضمن السرعة والثبات على كل شاشة.',
     enDesc: 'We build with modern tools that keep the product fast and stable across screens.',
-    img: '/images/notaq_web_identity_01.png',
+    img: '/images/notaq-brand-mark.webp',
   },
 ];
 
@@ -212,7 +214,7 @@ const AboutPage = () => {
   const renderMotivationCard = (item: (typeof motivations)[number], index: number) => (
     <motion.div
       key={item.en}
-      initial={isMobile ? false : { opacity: 0, y: 20 }}
+      initial={isMobile ? false : { opacity: 0.92, y: 8 }}
       {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
       transition={{ delay: index * 0.08 }}
       className="glass-card group flex h-full flex-col items-center rounded-[1.2rem] border border-white/8 p-3.5 text-center transition-all hover:border-cyan-400/30 md:rounded-3xl md:p-6"
@@ -232,7 +234,7 @@ const AboutPage = () => {
   const renderTraitCard = (item: (typeof traits)[number], index: number) => (
     <motion.div
       key={item.tag}
-      initial={isMobile ? false : { opacity: 0, y: 20 }}
+      initial={isMobile ? false : { opacity: 0.92, y: 8 }}
       {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
       transition={{ delay: index * 0.1 }}
       className="glass-card group flex flex-col gap-3 rounded-[1.2rem] border border-white/8 p-4 transition-all hover:border-violet-400/30 md:flex-row md:gap-6 md:rounded-[2rem] md:p-8"
@@ -275,14 +277,14 @@ const AboutPage = () => {
         {step.mediaMode === 'contain' ? (
           <>
             <div className="absolute inset-0 bg-gradient-to-br from-[#07111d] via-[#05070d] to-[#0b1220]" />
-            <img
+            <img loading="lazy" decoding="async"
               src={step.img}
               alt={step.imgAlt ?? step.en}
               className="relative z-10 h-full w-full object-contain p-2.5"
             />
           </>
         ) : (
-          <img
+          <img loading="lazy" decoding="async"
             src={step.imgPoster ?? step.img}
             alt={step.imgAlt ?? step.en}
             className="h-full w-full object-cover"
@@ -351,14 +353,14 @@ const AboutPage = () => {
         <div className="hidden">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.16),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.12),transparent_38%)]" />
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] md:block">
-            <img
+            <img loading="lazy" decoding="async"
               src={illustrationAssets.cloudSync.src}
               alt={illustrationAssets.cloudSync.alt}
               className="h-full w-full object-cover object-center opacity-[0.14] saturate-[0.9]"
             />
           </div>
           <div className="pointer-events-none absolute inset-0 md:hidden">
-            <img
+            <img loading="lazy" decoding="async"
               src={illustrationAssets.cloudSync.src}
               alt={illustrationAssets.cloudSync.alt}
               className="h-full w-full object-cover object-center opacity-[0.06]"
@@ -368,23 +370,23 @@ const AboutPage = () => {
 
           <div className="relative z-10 grid items-center gap-6 pt-3 pb-5 md:gap-16 md:pt-10 md:pb-24 lg:grid-cols-[1fr_1.2fr]">
             <div className="relative z-10 max-w-[34rem] space-y-4 md:max-w-none md:space-y-8">
-              <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="inline-flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-2 text-xs font-medium tracking-wide text-cyan-300 shadow-[0_0_20px_rgba(45,212,191,0.2)] md:px-6 md:py-3 md:text-sm">
+              <motion.div initial={false} animate={{ opacity: 1, scale: 1 }} className="inline-flex w-fit items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-2 text-xs font-medium tracking-wide text-cyan-300 shadow-[0_0_20px_rgba(45,212,191,0.2)] md:px-6 md:py-3 md:text-sm">
                 <Sparkles className="h-5 w-5" />
                 {content.heroKicker}
               </motion.div>
 
-              <motion.h2 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8 }} className="mb-2 max-w-[12ch] font-display text-[2.15rem] font-bold leading-[1.02] tracking-tight text-white drop-shadow-2xl sm:text-5xl md:mb-4 md:max-w-none md:text-[5.5rem] md:leading-[1.2]">
+              <motion.h2 initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8 }} className="mb-2 max-w-[12ch] font-display text-[2.15rem] font-bold leading-[1.02] tracking-tight text-white drop-shadow-2xl sm:text-5xl md:mb-4 md:max-w-none md:text-[5.5rem] md:leading-[1.2]">
                 {content.heroTitle1} <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-teal-200 to-violet-300 mix-blend-screen">
                   {content.heroTitle2}
                 </span>
               </motion.h2>
 
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className={heroAccentClass}>
+              <motion.p initial={false} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className={heroAccentClass}>
                 {content.heroBody}
               </motion.p>
 
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+              <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
               <Link to={localizePath('/contact')} className="btn-primary group w-full justify-center rounded-[1.2rem] px-5 py-4 text-[0.98rem] shadow-[0_20px_50px_rgba(45,212,191,0.3)] hover:shadow-[0_20px_60px_rgba(45,212,191,0.5)] sm:w-auto md:px-8 md:py-4 md:text-lg">
                   {content.heroCta}
                   <ArrowUpLeft className="h-5 w-5 group-hover:scale-125 transition-transform" />
@@ -401,12 +403,12 @@ const AboutPage = () => {
                 <div className="mobile-ornament absolute inset-0 rounded-[4rem] bg-gradient-to-tr from-cyan-500 to-violet-500 opacity-20 blur-3xl transition-opacity duration-1000 group-hover:opacity-40" />
                 <div className="absolute inset-0 overflow-hidden rounded-[2.1rem] border-[2px] border-white/20 glass-card md:rounded-[4rem]">
                   <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.16),transparent_36%),linear-gradient(135deg,rgba(6,9,15,0.18),rgba(15,23,42,0.72))]" />
-                  <img
-                    src="/images/Gemini_Generated_Image_96cd0396cd0396cd.png"
+                  <img loading="lazy" decoding="async"
+                    src="/images/service-structure.webp"
                     className="absolute inset-x-3 top-5 z-10 h-[60%] w-[calc(100%-1.5rem)] rounded-[1.6rem] object-cover shadow-[0_30px_80px_rgba(0,0,0,0.46)] transition-transform duration-1000 group-hover:scale-[1.025] sm:inset-x-5 sm:top-6 sm:h-[61%] sm:w-[calc(100%-2.5rem)] md:inset-x-8 md:top-9 md:h-[56%] md:w-[calc(100%-4rem)] md:rounded-[2.4rem]"
                     alt=""
                   />
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={enrichmentMediaById['about-story-notes'].src}
                     className="absolute bottom-7 right-5 z-20 h-[34%] w-[58%] rounded-[1.35rem] border border-white/20 object-cover shadow-[0_28px_70px_rgba(0,0,0,0.55)] transition-transform duration-1000 group-hover:-translate-y-1 group-hover:scale-[1.025] sm:bottom-8 sm:right-7 sm:h-[34%] sm:w-[54%] md:bottom-12 md:right-10 md:h-[33%] md:w-[52%] md:rounded-[2rem]"
                     alt=""
@@ -436,7 +438,7 @@ const AboutPage = () => {
         <div className="relative py-10 md:py-24">
           <div className="mx-auto grid max-w-3xl grid-cols-1 gap-3 md:max-w-6xl md:grid-cols-2 md:gap-6">
             <motion.div
-              initial={isMobile ? false : { opacity: 0, x: -40 }}
+              initial={isMobile ? false : { opacity: 0.92, x: 8 }}
               {...(!isMobile ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true } } : {})}
               className="relative overflow-hidden rounded-[1.3rem] bg-white p-4 text-[#06090f] group md:rounded-[3rem] md:p-14"
             >
@@ -453,7 +455,7 @@ const AboutPage = () => {
             </motion.div>
 
             <motion.div
-              initial={isMobile ? false : { opacity: 0, x: 40 }}
+              initial={isMobile ? false : { opacity: 0.92, x: 8 }}
               {...(!isMobile ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true } } : {})}
               transition={{ delay: 0.1 }}
               className="glass-card relative overflow-hidden rounded-[1.3rem] border border-white/10 bg-gradient-to-br from-cyan-950/80 to-violet-950/80 p-4 group md:rounded-[3rem] md:p-14"
@@ -492,7 +494,9 @@ const AboutPage = () => {
           </div>
         </div>
 
-        <div className="relative py-10 md:py-20">
+        <NewImageStories />
+
+        <div className="relative pt-10 pb-6 md:pt-16 md:pb-8">
           <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div className="rounded-[1.7rem] border border-white/10 bg-gradient-to-br from-cyan-400/8 via-white/[0.03] to-amber-400/8 p-5 md:rounded-[2.4rem] md:p-8">
               <p className="section-kicker mb-5">{isArabic ? 'نضج مؤسسي' : 'Operational Maturity'}</p>
@@ -518,13 +522,13 @@ const AboutPage = () => {
               {corporatePrinciples.map((principle, index) => (
                 <motion.article
                   key={principle.title.en}
-                  initial={isMobile ? false : { opacity: 0, y: 18 }}
+                  initial={isMobile ? false : { opacity: 0.92, y: 18 }}
                   {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
                   transition={{ delay: index * 0.08 }}
                   className="rounded-[1.45rem] border border-white/10 bg-white/[0.035] p-5 md:rounded-[2rem] md:p-7"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="font-display text-3xl font-black text-white/10">0{index + 1}</span>
+                    <span className="shrink-0 whitespace-nowrap font-display text-3xl font-black text-muted-foreground">0{index + 1}</span>
                     <div>
                       <h3 className="font-display text-xl font-bold text-white md:text-2xl">
                         {isArabic ? principle.title.ar : principle.title.en}
@@ -540,19 +544,21 @@ const AboutPage = () => {
           </div>
         </div>
 
-        <div className="relative flex justify-center px-2 py-8 text-center md:px-4 md:py-32">
-          <Quote className="absolute top-4 -z-10 -ml-16 h-24 w-24 rotate-12 text-white/5 md:top-10 md:-ml-32 md:h-64 md:w-64" />
+        <div className="mx-auto flex max-w-4xl items-start gap-3 border-s-2 border-teal-500 ps-4 md:gap-5 md:ps-6">
+          <Quote aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary md:h-8 md:w-8" />
           <motion.h2
-            initial={isMobile ? false : { opacity: 0, y: 50 }}
-            {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
-            className="max-w-4xl font-display text-base font-medium leading-8 text-white mix-blend-screen drop-shadow-xl sm:text-2xl md:text-[3.5rem] md:leading-[1.4]"
+            initial={isMobile ? false : { y: 10 }}
+            {...(!isMobile ? { whileInView: { y: 0 }, viewport: { once: true } } : {})}
+            className="font-display text-lg font-semibold leading-8 text-foreground sm:text-2xl sm:leading-relaxed md:text-3xl md:leading-relaxed"
           >
             {content.quote}
           </motion.h2>
         </div>
 
+        <NotaqFilm id="story" />
+
         <div className="relative py-10 md:py-24">
-          <div className="mb-7 space-y-2 text-center md:mb-24 md:space-y-4">
+          <div className="mb-7 space-y-2 text-center md:mb-12 md:space-y-4">
             <p className="section-kicker mx-auto">{content.workflowKicker}</p>
             <h2 className="font-display text-2xl font-bold text-white md:text-5xl">{content.workflowTitle}</h2>
           </div>
@@ -569,12 +575,12 @@ const AboutPage = () => {
                   {timelineSteps.map((step, idx) => (
                     <div key={step.en} className={`relative flex flex-col gap-4 md:flex-row md:items-center md:gap-12 ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                       <div className={nodeClass} />
-                      <motion.div initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} className={textBlockClass}>
+                      <motion.div initial={{ opacity: 0.92, x: idx % 2 === 0 ? -50 : 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} className={textBlockClass}>
                         <span className="mb-2 block text-sm font-bold tracking-widest text-cyan-400 md:text-lg">PHASE 0{idx + 1}</span>
                         <h3 className="mb-3 font-display text-xl font-bold text-white md:mb-4 md:text-4xl">{copyLegacyPair(step.ar, step.en)}</h3>
                         <p className="text-sm leading-7 text-slate-400 md:text-xl md:leading-9">{copyLegacyPair(step.arDesc, step.enDesc)}</p>
                       </motion.div>
-                      <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-100px' }} className={mediaBlockClass}>
+                      <motion.div initial={{ opacity: 0.92, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-100px' }} className={mediaBlockClass}>
                         <div className="relative h-[240px] overflow-hidden rounded-[1.8rem] border-[2px] border-white/10 glass-card shadow-2xl group md:h-[300px] md:rounded-[2.5rem]">
                           {step.mediaMode === 'contain' ? (
                             <>
@@ -621,14 +627,14 @@ const AboutPage = () => {
                                       <div className="absolute inset-0 bg-[radial-gradient(circle_at_24%_18%,rgba(45,212,191,0.14),transparent_34%),linear-gradient(180deg,rgba(255,255,255,0.03),transparent_36%)]" />
                                       <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8">
                                         {step.imgPoster ? (
-                                          <img
+                                          <img loading="lazy" decoding="async"
                                             src={step.imgPoster}
                                             alt=""
                                             aria-hidden="true"
                                             className="absolute inset-0 h-full w-full object-contain p-6 opacity-30 sm:p-8"
                                           />
                                         ) : null}
-                                        <motion.img
+                                        <motion.img loading="lazy" decoding="async"
                                           src={step.img}
                                           alt={step.imgAlt ?? step.en}
                                           animate={{ y: [0, -4, 0], scale: [1, 1.015, 1] }}
@@ -643,7 +649,7 @@ const AboutPage = () => {
                               </div>
                             </div>
                           ) : (
-                            <motion.img
+                            <motion.img loading="lazy" decoding="async"
                               src={step.img}
                               alt={step.imgAlt ?? step.en}
                                   className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
@@ -676,7 +682,7 @@ const AboutPage = () => {
           <div className="section-shell relative z-10 mx-auto pb-8 md:pb-16">
             <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-[1.08fr_0.92fr] md:items-stretch md:gap-5">
               <motion.figure
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
                 viewport={{ once: true, amount: 0.2 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -692,7 +698,7 @@ const AboutPage = () => {
               </motion.figure>
 
               <motion.figure
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 transition={{ delay: 0.08, duration: 0.5, ease: 'easeOut' }}
                 viewport={{ once: true, amount: 0.2 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -740,7 +746,7 @@ const AboutPage = () => {
             {values.map((item, index) => (
                 <motion.div
                   key={item.en}
-                  initial={isMobile ? false : { opacity: 0, y: 30 }}
+                  initial={isMobile ? false : { opacity: 0.92, y: 8 }}
                   {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } : {})}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ y: -6 }}
@@ -770,7 +776,7 @@ const AboutPage = () => {
             {stats.map((item, index) => (
               <motion.div
                 key={item.en}
-                initial={isMobile ? false : { opacity: 0 }}
+                initial={isMobile ? false : { opacity: 0.92 }}
                 {...(!isMobile ? { whileInView: { opacity: 1 }, viewport: { once: true } } : {})}
                 transition={{ delay: index * 0.1 }}
                 className="group flex flex-col items-center gap-3 py-4 md:gap-5 md:py-8"

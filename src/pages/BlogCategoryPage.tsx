@@ -1,3 +1,5 @@
+import { revealGroup as sectionVariants, revealItem as itemVariants } from '../lib/motion';
+import NewImageStories from '../components/NewImageStories';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpLeft,
@@ -24,22 +26,6 @@ import { getPageSeoByPath } from '../lib/pageSeo';
 import { clientFacingText, localizedText } from '../lib/repairText';
 
 const normalize = (value: string) => value.toLowerCase().trim();
-
-const sectionVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20, filter: 'blur(7px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
-};
 
 const getCopy = (value: { ar: string; en: string }, lang: Language) =>
   clientFacingText(localizedText(value, lang), lang);
@@ -117,7 +103,7 @@ const BlogCategoryPage = () => {
 
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="relative left-1/2 right-1/2 -mx-[50vw] -mt-[56px] flex min-h-[28rem] w-screen items-end overflow-hidden px-3.5 pb-6 pt-44 sm:min-h-[34rem] sm:px-6 sm:pt-32 md:min-h-[calc(100svh-4.35rem)] md:px-10 md:pb-10 md:pt-[8.5rem] lg:-mt-[74px] lg:px-14"
         >
@@ -224,6 +210,8 @@ const BlogCategoryPage = () => {
           </div>
         </motion.div>
 
+        <NewImageStories />
+
         <motion.div {...motionProps} className="mt-16">
           <motion.div variants={shouldReduceMotion ? undefined : itemVariants} className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -309,7 +297,7 @@ const BlogCategoryPage = () => {
         </motion.div>
 
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.24 }}
           className="surface-card-strong motion-sheen mt-16 flex flex-col items-start justify-between gap-5 rounded-[1.5rem] p-5 md:rounded-[2.4rem] md:p-8 lg:flex-row lg:items-center"

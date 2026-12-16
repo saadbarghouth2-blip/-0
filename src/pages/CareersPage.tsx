@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion } from 'framer-motion';
 import { Sparkles, Check, Send, CheckCircle2, Award, Users, Heart } from 'lucide-react';
 import { useState } from 'react';
@@ -80,7 +81,7 @@ const CareersPage = () => {
   };
 
   return (
-    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
+    <div className="relative pt-5 pb-16 md:pt-8 md:pb-16">
       {/* Mesh Gradient Background for Careers page */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-tr from-cyan-950/20 via-violet-950/20 to-black opacity-90" />
@@ -92,9 +93,9 @@ const CareersPage = () => {
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-16 text-center md:mb-24"
+          className="mb-16 text-center md:mb-14"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 mb-6">
             <Heart className="h-5 w-5 text-cyan-400" />
@@ -115,7 +116,7 @@ const CareersPage = () => {
         </motion.div>
 
         {/* Benefits & Perks Grid */}
-        <div className="mb-24">
+        <div className="mb-14">
           <h2 className="font-display text-xl md:text-2xl font-bold text-white mb-8 text-center">
             {text('مميزات ومنافع العمل بنطق', 'Work Culture & Perks')}
           </h2>
@@ -142,8 +143,10 @@ const CareersPage = () => {
           </div>
         </div>
 
+        <NewImageStories />
+
         {/* Open Positions Accordion */}
-        <div className="mb-24">
+        <div className="mb-14">
           <h2 className="font-display text-xl md:text-2xl font-bold text-white mb-8 text-center">
             {text('الفرص الوظيفية المتاحة حالياً', 'Open Job Vacancies')}
           </h2>

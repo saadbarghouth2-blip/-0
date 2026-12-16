@@ -1,5 +1,6 @@
 import type { EnhancedDetailPageContent } from '../components/DetailPageEnhanced';
 import { serviceLibrary } from './serviceLibrary';
+import { topicNotes } from './topicNotes';
 import {
   Sparkles,
   Zap,
@@ -40,7 +41,7 @@ const enhancedServicePages: Record<string, EnhancedDetailPageContent> = {
         title: { ar: 'تحليل وتشخيص', en: 'Analysis & Diagnosis' },
         body: {
           ar: 'نبدأ بفهم موقع الشركة الحالي: ترتيبه، المشاكل الفنية، والكلمات المفتاحية التي يبحث عنها الزائر المستهدف. نحلل المنافسين ونحدد الفرص الضائعة.',
-          en: 'We start by understanding the company website�s current position: rankings, technical issues, and keywords target visitors search for. We analyze competitors and identify missed opportunities.',
+          en: 'We start by understanding the company website’s current position: rankings, technical issues, and keywords target visitors search for. We analyze competitors and identify missed opportunities.',
         },
         icon: Target,
         image: '/images/seo-analysis.jpg',
@@ -964,7 +965,7 @@ const deepServiceSlugs = [
   'launch-audit',
 ] as const;
 
-const buildDeepServicePage = (slug: string, index: number): EnhancedDetailPageContent | null => {
+const buildDeepServicePage = (slug: string): EnhancedDetailPageContent | null => {
   const service = serviceLibrary.find((item) => item.slug === slug);
   const spec = deepServiceSpecs[slug];
   if (!service || !spec) return null;
@@ -981,22 +982,15 @@ const buildDeepServicePage = (slug: string, index: number): EnhancedDetailPageCo
     spec.deliveryFlow,
     spec.qualityChecks,
   ];
-  const sectionCycle = [
-    [spec.operatingModel, spec.systemModules, spec.clientInputs, spec.qualityChecks],
-    [spec.clientInputs, spec.operatingModel, spec.deliveryFlow, spec.successSignals],
-    [spec.systemModules, spec.qualityChecks, spec.objections, spec.deliveryFlow],
-    [spec.deliveryFlow, spec.clientInputs, spec.successSignals, spec.systemModules],
-  ][index % 4];
-
   return {
     ...enhancedServicePages[slug],
     audience: service.bestFor,
     promise: service.promise,
     sections: [
-      { title: serviceCopy('كيف يعمل النظام؟', 'How the system works'), body: sectionCycle[0], icon: Layers3 },
-      { title: serviceCopy('ما الذي تستلمه؟', 'What you receive'), body: sectionCycle[1], icon: CheckCircle },
-      { title: serviceCopy('متى تكون الخدمة مناسبة؟', 'When this service fits'), body: sectionCycle[2], icon: Target },
-      { title: serviceCopy('ما الذي يمنع الفشل؟', 'What prevents failure'), body: sectionCycle[3], icon: Shield },
+      { title: serviceCopy('كيف تعمل الخدمة؟', 'How the service works'), body: spec.operatingModel, icon: Layers3 },
+      { title: serviceCopy('ما الذي تستلمه؟', 'What you receive'), body: spec.systemModules, icon: CheckCircle },
+      { title: serviceCopy('متى تكون الخدمة مناسبة؟', 'When this service fits'), body: service.bestFor, icon: Target },
+      { title: serviceCopy('كيف نفحص الجودة؟', 'How quality is checked'), body: spec.qualityChecks, icon: Shield },
     ],
     deliverables: [
       ...service.deliverables,
@@ -1059,12 +1053,24 @@ const buildDeepServicePage = (slug: string, index: number): EnhancedDetailPageCo
 Object.assign(
   enhancedServicePages,
   Object.fromEntries(
-    deepServiceSlugs.flatMap((slug, index) => {
-      const page = buildDeepServicePage(slug, index);
+    deepServiceSlugs.flatMap((slug) => {
+      const page = buildDeepServicePage(slug);
       return page ? [[slug, page] as const] : [];
     }),
   ),
 );
+
+for (const [slug, page] of Object.entries(enhancedServicePages)) {
+  const note = topicNotes[slug];
+  if (!note) continue;
+  page.faq = [
+    {
+      question: serviceCopy(`كيف نطبّق ذلك عمليًا؟ مثال على ${note.artifact.ar}`, `What does this look like in practice? ${note.artifact.en}`),
+      answer: serviceCopy(`${note.example.ar} ${note.check.ar}`, `${note.example.en} ${note.check.en}`),
+    },
+    ...(page.faq ?? []),
+  ];
+}
 
 enhancedServicePages.uiux = enhancedServicePages['ui-ux'];
 

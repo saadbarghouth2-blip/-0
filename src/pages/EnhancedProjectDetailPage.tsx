@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpLeft } from 'lucide-react';
@@ -45,7 +46,7 @@ const EnhancedProjectDetailPage = () => {
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+    <motion.div initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       {/* Breadcrumb */}
       <div className="section-shell py-4">
         <div className="max-w-7xl mx-auto px-4">
@@ -72,10 +73,12 @@ const EnhancedProjectDetailPage = () => {
         <EnhancedStatsDashboard {...enhancedStatsDashboardData} />
       </section>
 
+      <NewImageStories />
+
       {/* CTA Section */}
       <section className="section-shell py-16 md:py-24">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="surface-card rounded-2xl p-8 md:p-12 text-center max-w-4xl mx-auto"
         >

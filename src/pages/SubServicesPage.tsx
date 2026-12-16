@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { useState } from 'react';
 import type { FC } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
@@ -33,6 +34,8 @@ const SubServicesPage: FC = () => {
             {text('العودة للخدمات', 'Back to services')}
           </button>
           <SubServiceDetailPage service={service} />
+          <NewImageStories />
+
         </div>
       );
     }
@@ -100,6 +103,8 @@ const SubServicesPage: FC = () => {
           </div>
         )}
       </div>
+      <NewImageStories />
+
     </div>
   );
 };

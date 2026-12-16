@@ -35,7 +35,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
       className="py-20 md:py-28 relative overflow-hidden"
     >
@@ -56,7 +56,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         {/* Hero Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
@@ -68,7 +68,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
 
           <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
             <motion.span
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               className="block"
@@ -81,7 +81,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
 
           {/* Quick Stats */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="mb-10 flex flex-wrap justify-center gap-5 sm:gap-8"
@@ -110,7 +110,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ translateY: -4 }}
@@ -168,7 +168,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({
 
         {/* Comparison Table */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="overflow-x-auto"
         >

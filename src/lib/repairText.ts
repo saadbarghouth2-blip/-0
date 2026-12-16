@@ -37,7 +37,8 @@ const windows1252Overrides: Record<number, number> = {
 const decoder =
   typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8', { fatal: false }) : undefined;
 
-const countMojibakeMarks = (value: string) => (value.match(mojibakePattern) ?? []).length;
+const allMojibakeMarks = new RegExp(mojibakePattern.source, 'g');
+const countMojibakeMarks = (value: string) => (value.match(allMojibakeMarks) ?? []).length;
 
 const decodeWindows1252Utf8 = (value: string) => {
   if (!decoder || !mojibakePattern.test(value)) {
@@ -64,6 +65,8 @@ const decodeWindows1252Utf8 = (value: string) => {
   }
 
   const decoded = decoder.decode(new Uint8Array(bytes));
+  // Valid punctuation such as a smart apostrophe is not a broken UTF-8 sequence.
+  if (decoded.includes('\uFFFD')) return value;
   const improvedScore = countMojibakeMarks(decoded) < countMojibakeMarks(value);
 
   if (/[\u0600-\u06ff]/.test(decoded) || improvedScore) {

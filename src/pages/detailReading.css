@@ -1,0 +1,101 @@
+.reading-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1.25rem;
+  gap: .5rem 1rem;
+}
+
+.reading-index a {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  min-height: 3rem;
+  padding-block: .5rem;
+  border-bottom: 1px solid #0d948855;
+  color: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.reading-index span,
+#overview[data-reading] .detail-overview-number {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.reading-index span {
+  color: #0f766e;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-index a:is(:hover, :focus-visible) {
+  border-color: #0d9488;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.detail-content :is(#outputs, #faq, [id^="chapter-"]) {
+  scroll-margin-top: 7rem;
+}
+
+#overview[data-reading] .detail-overview-card {
+  position: static;
+  min-height: 0;
+  margin-inline: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+#overview[data-reading="/about"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-inline-start: 2px solid #0d94886b;
+}
+
+#overview[data-reading="/about"] article {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#overview[data-reading="/testimonials"] article {
+  border-top: 3px solid #0d9488;
+}
+
+#overview[data-reading="/testimonials"] article > div {
+  flex-direction: column;
+}
+
+@media (max-width: 47.99rem) {
+  #overview[data-reading] { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 48rem) {
+  .reading-index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  #overview[data-reading="/home"],
+  #overview[data-reading="/testimonials"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #overview[data-reading="/home"] article:first-child:nth-last-child(odd),
+  #overview[data-reading="/testimonials"] article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  #overview[data-reading="/contact"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  #overview[data-reading="/contact"] article > div > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  #overview[data-reading="/contact"] p { margin-block-start: 0; }
+}

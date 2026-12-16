@@ -22,11 +22,11 @@ const checks = [
   },
   {
     file: 'src/pages/TeamPage.tsx',
-    needles: ['h-[285px]', 'sm:h-[360px]', 'mb-8 text-center md:mb-24'],
+    needles: ['h-[285px]', 'sm:h-[360px]', 'mb-8 text-center md:mb-14'],
   },
   {
     file: 'src/pages/StatsDashboardPage.tsx',
-    needles: ['min-h-[210px]', 'mb-10 md:mb-24', 'gap-3 md:gap-6'],
+    needles: ['min-h-[210px]', 'mb-10 md:mb-14', 'gap-3 md:gap-6'],
   },
   {
     file: 'src/pages/DetailPage.tsx',

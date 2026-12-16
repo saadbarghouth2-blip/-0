@@ -78,7 +78,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="relative overflow-hidden"
@@ -91,7 +91,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
 
       <div className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-32">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-16">
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-16">
           <p className="section-kicker mb-4">{text(category)}</p>
           <h1 className="font-display text-4xl font-semibold md:text-5xl lg:text-6xl text-foreground mb-6">
             {text(projectName)}
@@ -113,7 +113,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
 
         {/* Key Metrics */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="mobile-2-cols grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 md:mb-20"
@@ -143,7 +143,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
 
         {/* Challenge & Solution */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="grid md:grid-cols-2 gap-12 mb-20"
@@ -167,7 +167,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
         {/* Project Results */}
         {results.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
             className="mb-20"
@@ -202,7 +202,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
         {/* Project Phases */}
         {phases.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             className="mb-20"
@@ -237,7 +237,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
         {/* Images Gallery */}
         {images.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             className="mb-20"
@@ -251,7 +251,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
                   onClick={() => setSelectedImage(img)}
                   className="relative cursor-pointer rounded-lg overflow-hidden group"
                 >
-                  <img src={img} alt="Project" className="w-full h-48 object-cover" />
+                  <img loading="lazy" decoding="async" src={img} alt="Project" className="w-full h-48 object-cover" />
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
                     <ImageIcon className="text-white" size={32} />
                   </div>
@@ -264,7 +264,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
         {/* Videos */}
         {videos.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
             className="mb-20"
@@ -278,7 +278,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
                   className="relative cursor-pointer rounded-lg overflow-hidden group"
                   onClick={() => setPlayingVideo(video.url)}
                 >
-                  <img src={video.thumbnail} alt="Video" className="w-full h-56 object-cover" />
+                  <img loading="lazy" decoding="async" src={video.thumbnail} alt="Video" className="w-full h-56 object-cover" />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-all flex items-center justify-center">
                     <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${accent} flex items-center justify-center group-hover:scale-110 transition-transform`}>
                       <Play className="text-white ml-1" size={28} fill="white" />
@@ -294,7 +294,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
         {/* Testimonial */}
         {testimonial && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
             className="mb-20"
@@ -314,7 +314,7 @@ export const EnhancedProjectDetail: React.FC<EnhancedProjectDetailProps> = ({
         {/* Tech Stack & Lightbox */}
         {techStack.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
           >

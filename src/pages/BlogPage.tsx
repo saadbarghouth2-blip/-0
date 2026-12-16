@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpLeft, Clock, User, Flame, BookOpen, Send, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
@@ -92,7 +93,7 @@ const BlogPage = () => {
               
               {/* Featured Cover Image */}
               <div className="relative rounded-lg md:rounded-2xl overflow-hidden aspect-[5/4] md:aspect-[4/3] border border-white/10 shadow-xl group">
-                <img
+                <img loading="lazy" decoding="async"
                   src={featuredPost.coverImage}
                   alt={text(featuredPost.titleAr, featuredPost.titleEn)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -159,7 +160,7 @@ const BlogPage = () => {
               {trendingTopics.map((topic, index) => (
                 <div key={index} className="group flex items-center justify-between p-3 rounded-xl border border-white/5 bg-[#06090f]/30 hover:border-cyan-400/30 transition-colors">
                   <div className="flex items-center gap-3">
-                    <span className="text-base font-black text-slate-600 group-hover:text-cyan-400 transition-colors">0{index + 1}</span>
+                    <span className="shrink-0 whitespace-nowrap text-base font-black text-slate-600 group-hover:text-cyan-400 transition-colors">0{index + 1}</span>
                     <div>
                       <p className="text-xs font-bold text-white">{text(topic.tagAr, topic.tagEn)}</p>
                       <p className="text-[10px] text-slate-500 mt-1">{text(topic.readsAr, topic.readsEn)}</p>
@@ -214,7 +215,7 @@ const BlogPage = () => {
             {gridPosts.map((post, index) => (
               <motion.div
                 key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
@@ -233,6 +234,8 @@ const BlogPage = () => {
             </p>
           </div>
         )}
+
+        <NewImageStories />
 
         {/* Newsletter Subscription Box (Interactive Form with Glass Design) */}
         <div className="my-10 md:my-16 rounded-xl md:rounded-[2.2rem] border border-cyan-400/20 bg-gradient-to-r from-cyan-950/15 via-white/[0.02] to-violet-950/15 p-5 md:p-10 relative overflow-hidden">
@@ -253,7 +256,7 @@ const BlogPage = () => {
             </div>
 
             <div className="relative">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 {!newsletterSubscribed ? (
                   <motion.form 
                     key="form"

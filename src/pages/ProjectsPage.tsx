@@ -1,3 +1,5 @@
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import { ArrowUp, ArrowUpLeft, ArrowUpRight, Search, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -162,6 +164,8 @@ const ProjectsPage = () => {
           )}
         </div>
 
+        <NewImageStories />
+
         {/* Bottom Consultation Callout */}
         <div className="projects-bottom-cta mt-12 rounded-3xl border border-teal-200/80 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 p-6 text-center shadow-sm sm:mt-16 sm:p-10">
           <h2 className="font-display text-xl font-black text-slate-900 sm:text-2xl md:text-3xl">
@@ -189,6 +193,8 @@ const ProjectsPage = () => {
             </Link>
           </div>
         </div>
+
+        <NotaqFilm id="tour" />
       </div>
 
       <button

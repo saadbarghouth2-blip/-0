@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import {
@@ -261,7 +262,7 @@ const TestimonialsPage = () => {
           {/* Slider Container */}
           {filteredTestimonials.length > 0 ? (
             <div className="max-w-4xl mx-auto relative px-4">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.div
                   key={activeTestimonial.nameEn}
                   initial={{ opacity: 0, scale: 0.96 }}
@@ -330,6 +331,8 @@ const TestimonialsPage = () => {
           )}
         </div>
 
+        <NewImageStories />
+
         {/* Video Testimonials Section */}
         <div className="my-20 border-t border-white/10 pt-16">
           <div className="text-center mb-12">
@@ -344,7 +347,7 @@ const TestimonialsPage = () => {
                 className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#06090f] aspect-video cursor-pointer shadow-2xl"
                 onClick={() => setActiveVideoUrl(video.videoUrl)}
               >
-                <img 
+                <img loading="lazy" decoding="async"
                   src={video.thumbnail} 
                   alt={video.titleEn} 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -403,7 +406,7 @@ const TestimonialsPage = () => {
           {proofLayers.map((layer, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}

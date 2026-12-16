@@ -70,7 +70,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
 
   return (
     <motion.article
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="relative overflow-hidden"
@@ -84,7 +84,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
       <div className="mx-auto max-w-4xl px-4 py-20 md:px-8 md:py-28">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
@@ -113,7 +113,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
 
         {/* Cover Image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1 }}
           className="mb-16"
@@ -127,7 +127,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
 
         {/* Content */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="prose prose-invert max-w-none mb-16"
@@ -173,7 +173,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
 
               {block.type === 'image' && (
                 <div className="my-12">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={block.image}
                     alt={block.caption ? text(block.caption) : 'Content image'}
                     className="w-full rounded-lg shadow-lg mb-3"
@@ -190,7 +190,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
         {/* Key Insights */}
         {keyInsights.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
             className="mb-20"
@@ -222,7 +222,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
         {/* Tags */}
         {tags.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             className="mb-16"
@@ -242,7 +242,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
 
         {/* Share & Save */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
           className="border-t border-b border-slate-800 py-6 flex justify-between items-center mb-16"
@@ -274,7 +274,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
         {/* Related Articles */}
         {relatedArticles && relatedArticles.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
@@ -288,7 +288,7 @@ export const EnhancedBlogDetail: React.FC<EnhancedBlogDetailProps> = ({
                   className="group surface-card rounded-lg overflow-hidden hover:shadow-lg transition-all"
                 >
                   <div className="h-40 overflow-hidden">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={article.image}
                       alt={text(article.title)}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"

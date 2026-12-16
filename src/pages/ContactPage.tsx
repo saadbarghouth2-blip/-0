@@ -23,6 +23,7 @@ import {
 import SectionTitle from '../components/SectionTitle';
 import PageHero from '../components/PageHero';
 import PageImageShowcaseSection from '../components/PageImageShowcase';
+import NewImageStories from '../components/NewImageStories';
 import {
   contactFaqs,
   inquiryTypes,
@@ -277,7 +278,7 @@ const ContactPage = () => {
       heroKicker: isArabic ? 'تواصل احترافي مباشر' : 'Direct professional contact',
       heroTitle: isArabic
         ? 'رتّب احتياج شركتك الرقمي في خطوة واضحة'
-        : 'Organize your company�s digital need in one clear step',
+        : 'Organize your company’s digital need in one clear step',
       heroDescription: isArabic
         ? 'إذا كانت شركتك تستهدف عملاء في مصر أو الخليج، يساعدك فريق نُطق على ترتيب الرسالة، شكل العرض، ومسار التنفيذ بما يناسب السوق والهدف التجاري.'
         : 'If your company targets audiences in Egypt or the Gulf, Notaq helps shape the message, presentation, and execution path around the market and business goal.',
@@ -577,7 +578,7 @@ const ContactPage = () => {
 
           <div className="relative z-10 grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
             <motion.div
-              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              initial={false}
               animate={isMobile ? undefined : { opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="max-w-4xl"
@@ -626,7 +627,7 @@ const ContactPage = () => {
             </motion.div>
 
             <motion.div
-              initial={isMobile ? false : { opacity: 0, scale: 0.96, y: 18 }}
+              initial={false}
               animate={isMobile ? undefined : { opacity: 1, scale: 1, y: 0 }}
               transition={{ delay: 0.12, duration: 0.45, ease: 'easeOut' }}
               whileHover={isMobile ? undefined : { y: -6, scale: 1.01 }}
@@ -688,7 +689,7 @@ const ContactPage = () => {
             {contactPromises.map((item, index) => (
               <motion.div
                 key={item.titleEn}
-                initial={isMobile ? false : { opacity: 0, y: 18 }}
+                initial={isMobile ? false : { opacity: 0.92, y: 18 }}
                 whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ delay: index * 0.08 }}
@@ -716,7 +717,7 @@ const ContactPage = () => {
                 {contactCards.map((card, index) => (
                   <motion.a
                     key={card.label}
-                    initial={isMobile ? false : { opacity: 0, x: isArabic ? 18 : -18 }}
+                    initial={isMobile ? false : { opacity: 0.92, x: isArabic ? 18 : -18 }}
                     whileInView={isMobile ? undefined : { opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ delay: index * 0.06 }}
@@ -752,7 +753,7 @@ const ContactPage = () => {
                 {workflowSteps.map((step, index) => (
                   <motion.div
                     key={step.titleEn}
-                    initial={isMobile ? false : { opacity: 0, y: 18 }}
+                    initial={isMobile ? false : { opacity: 0.92, y: 18 }}
                     {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.25 } } : {})}
                     transition={{ delay: index * 0.08 }}
                     whileHover={isMobile ? undefined : { y: -4 }}
@@ -775,7 +776,7 @@ const ContactPage = () => {
           </div>
 
           <motion.div
-            initial={isMobile ? false : { opacity: 0, y: 24 }}
+            initial={isMobile ? false : { opacity: 0.92, y: 8 }}
             {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 } } : {})}
             className="surface-card-strong relative overflow-hidden rounded-[1.8rem] p-5 shadow-[0_30px_100px_rgba(0,0,0,0.8)] md:rounded-[3rem] md:p-10"
           >
@@ -1018,7 +1019,7 @@ const ContactPage = () => {
             {socialProofStats.map((item, index) => (
               <motion.div
                 key={item.labelEn}
-                initial={isMobile ? false : { opacity: 0, y: 18 }}
+                initial={isMobile ? false : { opacity: 0.92, y: 18 }}
                 {...(!isMobile ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.25 } } : {})}
                 transition={{ delay: index * 0.08 }}
                 className="surface-card flex items-center gap-4 rounded-[1.5rem] p-4 md:p-5"
@@ -1070,6 +1071,8 @@ const ContactPage = () => {
           </div>
         </div>
 
+        <NewImageStories />
+
         <div className="contact-faq-section mt-10 overflow-hidden md:mt-12">
           <h2 className="mb-8 text-center font-display text-2xl font-bold text-white md:text-4xl">
             {content.faqTitle}
@@ -1078,7 +1081,7 @@ const ContactPage = () => {
             {contactFaqs.map((faq, index) => (
               <motion.article
                 key={faq.qEn}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0.92, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
                 viewport={{ once: true, amount: 0.2 }}

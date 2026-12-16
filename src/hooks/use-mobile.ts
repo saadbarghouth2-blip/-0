@@ -11,7 +11,8 @@ const getIsMobile = () => {
 }
 
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState(getIsMobile)
+  // Match the prerendered layout on the first hydration pass.
+  const [isMobile, setIsMobile] = React.useState(false)
 
   React.useEffect(() => {
     if (typeof window === "undefined") {

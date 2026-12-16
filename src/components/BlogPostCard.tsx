@@ -50,7 +50,7 @@ const BlogPostCard = ({ post, variant = 'default' }: BlogPostCardProps) => {
             : 'aspect-[16/9] sm:aspect-video'
         }`}
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={post.coverImage}
           alt={title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

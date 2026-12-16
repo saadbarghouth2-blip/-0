@@ -26,7 +26,7 @@ const MetricsChart: React.FC<MetricsChartProps> = ({
   const maxValue = Math.max(...data.map((d) => d.value));
 
   const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
       opacity: 1,
       transition: {
@@ -37,7 +37,7 @@ const MetricsChart: React.FC<MetricsChartProps> = ({
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 6 },
     visible: {
       opacity: 1,
       y: 0,

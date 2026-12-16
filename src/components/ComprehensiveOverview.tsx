@@ -26,20 +26,20 @@ export const ComprehensiveOverview: React.FC<ComprehensiveOverviewProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
       className="py-12 md:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="section-heading-rail mb-4 text-4xl font-bold md:text-5xl"
         >
           {isArabic ? 'نظرة عامة شاملة' : 'Comprehensive Overview'}
         </motion.h2>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="mb-8 max-w-2xl text-base text-slate-400 md:mb-12 md:text-lg"
@@ -56,7 +56,7 @@ export const ComprehensiveOverview: React.FC<ComprehensiveOverviewProps> = ({
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ scale: 1.02, translateY: -4 }}
@@ -80,7 +80,7 @@ export const ComprehensiveOverview: React.FC<ComprehensiveOverviewProps> = ({
                   {section.points.map((point, j) => (
                     <motion.div
                       key={j}
-                      initial={{ opacity: 0, x: -10 }}
+                      initial={{ opacity: 0.92, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ delay: (i * section.points.length + j) * 0.05 }}
                       className="flex gap-3 items-start"

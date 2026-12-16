@@ -26,7 +26,7 @@ const ProcessFlow: React.FC<ProcessFlowProps> = ({
   const [activeStep, setActiveStep] = useState(0);
 
   const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
       opacity: 1,
       transition: {
@@ -37,7 +37,7 @@ const ProcessFlow: React.FC<ProcessFlowProps> = ({
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, x: -20 },
+    hidden: { x: -6 },
     visible: {
       opacity: 1,
       x: 0,
@@ -142,7 +142,7 @@ const ProcessFlow: React.FC<ProcessFlowProps> = ({
           </motion.div>
 
           {/* Active step content */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={activeStep}
               initial={{ opacity: 0, y: 20 }}
@@ -172,7 +172,7 @@ const ProcessFlow: React.FC<ProcessFlowProps> = ({
 
                 {/* Description */}
                 <motion.p
-                  initial={{ opacity: 0 }}
+                  initial={false}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
                   className="text-lg text-slate-300 leading-relaxed mb-6"
@@ -183,7 +183,7 @@ const ProcessFlow: React.FC<ProcessFlowProps> = ({
                 {/* Details */}
                 {steps[activeStep].details && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                     className="p-4 rounded-lg border border-cyan-500/20 bg-cyan-500/5 text-slate-300"
@@ -194,7 +194,7 @@ const ProcessFlow: React.FC<ProcessFlowProps> = ({
 
                 {/* Navigation */}
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={false}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.4 }}
                   className="mt-8 flex gap-4 flex-wrap"

@@ -41,7 +41,7 @@ const DetailedGallery: React.FC<DetailedGalleryProps> = ({
       {/* Filter */}
       {categories.length > 0 && (
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-wrap gap-3 mb-8"
         >
@@ -92,7 +92,7 @@ const DetailedGallery: React.FC<DetailedGalleryProps> = ({
               onClick={() => setSelectedIdx(idx)}
               className="group relative overflow-hidden rounded-xl border border-white/10 cursor-pointer h-64 md:h-80"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={item.image}
                 alt={item.title || 'Gallery item'}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
@@ -183,7 +183,7 @@ const DetailedGallery: React.FC<DetailedGalleryProps> = ({
               {(filteredItems[selectedIdx].title ||
                 filteredItems[selectedIdx].description) && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
                   className="mt-4 text-white"

@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion } from 'framer-motion';
 import {
   ArrowUpLeft,
@@ -166,7 +167,7 @@ const BlogDetailPage = () => {
               {sections.map((section, index) => (
                 <motion.article
                   key={section.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0.92, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: index * 0.06 }}
@@ -250,6 +251,8 @@ const BlogDetailPage = () => {
             </div>
           </div>
 
+          <NewImageStories />
+
           <div className="mt-16">
             <div className="mb-8 flex items-end justify-between gap-4">
               <div>
@@ -269,7 +272,7 @@ const BlogDetailPage = () => {
                   {relatedPosts.map((relatedPost, index) => (
                     <motion.div
                       key={relatedPost.slug}
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={{ opacity: 0.92, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ delay: index * 0.06 }}

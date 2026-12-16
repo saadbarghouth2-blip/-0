@@ -51,7 +51,7 @@ export const DEFAULT_BRAND_IMAGE_ALT = BRAND_LOGO_ALT;
 export const ORGANIZATION_INFO = {
   founder: 'Saad Elsayed Barghouth',
   email: 'info@xn--2gbwk.site',
-  phone: '+20 106 743 1264',
+  phone: DEFAULT_TELEPHONE_HREF,
   telephoneHref: DEFAULT_TELEPHONE_HREF,
   city: 'Cairo',
   country: 'EG',

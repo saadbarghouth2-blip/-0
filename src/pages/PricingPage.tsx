@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion } from 'framer-motion';
 import { ArrowUpLeft, CheckCircle2, ClipboardList, MessageSquareText, Route } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -49,7 +50,7 @@ const PricingPage = () => {
       <div className="pointer-events-none absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.12),transparent_42%)]" />
 
       <section className="section-shell grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-10">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="space-y-5 md:space-y-6">
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="space-y-5 md:space-y-6">
           <span className="section-kicker inline-flex items-center gap-2">
             {text('توضيح النطاق والمسارات', 'Scope clarity')}
           </span>
@@ -73,7 +74,7 @@ const PricingPage = () => {
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 }} className="surface-card-strong rounded-[1.5rem] p-3.5 sm:rounded-[2rem] sm:p-5 md:p-6">
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 }} className="surface-card-strong rounded-[1.5rem] p-3.5 sm:rounded-[2rem] sm:p-5 md:p-6">
           <div className="mobile-2-cols grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-1">
             {scopeCards.map((card) => {
               const Icon = card.icon;
@@ -90,6 +91,8 @@ const PricingPage = () => {
           </div>
         </motion.div>
       </section>
+
+      <NewImageStories />
 
       <section className="section-shell mt-10 md:mt-16">
         <div className="surface-card-strong rounded-[1.5rem] p-4 sm:rounded-[2rem] sm:p-6 md:p-8">

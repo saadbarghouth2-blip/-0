@@ -1,3 +1,4 @@
+import { revealGroup as sectionVariants, revealItem as itemVariants } from '../lib/motion';
 import { motion } from 'framer-motion';
 import type { TargetAndTransition } from 'framer-motion';
 import { ArrowUpLeft, CheckCircle2, HelpCircle, Play, Sparkles } from 'lucide-react';
@@ -12,22 +13,6 @@ import ProjectImage from './ProjectImage';
 
 const getCopy = (value: { ar: string; en: string }, lang: Language) =>
   clientFacingText(localizedText(value, lang), lang);
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 22, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
-};
-
-const sectionVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.04,
-    },
-  },
-};
 
 const interactiveHover = {
   y: -5,

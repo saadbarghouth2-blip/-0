@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 import type { EnrichmentMediaAsset } from '../data/enrichmentMedia';
@@ -10,12 +11,32 @@ interface HeroMediaBackdropProps {
 
 const HeroMediaBackdrop = ({ media, fallbackMedia, isArabic }: HeroMediaBackdropProps) => {
   const shouldReduceMotion = useReducedMotion() ?? false;
+  const container = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
   const shouldUseVideo = media.type === 'video' && !shouldReduceMotion;
+  useEffect(() => {
+    const node = container.current;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (!node || !shouldUseVideo || connection?.saveData || connection?.effectiveType?.includes('2g') || !window.IntersectionObserver) return;
+
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    observer.observe(node);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [shouldUseVideo]);
   const fallbackAlt = isArabic ? fallbackMedia.alt.ar : fallbackMedia.alt.en;
   const mediaAlt = isArabic ? media.alt.ar : media.alt.en;
 
   return (
-    <div className="hero-media-backdrop absolute inset-0 z-0 overflow-hidden">
+    <div ref={container} className="hero-media-backdrop absolute inset-0 z-0 overflow-hidden">
       <motion.img
         alt={fallbackAlt}
         animate={{ scale: 1.04 }}
@@ -28,7 +49,7 @@ const HeroMediaBackdrop = ({ media, fallbackMedia, isArabic }: HeroMediaBackdrop
         transition={{ duration: 1.5, ease: 'easeOut' }}
       />
 
-      {shouldUseVideo ? (
+      {shouldUseVideo && visible ? (
         <motion.video
           aria-label={mediaAlt}
           autoPlay
@@ -38,7 +59,8 @@ const HeroMediaBackdrop = ({ media, fallbackMedia, isArabic }: HeroMediaBackdrop
           loop
           muted
           playsInline
-          src={media.src}
+          poster={fallbackMedia.src}
+          src={media.previewSrc ?? media.src}
           transition={{ duration: 1.5, ease: 'easeOut' }}
         />
       ) : null}

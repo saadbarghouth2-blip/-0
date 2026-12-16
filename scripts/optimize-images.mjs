@@ -7,6 +7,9 @@ const rootDir = path.resolve(import.meta.dirname, '..');
 const projectImagesDir = path.join(rootDir, 'public', 'images', 'projects');
 
 const assetTransforms = [
+  { input: ['public', 'images', 'ChatGPT Image Apr 8, 2026, 11_26_40 AM.png'], output: ['public', 'images', 'about-team.webp'], width: 1200, format: 'webp' },
+  { input: ['public', 'images', 'Gemini_Generated_Image_8b3hvo8b3hvo8b3h.png'], output: ['public', 'images', 'about-work.webp'], width: 1200, format: 'webp' },
+  { input: ['public', 'images', 'Gemini_Generated_Image_uigh61uigh61uigh.png'], output: ['public', 'images', 'contact-dashboard.webp'], width: 1200, format: 'webp' },
   {
     input: ['public', 'images', 'Cloud sync-bro.png'],
     output: ['public', 'images', 'cloud-sync-bro.webp'],

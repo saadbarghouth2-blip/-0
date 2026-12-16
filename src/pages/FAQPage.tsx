@@ -1,3 +1,5 @@
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import { motion } from 'framer-motion';
 import { HelpCircle, Search, ThumbsUp, ThumbsDown, MessageSquare, ArrowUpLeft } from 'lucide-react';
 import { useState, useMemo } from 'react';
@@ -104,7 +106,7 @@ const FAQPage = () => {
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 text-center md:mb-12"
         >
@@ -137,6 +139,8 @@ const FAQPage = () => {
             />
           </div>
         </motion.div>
+
+        {!searchQuery.trim() && <NotaqFilm id="faq" />}
 
         {/* Category Tabs */}
         <div className="mb-8 flex flex-wrap justify-center gap-2 md:mb-10 md:gap-2.5">
@@ -215,6 +219,8 @@ const FAQPage = () => {
             </div>
           )}
         </div>
+
+        <NewImageStories />
 
         {/* Bottom CTA Panel */}
         <div className="surface-card-strong rounded-[1.5rem] p-5 text-center sm:rounded-[2.2rem] sm:p-8">

@@ -1,3 +1,4 @@
+import { detailWorldEnhancements } from '../data/detailWorld';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpLeft,
@@ -42,11 +43,13 @@ import {
   Send
 } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
+import './detailReading.css';
 
 import {
   aboutDetailPages,
   contactDetailPages,
-  detailWorldEnhancements,
   homeDetailPages,
   serviceDetailPages,
   testimonialStoryPages,
@@ -331,7 +334,7 @@ const DetailStoryPanel = ({
 
   return (
     <motion.section
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       className="detail-story-panel overflow-hidden rounded-[1.65rem] border border-white/10 bg-white/[0.035] md:rounded-[2.25rem]"
@@ -351,7 +354,7 @@ const DetailStoryPanel = ({
         <div className={`mobile-2-cols mt-5 grid grid-cols-2 gap-2.5 md:mt-6 md:gap-3 ${isDashboard ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           {page.deliverables.slice(0, isDashboard ? 3 : 4).map((item, index) => (
             <div key={item.en} className="rounded-[0.95rem] border border-white/8 bg-[#06090f]/55 p-3 md:rounded-[1.1rem] md:p-4">
-              <span className="font-display text-lg font-black text-white/20 md:text-2xl">0{index + 1}</span>
+              <span className="shrink-0 whitespace-nowrap font-display text-lg font-black text-white/20 md:text-2xl">0{index + 1}</span>
               <p className="mt-1.5 text-xs font-bold leading-5 text-slate-200 md:mt-2 md:text-sm md:leading-6">{text(item)}</p>
             </div>
           ))}
@@ -363,7 +366,7 @@ const DetailStoryPanel = ({
 
 const InsightsBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => (
   <motion.div
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+    initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="detail-world-block detail-block-insights surface-card-strong motion-sheen rounded-[1.5rem] p-4 md:rounded-[2rem] md:p-7"
@@ -385,7 +388,7 @@ const InsightsBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockP
 
 const ComparisonBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => (
   <motion.div
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+    initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="detail-world-block detail-block-comparison grid gap-4 md:grid-cols-2"
@@ -415,7 +418,7 @@ const ComparisonBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBloc
 
 const RoadmapBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => (
   <motion.div
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+    initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="detail-world-block detail-block-roadmap rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5 md:rounded-[2rem] md:p-7"
@@ -441,7 +444,7 @@ const RoadmapBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockPr
 
 const MatrixBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => (
   <motion.div
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+    initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="detail-world-block detail-block-matrix surface-card-strong rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7"
@@ -465,7 +468,7 @@ const MatrixBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockPro
 
 const ScenariosBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => (
   <motion.div
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+    initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="detail-world-block detail-block-scenarios rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 md:rounded-[2rem] md:p-7"
@@ -484,7 +487,7 @@ const ScenariosBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlock
 
 const ProofBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => (
   <motion.div
-    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+    initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="detail-world-block detail-block-proof surface-card-strong motion-sheen rounded-[1.5rem] p-4 md:rounded-[2rem] md:p-7"
@@ -518,11 +521,11 @@ const renderIcon = (iconName?: string) => {
 };
 
 const TimelineBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => {
-  if (!page.timeline) return null;
+  if (!page.timeline?.length) return null;
   return (
     <motion.div
       id="timeline"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="surface-card-strong rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7 space-y-6"
@@ -563,11 +566,11 @@ const TimelineBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockP
 };
 
 const StatsCounterBlock = ({ page, shouldReduceMotion, text }: WorldBlockProps) => {
-  if (!page.statsCounter) return null;
+  if (!page.statsCounter?.length) return null;
   return (
     <motion.div
       id="stats"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3"
@@ -589,11 +592,11 @@ const StatsCounterBlock = ({ page, shouldReduceMotion, text }: WorldBlockProps) 
 };
 
 const ToolsDeliverablesBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => {
-  if (!page.toolsDeliverables) return null;
+  if (!page.toolsDeliverables?.length) return null;
   return (
     <motion.div
       id="tools"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="surface-card-strong rounded-[1.35rem] p-4 md:rounded-[2rem] md:p-7 space-y-4 md:space-y-6"
@@ -634,12 +637,12 @@ const TestimonialSpotlightBlock = ({ isArabic, page, shouldReduceMotion, text }:
   return (
     <motion.div
       id="spotlight"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="relative overflow-hidden rounded-[1.5rem] border border-cyan-500/20 bg-gradient-to-br from-[#0c1a2d] to-[#060a12] p-6 md:rounded-[2rem] md:p-8"
     >
-      <span className="absolute -left-4 -top-8 font-serif text-[12rem] text-cyan-500/5 select-none leading-none">�</span>
+      <span className="absolute -left-4 -top-8 font-serif text-[12rem] text-cyan-500/5 select-none leading-none" aria-hidden="true">“</span>
       
       <div className="relative z-10 space-y-4">
         <p className="section-kicker">
@@ -672,12 +675,12 @@ const TestimonialSpotlightBlock = ({ isArabic, page, shouldReduceMotion, text }:
 };
 
 const ChecklistBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlockProps) => {
-  if (!page.checklist) return null;
+  if (!page.checklist?.length) return null;
   
   return (
     <motion.div
       id="checklist"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       className="surface-card-strong rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7 space-y-6"
@@ -699,7 +702,7 @@ const ChecklistBlock = ({ isArabic, page, shouldReduceMotion, text }: WorldBlock
                 </div>
               </div>
               <motion.div
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0.92, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 className="mt-2 pr-8 pl-2 text-xs md:text-sm text-slate-400 leading-6"
@@ -795,9 +798,9 @@ const DetailPage = () => {
     pageExperience.contentRhythm === 'magazine'
       ? 'grid gap-5 lg:grid-cols-[0.9fr_1.1fr]'
       : pageExperience.contentRhythm === 'cardsDense'
-        ? 'mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 md:gap-3 xl:grid-cols-3'
+        ? 'grid gap-2.5 md:grid-cols-2 md:gap-3 xl:grid-cols-3'
         : pageExperience.contentRhythm === 'dashboardGrid'
-          ? 'mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3'
+          ? 'grid gap-2.5 md:grid-cols-3 md:gap-3'
           : pageExperience.contentRhythm === 'storyScroll'
             ? 'grid gap-5'
             : 'grid gap-4';
@@ -812,7 +815,20 @@ const DetailPage = () => {
     })
     .filter((block): block is WorldBlock => Boolean(block))
     .filter((block, index, blocks) => blocks.indexOf(block) === index);
-  const worldBlocks = variationWorldBlocks.length > 0 ? variationWorldBlocks : getBlockMix(displayPage);
+  const preferredOrder = variationWorldBlocks.length > 0 ? variationWorldBlocks : getBlockMix(displayPage);
+  const blockLengths: Record<WorldBlock, number | undefined> = {
+    insights: displayPage.insights?.length,
+    comparison: displayPage.comparison?.length,
+    roadmap: displayPage.roadmap?.length,
+    matrix: displayPage.decisionMatrix?.length,
+    scenarios: displayPage.scenarios?.length,
+    proof: displayPage.proofPoints?.length,
+  };
+  // An explicitly empty collection opts out of that block's generated fallback.
+  const authoredBlocks = (Object.keys(blockLengths) as WorldBlock[]).filter((block) => blockLengths[block]);
+  const worldBlocks = metrics.length
+    ? preferredOrder.filter((block) => blockLengths[block] !== 0)
+    : [...new Set([...preferredOrder, ...authoredBlocks])].filter((block) => blockLengths[block]);
   const worldBlockProps = { isArabic, page: displayPage, shouldReduceMotion, text };
   const renderWorldBlock = (block: WorldBlock) => {
     if (block === 'insights') return <InsightsBlock key={block} {...worldBlockProps} />;
@@ -822,30 +838,14 @@ const DetailPage = () => {
     if (block === 'scenarios') return <ScenariosBlock key={block} {...worldBlockProps} />;
     return <ProofBlock key={block} {...worldBlockProps} />;
   };
-  const phases = [
-    {
-      label: isArabic ? 'المشكلة' : 'Problem',
-      title: displayPage.sections[0]?.title ?? displayPage.eyebrow,
-      body: displayPage.sections[0]?.body ?? displayPage.summary,
-    },
-    {
-      label: isArabic ? 'المنهج' : 'Method',
-      title: displayPage.sections[1]?.title ?? { ar: 'طريقة التفكير', en: 'Thinking method' },
-      body: displayPage.sections[1]?.body ?? displayPage.promise,
-    },
-    {
-      label: isArabic ? 'التنفيذ' : 'Execution',
-      title: { ar: 'مخرجات قابلة للتنفيذ', en: 'Actionable deliverables' },
-      body: {
-        ar: displayPage.deliverables.map((item) => item.ar).join('، '),
-        en: displayPage.deliverables.map((item) => item.en).join(', '),
-      },
-    },
-    {
-      label: isArabic ? 'النتيجة' : 'Outcome',
-      title: { ar: 'قرار أسهل وثقة أعلى', en: 'Easier decisions and stronger trust' },
-      body: displayPage.promise,
-    },
+  // Link to the full answers instead of printing the same paragraphs twice.
+  const chapters = [
+    ...displayPage.sections.slice(0, 2).map((section, index) => ({
+      id: `chapter-${index}`,
+      label: text(section.title),
+    })),
+    ...(faq.length ? [{ id: 'faq', label: isArabic ? 'الأسئلة الشائعة' : 'Common questions' }] : []),
+    { id: 'outputs', label: isArabic ? 'المخرجات والخطوة التالية' : 'Deliverables and next steps' },
   ];
 
   return (
@@ -875,7 +875,7 @@ const DetailPage = () => {
               </p>
             </div>
 
-            <div className={`${heroComposition === 'centered' || heroComposition === 'metrics-bottom' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr]' : 'grid gap-3'}`}>
+            <div className={metrics.length && (heroComposition === 'centered' || heroComposition === 'metrics-bottom') ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr]' : 'grid gap-3'}>
               <div className="rounded-[1.15rem] border border-white/12 bg-[#061016]/72 p-3 shadow-[0_20px_60px_-38px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[1.6rem] md:p-5">
                 <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cyan-200/90 md:text-xs">
                   {isArabic ? 'لمن هذا؟' : 'Best for'}
@@ -887,62 +887,51 @@ const DetailPage = () => {
                 <p className="mt-1.5 text-xs leading-5 text-white md:mt-2 md:text-sm md:leading-7">{text(displayPage.promise)}</p>
               </div>
 
-              <div className="mobile-2-cols grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+              {metrics.length > 0 && <div className="mobile-2-cols grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
                 {metrics.map((metric) => (
                   <div key={`${metric.value}-${metric.label.en}`} className="rounded-[0.9rem] border border-white/12 bg-[#061016]/72 p-2.5 shadow-[0_20px_60px_-42px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[1rem] md:p-3">
                     <p className="font-display text-lg font-black text-cyan-300 md:text-2xl">{metric.value}</p>
                     <p className="mt-0.5 text-[11px] leading-4 text-slate-300 md:mt-1 md:text-xs md:leading-5">{text(metric.label)}</p>
                   </div>
                 ))}
-              </div>
+              </div>}
             </div>
           </div>
         </div>
 
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.18 }}
-          className="decision-path-grid detail-phase-grid mobile-2-cols mt-8 grid grid-cols-2 gap-2.5 md:mt-10 md:gap-4 xl:grid-cols-4"
-        >
-          {phases.map((phase, index) => (
-            <motion.article
-              key={phase.label}
-              whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.01 }}
-              className="decision-path-step surface-card interactive-card rounded-[1.1rem] p-3 md:rounded-[1.7rem] md:p-5"
-            >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-cyan-300 font-display text-xs font-black text-slate-950 md:h-9 md:w-9 md:text-sm">
-                {index + 1}
-              </span>
-              <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-300 md:mt-4 md:text-xs md:tracking-[0.2em]">{phase.label}</p>
-              <h2 className="mt-1.5 font-display text-sm font-bold leading-snug text-white md:mt-3 md:text-xl md:leading-tight">{text(phase.title)}</h2>
-              <p className="mt-1.5 text-xs leading-5 text-slate-400 md:mt-3 md:text-sm md:leading-7">{text(phase.body)}</p>
-            </motion.article>
+        <nav aria-label={isArabic ? 'في هذه الصفحة' : 'On this page'} className="reading-index">
+          {chapters.map((chapter, index) => (
+            <a href={`#${chapter.id}`} key={chapter.id}>
+              <span aria-hidden="true">0{index + 1}</span>
+              {chapter.label}
+            </a>
           ))}
-        </motion.div>
+        </nav>
+        <NewImageStories />
 
         <div className="detail-content mt-10 grid gap-5">
           <div className="detail-content-main grid gap-6">
-            <DetailStoryPanel
+            {metrics.length > 0 && <DetailStoryPanel
               experience={pageExperience}
               isArabic={isArabic}
               page={displayPage}
               shouldReduceMotion={shouldReduceMotion}
               text={text}
-            />
+            />}
 
-            <div id="overview" className={overviewClass}>
+            <div id="overview" className={overviewClass} data-reading={displayPage.parentPath}>
               {displayPage.sections.map((section, index) => (
                 <motion.article
                   key={section.title.en}
-                  initial={{ opacity: 0, y: 18 }}
+                  id={`chapter-${index}`}
+                  initial={shouldReduceMotion ? false : { opacity: 0.92, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.07 }}
                   className="detail-overview-card rounded-[1.5rem] border border-white/10 bg-white/[0.035] p-5 md:rounded-[2rem] md:p-7"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="detail-overview-number font-display text-3xl font-black">0{index + 1}</span>
+                    <span className="shrink-0 whitespace-nowrap detail-overview-number font-display text-3xl font-black">0{index + 1}</span>
                     <div>
                       <h2 className="font-display text-xl font-bold text-white md:text-2xl">{text(section.title)}</h2>
                       <p className="mt-3 text-sm leading-8 text-slate-400 md:text-base">{text(section.body)}</p>
@@ -974,9 +963,12 @@ const DetailPage = () => {
               <ChecklistBlock {...worldBlockProps} />
             )}
 
-            <motion.div
+            {getPageKey(page) === '/home/pre-project-questions' && <NotaqFilm id="compare" />}
+            {getPageKey(page) === '/testimonials/proof-library' && <NotaqFilm id="samples" />}
+
+            {faq.length > 0 && <motion.div
               id="faq"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0.92, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5 md:rounded-[2rem] md:p-7"
@@ -993,10 +985,10 @@ const DetailPage = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </motion.div>}
           </div>
 
-          <aside className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(16rem,0.7fr)] lg:items-stretch">
+          <aside id="outputs" className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(16rem,0.7fr)] lg:items-stretch">
             <div className="rounded-[1.5rem] border border-white/10 bg-[#08111c]/80 p-5 md:rounded-[2rem] md:p-7">
               <p className="section-kicker mb-5">{isArabic ? 'المخرجات' : 'Deliverables'}</p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">

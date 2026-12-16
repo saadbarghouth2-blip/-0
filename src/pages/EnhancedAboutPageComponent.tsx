@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { EnhancedAboutPage } from '../components/EnhancedAboutPage';
@@ -15,7 +16,7 @@ const EnhancedAboutPageComponent = () => {
   usePageMetadata(getPageSeoByPath('/about', lang));
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+    <motion.div initial={false} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       {/* Main About Section */}
       <EnhancedAboutPage {...enhancedAboutPageData} />
 
@@ -26,6 +27,8 @@ const EnhancedAboutPageComponent = () => {
           displayMode="detailed"
         />
       </section>
+
+      <NewImageStories />
 
       {/* Client Testimonials */}
       <section className="section-shell py-20 md:py-28">
@@ -38,7 +41,7 @@ const EnhancedAboutPageComponent = () => {
       {/* Services Highlight */}
       <section className="section-shell py-20 md:py-28">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="max-w-7xl mx-auto px-4"
         >
@@ -84,7 +87,7 @@ const EnhancedAboutPageComponent = () => {
       {/* CTA Section */}
       <section className="section-shell py-16 md:py-24">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="surface-card rounded-2xl p-8 md:p-12 text-center max-w-4xl mx-auto"
         >

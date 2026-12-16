@@ -95,7 +95,7 @@ const makeFaq = (topicAr: string, topicEn: string): EnrichmentFaq[] => [
   },
   {
     question: copy('هل الصور والفيديوهات مجرد ديكور؟', 'Are images and videos just decoration?'),
-    answer: copy('لا. كل صورة أو فيديو يجب أن يخدم قرار الزائر: يوضح ما سيحصل عليه، يبني الثقة في الشركة، أو يمنحه وقفة بصرية تجعله يكمل القراءة بدون ملل.', 'No. Every image or video should support the visitor�s decision: clarify what they will get, build trust in the company, or give them a visual pause that keeps reading easy.'),
+    answer: copy('لا. كل صورة أو فيديو يجب أن يخدم قرار الزائر: يوضح ما سيحصل عليه، يبني الثقة في الشركة، أو يمنحه وقفة بصرية تجعله يكمل القراءة بدون ملل.', 'No. Every image or video should support the visitor’s decision: clarify what they will get, build trust in the company, or give them a visual pause that keeps reading easy.'),
   },
 ];
 

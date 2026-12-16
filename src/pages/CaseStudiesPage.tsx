@@ -1,3 +1,5 @@
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpLeft, Calendar, MapPin, FileText, CheckCircle2, RefreshCw, BarChart, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -99,7 +101,7 @@ const caseStudies = [
     clientEn: 'Strategy & Consulting Inc',
     location: 'Dubai, UAE',
     duration: '8 weeks',
-    imageUrl: '/images/Gemini_Generated_Image_9ooasm9ooasm9ooa%20(1).png',
+    imageUrl: '/images/hero-mobile-overlay.webp',
     challenge: {
       ar: 'واجهة نظام سحابي قديمة ذات لوحات تحكم معقدة وبطيئة، سببت إحباط المستخدمين من صعوبة التنقل وبطء الاستجابة ومعدل رضا منخفض.',
       en: 'Legacy SaaS platform with complex, slow interface. Users were frustrated with difficult navigation and poor performance. Satisfaction score was below 2.5/5.'
@@ -148,7 +150,7 @@ const CaseStudyCard = ({ study, isArabic }: { study: typeof caseStudies[0]; isAr
         >
           {/* Front Side: Project Image Cover */}
           <div className="absolute inset-0 backface-hidden w-full h-full rounded-[2.5rem] border border-white/10 overflow-hidden shadow-2xl">
-            <img
+            <img loading="lazy" decoding="async"
               src={study.imageUrl}
               alt={study.titleEn}
               className="w-full h-full object-cover"
@@ -254,7 +256,7 @@ const CaseStudyCard = ({ study, isArabic }: { study: typeof caseStudies[0]; isAr
 
         {/* Tabs Content */}
         <div className="min-h-[220px]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             {activeTab === 'overview' && (
               <motion.div
                 key="overview"
@@ -393,7 +395,7 @@ const CaseStudiesPage = () => {
   usePageMetadata(getPageSeoByPath('/case-studies', lang));
 
   return (
-    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
+    <div className="relative pt-5 pb-16 md:pt-8 md:pb-16">
       {/* Background Decorations */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="mobile-ornament absolute top-[5%] left-[-15%] h-[70vw] w-[70vw] rounded-full bg-cyan-600/10 opacity-70 blur-[180px] animate-pulse" />
@@ -403,9 +405,9 @@ const CaseStudiesPage = () => {
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         {/* Header Section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-16 text-center md:mb-24"
+          className="mb-16 text-center md:mb-14"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 mb-6">
             <FileText className="h-5 w-5 text-cyan-400" />
@@ -428,7 +430,7 @@ const CaseStudiesPage = () => {
         <PageImageShowcaseSection showcase={pageImageShowcases.caseStudies} />
 
         {/* Corporate principles / journey details */}
-        <div className="mb-24 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mb-14 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-[1.8rem] border border-white/10 bg-white/[0.02] p-6 md:rounded-[2.4rem] md:p-8">
             <p className="section-kicker mb-4">{text('مسار رحلة العميل', 'Behind each case')}</p>
             <h2 className="font-display text-2xl font-bold text-white md:text-3xl leading-snug">
@@ -465,6 +467,8 @@ const CaseStudiesPage = () => {
           </div>
         </div>
 
+        <NotaqFilm id="sectors" />
+
         {/* Case Studies Grid Layout */}
         <div className="space-y-24 md:space-y-36">
           {caseStudies.map((study) => (
@@ -472,12 +476,14 @@ const CaseStudiesPage = () => {
           ))}
         </div>
 
+        <NewImageStories />
+
         {/* CTA Section */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0.92, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-24 md:mt-32 text-center p-8 md:p-16 rounded-[2.5rem] border border-cyan-400/20 bg-gradient-to-br from-cyan-500/5 to-violet-500/5 shadow-2xl relative overflow-hidden"
+          className="mt-14 md:mt-16 text-center p-8 md:p-16 rounded-[2.5rem] border border-cyan-400/20 bg-gradient-to-br from-cyan-500/5 to-violet-500/5 shadow-2xl relative overflow-hidden"
         >
           <div className="absolute -right-24 -bottom-24 w-60 h-60 rounded-full bg-cyan-500/10 blur-[120px]" />
           <h2 className="font-display text-2xl md:text-4xl font-bold text-white mb-4">

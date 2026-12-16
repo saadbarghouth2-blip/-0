@@ -90,8 +90,8 @@ const createHomeSeo = (lang: Language): PageSeoInput => {
     ? 'نُطق | شركة برمجة ومواقع في مصر والخليج — Notaq'
     : 'Notaq | Web Design & Software Company in Egypt & Gulf';
   const description = isArabic
-    ? 'شركة نطق للبرمجة والتصميم الرقمي — نبني مواقع شركات ومتاجر إلكترونية وتطبيقات ومنصات وحلول ذكاء اصطناعي للشركات في مصر والسعودية والإمارات ودول الخليج.'
-    : 'Notaq digital agency — building corporate websites, e-commerce stores, apps, platforms, and AI solutions for businesses in Egypt and the Gulf region.';
+    ? 'نُطق — نطلق طريقًا قويًا لشركتك. تصميم مواقع ومتاجر إلكترونية وبرمجة منصات وحلول ذكاء اصطناعي لمصر والسعودية والإمارات والخليج. استعرض أعمالنا وناقش مشروعك.'
+    : 'Notaq builds websites, online stores, software platforms and AI solutions for Egypt, Saudi Arabia, the UAE and the Gulf. Explore our work and discuss your project.';
 
   return {
     title,
@@ -356,7 +356,7 @@ const createContactSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic
     ? 'تواصل مع نُطق ورتّب احتياج شركتك الرقمي'
-    : 'Contact Notaq and organize your company�s digital need';
+    : 'Contact Notaq and organize your company’s digital need';
   const description = isArabic
     ? 'تواصل مع نُطق لبدء موقع شركة، صفحة خدمة، أو تجربة رقمية تستهدف مصر والخليج، واحصل على خطوة أولى واضحة وسريعة.'
     : 'Contact Notaq to start a company website, service page, or digital experience for Egypt and Gulf audiences and get a clear next step.';

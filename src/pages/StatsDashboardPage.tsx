@@ -1,3 +1,4 @@
+import NewImageStories from '../components/NewImageStories';
 import { motion, useInView } from 'framer-motion';
 import { BarChart3, Users, Zap, Award, Calendar, Trophy, Globe2, Sparkles } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
@@ -259,7 +260,7 @@ const StatsDashboard = () => {
   ];
 
   return (
-    <div className="relative pt-5 pb-10 md:pt-8 md:pb-32">
+    <div className="relative pt-5 pb-10 md:pt-8 md:pb-16">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-cyan-600/10 blur-[200px] rounded-full animate-pulse" />
@@ -269,9 +270,9 @@ const StatsDashboard = () => {
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-center md:mb-24"
+          className="mb-8 text-center md:mb-14"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-300 mb-4 md:mb-6 md:px-4 md:py-2 md:text-sm">
             <BarChart3 className="h-4 w-4 text-cyan-400 md:h-5 md:w-5" />
@@ -292,13 +293,13 @@ const StatsDashboard = () => {
         </motion.div>
 
         {/* Live Counters Stats Grid */}
-        <div className="mobile-2-cols grid grid-cols-2 mb-10 md:mb-24 gap-3 md:gap-6 lg:grid-cols-4">
+        <div className="mobile-2-cols grid grid-cols-2 mb-10 md:mb-14 gap-3 md:gap-6 lg:grid-cols-4">
           {mainStats.map((stat, index) => {
             const Icon = stat.icon;
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -321,10 +322,12 @@ const StatsDashboard = () => {
           })}
         </div>
 
+        <NewImageStories />
+
         {/* Regional Reach & Portfolio Mix */}
-        <div className="mb-10 grid gap-4 lg:mb-24 lg:grid-cols-[1.18fr_0.82fr]">
+        <div className="mb-10 grid gap-4 lg:mb-14 lg:grid-cols-[1.18fr_0.82fr]">
           <motion.section
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="stats-reach-card relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(135deg,rgba(8,18,30,0.92),rgba(6,9,15,0.72))] p-4 shadow-[0_24px_90px_rgba(0,0,0,0.35)] md:rounded-[2rem] md:p-7"
@@ -341,7 +344,7 @@ const StatsDashboard = () => {
                 <p className="stats-reach-desc mt-3 text-sm leading-7 text-slate-300 md:text-base md:leading-8">
                   {text(
                     'الخريطة تعرض نطاق انتشار نُطق بشكل أبسط: دول رئيسية، نقاط واضحة، ومؤشرات تكفي لفهم حجم الحضور بدون ازدحام بصري.',
-                    'The map keeps Notaq�s reach easy to read: key countries, clear nodes, and enough signal without visual clutter.',
+                    'The map keeps Notaq’s reach easy to read: key countries, clear nodes, and enough signal without visual clutter.',
                   )}
                 </p>
                 <div className="mt-5 grid grid-cols-3 gap-2">
@@ -589,7 +592,7 @@ const StatsDashboard = () => {
           </motion.section>
 
           <motion.aside
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}
@@ -808,7 +811,7 @@ const StatsDashboard = () => {
         </div>
 
         {/* Satisfaction & Quality Badges */}
-        <div className="mobile-2-cols mb-10 grid grid-cols-2 gap-3 md:mb-24 md:grid-cols-3 md:gap-6">
+        <div className="mobile-2-cols mb-10 grid grid-cols-2 gap-3 md:mb-14 md:grid-cols-3 md:gap-6">
           
           {/* Customer Satisfaction Half-Circle Gauge */}
           <div className="surface-card flex flex-col items-center justify-between rounded-[1.15rem] p-3.5 text-center md:rounded-[1.8rem] md:p-6">

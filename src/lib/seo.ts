@@ -278,6 +278,14 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
   slogan: lang === 'ar' ? SITE_SLOGAN_AR : SITE_SLOGAN_EN,
   email: ORGANIZATION_INFO.email,
   telephone: ORGANIZATION_INFO.phone,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: ORGANIZATION_INFO.phone,
+    email: ORGANIZATION_INFO.email,
+    contactType: 'sales',
+    availableLanguage: ['Arabic', 'English'],
+    url: getLocalizedAbsoluteUrl('/contact', lang),
+  },
   logo: toAbsoluteUrl(DEFAULT_BRAND_IMAGE),
   image: toAbsoluteUrl(DEFAULT_SEO_IMAGE),
   founder: {

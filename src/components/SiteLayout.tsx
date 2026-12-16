@@ -224,14 +224,6 @@ const SiteLayout = () => {
       })),
     [localizePath],
   );
-  const navPrefetchPaths = useMemo(
-    () =>
-      localizedNavGroups.flatMap((group) => [
-        group.localizedMainTo,
-        ...group.localizedItems.map((item) => item.localizedTo),
-      ]),
-    [localizedNavGroups],
-  );
   const localizedHomePath = localizePath('/');
   const localizedContactPath = localizePath('/contact');
   const isContactRoute = /(^|\/)contact\/?$/.test(location.pathname);
@@ -271,7 +263,8 @@ const SiteLayout = () => {
   const footerPrecision = lang === 'ar' ? 'متقنة' : 'Precision';
 
   const prefetchRoute = (path: string) => {
-    void preloadPath(path);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (!connection?.saveData && !connection?.effectiveType?.includes('2g')) void preloadPath(path);
   };
 
   const getLocalizedText = (value: { ar: string; en: string }) => copy(localizedText(value, lang));
@@ -413,57 +406,6 @@ const SiteLayout = () => {
     });
   }, [lang, location.pathname]);
 
-  useEffect(() => {
-    const connection = (
-      navigator as Navigator & {
-        connection?: { effectiveType?: string; saveData?: boolean };
-      }
-    ).connection;
-
-    if (connection?.saveData || connection?.effectiveType?.includes('2g')) {
-      return;
-    }
-
-    const routesToPrefetch = navPrefetchPaths.filter((path) => path !== location.pathname);
-
-    if (routesToPrefetch.length === 0) {
-      return;
-    }
-
-    const idleWindow = window as Window & {
-      cancelIdleCallback?: (handle: number) => void;
-      requestIdleCallback?: (
-        callback: IdleRequestCallback,
-        options?: IdleRequestOptions,
-      ) => number;
-    };
-
-    const runPrefetch = () => {
-      routesToPrefetch.forEach((path) => {
-        void preloadPath(path);
-      });
-    };
-
-    let idleHandle: number | undefined;
-    let timeoutHandle: number | undefined;
-
-    if (idleWindow.requestIdleCallback) {
-      idleHandle = idleWindow.requestIdleCallback(runPrefetch, { timeout: 1500 });
-    } else {
-      timeoutHandle = window.setTimeout(runPrefetch, 350);
-    }
-
-    return () => {
-      if (idleHandle !== undefined && idleWindow.cancelIdleCallback) {
-        idleWindow.cancelIdleCallback(idleHandle);
-      }
-
-      if (timeoutHandle !== undefined) {
-        window.clearTimeout(timeoutHandle);
-      }
-    };
-  }, [navPrefetchPaths, location.pathname]);
-
   const isProjectDetailRoute = /^\/projects\/[^/]+$/.test(currentPath);
   const activeRouteLoadingLabel = isProjectDetailRoute
     ? (isArabic ? 'نُحضّر عرض المشروع بأفضل صورة' : 'Preparing the project showcase')
@@ -569,7 +511,7 @@ const SiteLayout = () => {
   const routeContent = (
     <motion.div
       key={location.pathname}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={routeTransition}
     >
@@ -1238,11 +1180,7 @@ const SiteLayout = () => {
       <div className="h-[56px] lg:h-[74px]" aria-hidden="true" />
 
       <main id="main-content" aria-label={t('header.skipToContent')} className="relative overflow-x-hidden">
-        {import.meta.env.SSR ? (
-          routeContent
-        ) : (
-          <Suspense fallback={routeLoader}>{routeContent}</Suspense>
-        )}
+        <Suspense fallback={routeLoader}>{routeContent}</Suspense>
         <PageEnrichment />
       </main>
 

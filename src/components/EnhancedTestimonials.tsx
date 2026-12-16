@@ -59,7 +59,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="relative overflow-hidden py-20 md:py-32"
@@ -74,7 +74,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
         {/* Header */}
         {(title || subtitle) && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="section-heading-rail mb-10 text-center md:mb-14"
           >
@@ -86,7 +86,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
         {/* Category Filter */}
         {categories.length > 0 && displayMode === 'grid' && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="flex flex-wrap gap-3 justify-center mb-12"
           >
@@ -121,7 +121,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
         {/* Carousel Mode */}
         {displayMode === 'carousel' && filteredTestimonials.length > 0 && (
           <div className="relative">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={currentIndex}
                 initial={{ opacity: 0, x: isArabic ? -100 : 100 }}
@@ -156,7 +156,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
 
                   {/* Feedback mark */}
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
+                    initial={false}
                     animate={{ opacity: 1, scale: 1 }}
                     className={`hidden min-h-[22rem] items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br ${accent} p-10 shadow-2xl md:flex`}
                   >
@@ -203,7 +203,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
             {filteredTestimonials.map((testimonial, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ scale: 1.05, translateY: -10 }}
@@ -246,7 +246,7 @@ export const EnhancedTestimonials: React.FC<EnhancedTestimonialsProps> = ({
             {filteredTestimonials.slice(0, 3).map((testimonial, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                initial={{ opacity: 0.92, x: i % 2 === 0 ? -30 : 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.1 }}
                 className={`surface-card rounded-xl p-8 md:p-12 flex items-start gap-8 ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}

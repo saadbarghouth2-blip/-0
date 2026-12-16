@@ -32,7 +32,7 @@ export const CustomerJourney: React.FC<CustomerJourneyProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
       className="py-20 md:py-28 relative"
     >
@@ -68,7 +68,7 @@ export const CustomerJourney: React.FC<CustomerJourneyProps> = ({
                 return (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
+                    initial={{ opacity: 0.92, x: isLeft ? -50 : 50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
                     className="flex items-center"
@@ -144,7 +144,7 @@ export const CustomerJourney: React.FC<CustomerJourneyProps> = ({
                 <motion.button
                   key={i}
                   onClick={() => setActiveStep(i)}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0.92, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                   className={`w-full p-4 rounded-lg text-left transition-all ${

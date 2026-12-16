@@ -92,14 +92,14 @@ const renderSitemap = (siteUrl, routes) => {
       const loc = toAbsoluteUrl(siteUrl, route.path);
       const alternateAr = toAbsoluteUrl(siteUrl, localizePath(route.path, 'ar'));
       const alternateEn = toAbsoluteUrl(siteUrl, localizePath(route.path, 'en'));
-      const lastModified = formatDate(route.lastModified ?? new Date().toISOString());
+      const lastModified = route.lastModified ? formatDate(route.lastModified) : undefined;
 
       return `  <url>
     <loc>${loc}</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="${alternateAr}" />
     <xhtml:link rel="alternate" hreflang="en" href="${alternateEn}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${alternateAr}" />
-    <lastmod>${lastModified}</lastmod>
+    ${lastModified ? `<lastmod>${lastModified}</lastmod>` : ''}
     <changefreq>${route.changeFrequency}</changefreq>
     <priority>${route.priority.toFixed(1)}</priority>
   </url>`;

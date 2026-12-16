@@ -238,7 +238,7 @@ export const portfolioProfile = {
   ] as LegalDocumentationItem[],
   logo: BRAND_LOGO_SRC,
   heroImage: publicImage('notaq-og-cover.jpg'),
-  aboutImage: publicImage('ChatGPT Image Apr 8, 2026, 11_26_40 AM.png'),
+  aboutImage: publicImage('about-team.webp'),
   photoGallery: [
     {
       title: 'جلسات من الشغل الحقيقي',
@@ -438,7 +438,7 @@ const latestProjectSeeds: LatestProjectSeed[] = [
     category: 'قاعات ومناسبات', englishCategory: 'Events & Venues',
     excerpt: 'موقع تفاعلي لقاعة الياقوت الملكية يضم حاسبة أسعار ذكية ومخطط القاعة ومعرضاً حياً وحجز موعد مبدئي.',
     englishExcerpt: 'An interactive royal hall website with a smart price calculator, floor planner, visual gallery, and booking.',
-    liveUrl: 'https://service-4321.ai.studio/',
+    liveUrl: 'https://al-yaqoot-hall.ai.studio/',
     accent: 'from-indigo-500/30 via-blue-500/10 to-cyan-400/20',
     techStack: ['Smart Planner', 'Interactive UX', 'AI Studio'], focus: ['حاسبة أسعار', 'معرض مصور', 'حجز مبدئي'],
   },
@@ -795,7 +795,7 @@ const projectEntries: PortfolioProject[] = [
     challenge:
       'التحدي كان في تقديم حدث ضخم ومليء بالمحتوى من دون أن تفقد الصفحة قوتها الافتتاحية أو تتشتت بصريًا.',
     englishChallenge:
-      'The challenge was to present a massive event with a lot of content without losing the page�s opening impact or visual control.',
+      'The challenge was to present a massive event with a lot of content without losing the page’s opening impact or visual control.',
     approach:
       'تم بناء الصفحة حول Hero سينمائي، شريط معلومات علوي، وأقسام منظمة تسمح باستكشاف البطولة تدريجيًا مع الحفاظ على طاقة الحدث.',
     englishApproach:
@@ -1532,6 +1532,7 @@ export const latestShowcaseProjects = visibleProjects.filter((project) => projec
 export const establishedVisibleProjects = visibleProjects.filter((project) => project.showcaseGroup !== 'latest');
 
 export const curatedShowcaseSlugs = [
+  'ai-service-studio',
   'reeq-store',
   'teba-store',
   'albakhira-social-media',

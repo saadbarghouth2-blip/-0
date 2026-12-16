@@ -1,3 +1,5 @@
+import NewImageStories from '../components/NewImageStories';
+import NotaqFilm from '../components/NotaqFilm';
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { Play, X, Image as ImageIcon, Sparkles, ChevronLeft, ChevronRight, Eye, Calendar, Tag, ShieldCheck, Star } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
@@ -219,12 +221,12 @@ const BeforeAfterSlider = () => {
       >
         {/* Before State (Right side or full back) */}
         <div className="absolute inset-0">
-          <img 
+          <img loading="lazy" decoding="async"
             src="/images/projects/kunuz-misr-interactive-maps.webp" 
             alt="Before Redesign" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute top-4 left-4 bg-red-950/70 border border-red-500/30 text-red-300 text-xs px-3 py-1.5 rounded-full font-bold backdrop-blur-md">
+          <div className="absolute top-4 left-4 bg-red-950/90 border border-red-500/30 text-red-50 text-xs px-3 py-1.5 rounded-full font-bold backdrop-blur-md">
             {isArabic ? 'قبل التطوير' : 'Before (Legacy)'}
           </div>
         </div>
@@ -234,12 +236,12 @@ const BeforeAfterSlider = () => {
           className="absolute inset-0"
           style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
         >
-          <img 
+          <img loading="lazy" decoding="async"
             src="/images/projects/kunuz-misr-kids-platform.webp" 
             alt="After Redesign" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute top-4 right-4 bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-xs px-3 py-1.5 rounded-full font-bold backdrop-blur-md">
+          <div className="absolute top-4 right-4 bg-cyan-950/90 border border-cyan-500/30 text-cyan-50 text-xs px-3 py-1.5 rounded-full font-bold backdrop-blur-md">
             {isArabic ? 'بعد التطوير (نطق)' : 'After Redesign (Nutq)'}
           </div>
         </div>
@@ -290,7 +292,7 @@ const Gallery = () => {
   usePageMetadata(getPageSeoByPath('/gallery', lang));
 
   return (
-    <div className="relative pt-5 pb-16 md:pt-8 md:pb-32">
+    <div className="relative pt-5 pb-16 md:pt-8 md:pb-16">
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
         <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-cyan-600/10 blur-[220px] rounded-full" />
@@ -300,9 +302,9 @@ const Gallery = () => {
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-16 text-center md:mb-24"
+          className="mb-16 text-center md:mb-14"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300 mb-6">
             <ImageIcon className="h-5 w-5 text-cyan-400" />
@@ -326,6 +328,8 @@ const Gallery = () => {
         
         {/* Before / After Slider Section */}
         <BeforeAfterSlider />
+
+        <NotaqFilm id="intro" />
 
         <PageImageShowcaseSection showcase={pageImageShowcases.gallery} />
 
@@ -442,6 +446,8 @@ const Gallery = () => {
             ))}
           </AnimatePresence>
         </div>
+
+        <NewImageStories />
 
         {/* Interactive Lightbox / Modal */}
         <AnimatePresence>

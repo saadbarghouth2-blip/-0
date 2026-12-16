@@ -79,7 +79,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.92 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="relative overflow-hidden py-12 md:py-20"
@@ -94,7 +94,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
         {/* Header */}
         {(title || subtitle) && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="section-heading-rail mb-8 text-center md:mb-12"
           >
@@ -111,7 +111,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0.92, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                   whileHover={{ scale: 1.02, translateY: -4 }}
@@ -156,7 +156,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                  initial={{ opacity: 0.92, x: i % 2 === 0 ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
                   className="surface-card flex min-w-0 items-start gap-3 rounded-xl p-4 sm:p-5"
@@ -205,7 +205,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0.92, x: 8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
                   className="surface-card rounded-xl p-4 sm:p-5"
@@ -243,7 +243,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
             {statistics.map((stat, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 0.92 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: i * 0.1 }}
                 className="surface-card rounded-xl p-6"
@@ -280,7 +280,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
         {/* Categories Section */}
         {categories && categories.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
             className="mt-12 border-t border-slate-800 pt-12 md:mt-16 md:pt-16"
@@ -290,7 +290,7 @@ export const EnhancedStatsDashboard: React.FC<EnhancedStatsDashboardProps> = ({
               {categories.map((category, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0.92, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                   className="surface-card rounded-xl p-4 sm:p-5"

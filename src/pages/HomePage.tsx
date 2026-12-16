@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useEffect, useState, useRef } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
+import { useIsMobile } from '../hooks/use-mobile';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import {
   ArrowLeft,
@@ -44,6 +45,9 @@ import {
 import { Link } from 'react-router-dom';
 
 import ProjectCard from '../components/ProjectCard';
+import NewImageStories from '../components/NewImageStories';
+import { scenes } from '../data/imageStories';
+import './HomePhotos.css';
 import PageImageShowcaseSection from '../components/PageImageShowcase';
 import SectionTitle from '../components/SectionTitle';
 import {
@@ -584,7 +588,7 @@ const faqVisuals = [
 ];
 
 const staggerContainer = {
-  hidden: { opacity: 0 },
+  hidden: {},
   show: {
     opacity: 1,
     transition: {
@@ -594,9 +598,208 @@ const staggerContainer = {
 };
 
 const staggerItem = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { y: 6 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, type: 'spring' as const, bounce: 0.4 } }
 };
+
+function HomePhoto({ scene, className }: { scene: number; className: string }) {
+  const { lang } = useLanguage();
+  const [file, , , altAr, altEn, card] = scenes[scene];
+  const full = `/New%20Images/WebP/${file}.webp`;
+  return (
+    <img
+      src={full}
+      srcSet={card ? `/New%20Images/Cards/${card}.webp 720w, ${full} 1536w` : undefined}
+      sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 540px"
+      alt={lang === 'ar' ? altAr : altEn}
+      width={1536}
+      height={1024}
+      loading="lazy"
+      decoding="async"
+      className={`home-photo block min-w-0 object-cover ${className}`}
+    />
+  );
+}
+
+const laptopScenes = [
+  {
+    id: 'web',
+    navIndex: 1,
+    badgeAr: 'خدمة تطوير الويب',
+    badgeEn: 'Web development service',
+    titleAr: 'تصميم وتطوير صفحات ويب احترافية',
+    titleEn: 'Professional website design and development',
+    subtitleAr: 'واجهات عصرية، سريعة، ومتجاوبة مع جميع الأجهزة',
+    subtitleEn: 'Modern, fast, responsive interfaces for every device',
+    promiseAr: 'نُطق — نطلق طريقًا قويًا لشركتك في مصر والخليج.',
+    promiseEn: 'Notaq — building a stronger path for your business in Egypt and the Gulf.',
+    ctaAr: 'اطلب خدمتك الآن',
+    ctaEn: 'Start now',
+    secondaryAr: 'شاهد الأعمال',
+    secondaryEn: 'View work',
+    metricValue: '99/100',
+    metricLabelAr: 'سرعة الأداء',
+    metricLabelEn: 'Speed score',
+    bars: [48, 72, 64, 94],
+  },
+  {
+    id: 'commerce',
+    navIndex: 2,
+    badgeAr: 'متاجر إلكترونية متكاملة',
+    badgeEn: 'E-commerce solutions',
+    titleAr: 'متاجر رقمية سريعة ترفع المبيعات',
+    titleEn: 'High-converting online storefronts',
+    subtitleAr: 'عرض منتجات واضح، سلة شراء سلسة، وتجربة طلب فورية',
+    subtitleEn: 'Clear merchandising, smooth cart flow, and instant checkout',
+    promiseAr: 'تصميم مخصص لهوية متجرك مع ربط الدفع والشحن.',
+    promiseEn: 'Custom brand storefronts built for seamless mobile shopping.',
+    ctaAr: 'تصفح المتاجر',
+    ctaEn: 'Explore stores',
+    secondaryAr: 'معاينة حية',
+    secondaryEn: 'Live demo',
+    metricValue: '+48%',
+    metricLabelAr: 'نمو التحويلات',
+    metricLabelEn: 'Conversion lift',
+    bars: [40, 58, 78, 96],
+  },
+  {
+    id: 'platforms',
+    navIndex: 3,
+    badgeAr: 'منصات وأنظمة ذكية',
+    badgeEn: 'Smart platforms & AI',
+    titleAr: 'لوحات تحكم وتجارب تفاعلية ذكية',
+    titleEn: 'Interactive dashboards and AI systems',
+    subtitleAr: 'تنظيم البيانات وسير العمل بواجهات عملية سريعة الفهم',
+    subtitleEn: 'Streamlined workflows and live data interfaces built to scale',
+    promiseAr: 'حلول مصممة لاحتياج فريقك وعملائك بدقة عالية.',
+    promiseEn: 'Tailored digital products engineered for clarity and speed.',
+    ctaAr: 'استكشف الحلول',
+    ctaEn: 'Explore systems',
+    secondaryAr: 'تواصل معنا',
+    secondaryEn: 'Talk to us',
+    metricValue: '24/7',
+    metricLabelAr: 'تشغيل مستقر',
+    metricLabelEn: 'Live uptime',
+    bars: [62, 74, 88, 98],
+  },
+];
+
+function HeroLaptop() {
+  const { lang } = useLanguage();
+  const text = (ar: string, en: string) => clientFacingText(lang === 'ar' ? ar : en, lang);
+  const frame = useRef<HTMLDivElement>(null);
+  const [laptopSceneIndex, setLaptopSceneIndex] = useState(0);
+  const activeLaptopScene = laptopScenes[laptopSceneIndex] ?? laptopScenes[0];
+  const laptopNavItems = [
+    text('الرئيسية', 'Home'),
+    text('خدمات نُطق', 'Services'),
+    text('أعمال نُطق', 'Work'),
+    text('من نحن', 'About'),
+    text('تواصل معنا', 'Contact'),
+  ];
+
+  // The progress animation is the scene clock. Pausing it preserves the remaining time.
+  useEffect(() => {
+    const laptop = frame.current;
+    if (!laptop) return;
+
+    let inView = false;
+    const sync = () => {
+      laptop.dataset.running = String(inView && !document.hidden);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(laptop);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
+  return (
+    <div className="home-banner-laptop" ref={frame}>
+      <div className="home-banner-laptop-screen">
+        <div className="home-banner-mini-site">
+          <div className="home-banner-mini-nav">
+            <span className="home-banner-mini-brand">
+              <span className="home-banner-mini-live-dot" />
+              Notaq
+            </span>
+            {laptopNavItems.map((label, navIdx) => (
+              <span
+                className={navIdx === activeLaptopScene.navIndex ? 'is-active' : undefined}
+                key={label}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+
+          <div className="home-banner-mini-orb" />
+          <div className="home-banner-mini-wave home-banner-mini-wave-one" />
+          <div className="home-banner-mini-wave home-banner-mini-wave-two" />
+
+          <div className="home-banner-mini-stage">
+            <div className="home-banner-mini-copy" key={activeLaptopScene.id}>
+              <small>{text(activeLaptopScene.badgeAr, activeLaptopScene.badgeEn)}</small>
+              <p>{text(activeLaptopScene.titleAr, activeLaptopScene.titleEn)}</p>
+              <span>{text(activeLaptopScene.subtitleAr, activeLaptopScene.subtitleEn)}</span>
+              <em>{text(activeLaptopScene.promiseAr, activeLaptopScene.promiseEn)}</em>
+              <div className="home-banner-mini-actions">
+                <b>{text(activeLaptopScene.ctaAr, activeLaptopScene.ctaEn)}</b>
+                <b>{text(activeLaptopScene.secondaryAr, activeLaptopScene.secondaryEn)}</b>
+              </div>
+            </div>
+
+            <div className="home-banner-mini-widget">
+              <div className="home-banner-mini-widget-head">
+                <span className="home-banner-mini-widget-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="home-banner-mini-widget-badge" dir="ltr">
+                  {activeLaptopScene.metricValue}
+                </span>
+              </div>
+              <p className="home-banner-mini-widget-label">
+                {text(activeLaptopScene.metricLabelAr, activeLaptopScene.metricLabelEn)}
+              </p>
+              <div className="home-banner-mini-bars">
+                {activeLaptopScene.bars.map((value, index) => (
+                  <span
+                    className="home-banner-mini-bar"
+                    key={index}
+                    style={{ transform: `scaleY(${value / 100})` }}
+                  />
+                ))}
+              </div>
+              <div className="home-banner-mini-progress-track">
+                <span
+                  key={activeLaptopScene.id}
+                  className="home-banner-mini-progress-fill"
+                  onAnimationEnd={() => setLaptopSceneIndex((current) => (current + 1) % laptopScenes.length)}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="home-banner-mini-dots">
+            {laptopScenes.map((scene, idx) => (
+              <span
+                className={idx === laptopSceneIndex ? 'is-active' : undefined}
+                key={scene.id}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="home-banner-laptop-base" />
+    </div>
+  );
+}
 
 const HomePage = () => {
   const { lang, localizePath } = useLanguage();
@@ -606,7 +809,6 @@ const HomePage = () => {
   const mouseX = useSpring(0, { stiffness: 40, damping: 20 });
   const mouseY = useSpring(0, { stiffness: 40, damping: 20 });
   const [mobileTestimonialIndex, setMobileTestimonialIndex] = useState(0);
-  const [laptopSceneIndex, setLaptopSceneIndex] = useState(0);
   const [activeSallaTrackIndex, setActiveSallaTrackIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -618,6 +820,8 @@ const HomePage = () => {
 
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const isMobile = useIsMobile();
+  const staticHero = isMobile || shouldReduceMotion;
 
   usePageMetadata(getPageSeoByPath('/', lang));
 
@@ -652,23 +856,6 @@ const HomePage = () => {
       window.clearInterval(autoplay);
     };
   }, []);
-
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      return undefined;
-    }
-
-    const sceneTimer = window.setInterval(() => {
-      if (document.hidden) {
-        return;
-      }
-      setLaptopSceneIndex((current) => (current + 1) % 3);
-    }, 3800);
-
-    return () => {
-      window.clearInterval(sceneTimer);
-    };
-  }, [shouldReduceMotion]);
 
   const showcaseProjects = featuredVisibleProjects;
   const mobileShowcaseProjects = featuredVisibleProjects;
@@ -779,78 +966,7 @@ const HomePage = () => {
   const TestimonialPrevIcon = isArabic ? ArrowRight : ArrowLeft;
   const TestimonialNextIcon = isArabic ? ArrowLeft : ArrowRight;
 
-  const premiumDashboardImg = encodeURI('/images/Gemini_Generated_Image_uigh61uigh61uigh.png');
-
-  const laptopScenes = [
-    {
-      id: 'web',
-      navIndex: 1,
-      badgeAr: 'خدمة تطوير الويب',
-      badgeEn: 'Web development service',
-      titleAr: 'تصميم وتطوير صفحات ويب احترافية',
-      titleEn: 'Professional website design and development',
-      subtitleAr: 'واجهات عصرية، سريعة، ومتجاوبة مع جميع الأجهزة',
-      subtitleEn: 'Modern, fast, responsive interfaces for every device',
-      promiseAr: 'نُطق — نطلق طريقًا قويًا لشركتك في مصر والخليج.',
-      promiseEn: 'Notaq — building a stronger path for your business in Egypt and the Gulf.',
-      ctaAr: 'اطلب خدمتك الآن',
-      ctaEn: 'Start now',
-      secondaryAr: 'شاهد الأعمال',
-      secondaryEn: 'View work',
-      metricValue: '99/100',
-      metricLabelAr: 'سرعة الأداء',
-      metricLabelEn: 'Speed score',
-      bars: [48, 72, 64, 94],
-    },
-    {
-      id: 'commerce',
-      navIndex: 2,
-      badgeAr: 'متاجر إلكترونية متكاملة',
-      badgeEn: 'E-commerce solutions',
-      titleAr: 'متاجر رقمية سريعة ترفع المبيعات',
-      titleEn: 'High-converting online storefronts',
-      subtitleAr: 'عرض منتجات واضح، سلة شراء سلسة، وتجربة طلب فورية',
-      subtitleEn: 'Clear merchandising, smooth cart flow, and instant checkout',
-      promiseAr: 'تصميم مخصص لهوية متجرك مع ربط الدفع والشحن.',
-      promiseEn: 'Custom brand storefronts built for seamless mobile shopping.',
-      ctaAr: 'تصفح المتاجر',
-      ctaEn: 'Explore stores',
-      secondaryAr: 'معاينة حية',
-      secondaryEn: 'Live demo',
-      metricValue: '+48%',
-      metricLabelAr: 'نمو التحويلات',
-      metricLabelEn: 'Conversion lift',
-      bars: [40, 58, 78, 96],
-    },
-    {
-      id: 'platforms',
-      navIndex: 3,
-      badgeAr: 'منصات وأنظمة ذكية',
-      badgeEn: 'Smart platforms & AI',
-      titleAr: 'لوحات تحكم وتجارب تفاعلية ذكية',
-      titleEn: 'Interactive dashboards and AI systems',
-      subtitleAr: 'تنظيم البيانات وسير العمل بواجهات عملية سريعة الفهم',
-      subtitleEn: 'Streamlined workflows and live data interfaces built to scale',
-      promiseAr: 'حلول مصممة لاحتياج فريقك وعملائك بدقة عالية.',
-      promiseEn: 'Tailored digital products engineered for clarity and speed.',
-      ctaAr: 'استكشف الحلول',
-      ctaEn: 'Explore systems',
-      secondaryAr: 'تواصل معنا',
-      secondaryEn: 'Talk to us',
-      metricValue: '24/7',
-      metricLabelAr: 'تشغيل مستقر',
-      metricLabelEn: 'Live uptime',
-      bars: [62, 74, 88, 98],
-    },
-  ];
-  const activeLaptopScene = laptopScenes[laptopSceneIndex] ?? laptopScenes[0];
-  const laptopNavItems = [
-    text('الرئيسية', 'Home'),
-    text('خدمات نُطق', 'Services'),
-    text('أعمال نُطق', 'Work'),
-    text('من نحن', 'About'),
-    text('تواصل معنا', 'Contact'),
-  ];
+  const premiumDashboardImg = encodeURI('/images/contact-dashboard.webp');
 
   const heroFeatures = [
     {
@@ -883,7 +999,7 @@ const HomePage = () => {
 
     return (
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0.92, y: 8 }}
         key={service.title}
         transition={{ duration: 0.5, delay: index * 0.1 }}
         viewport={{ once: true, margin: "-50px" }}
@@ -919,7 +1035,7 @@ const HomePage = () => {
     <motion.div
       className="surface-card-strong home-card group relative flex flex-col gap-4 overflow-hidden rounded-[1.6rem] border border-white/8 p-4 glass-card md:rounded-[2.5rem] md:p-8 md:gap-6"
       animate={animateOnView ? undefined : { opacity: 1, y: 0 }}
-      initial={animateOnView ? { opacity: 0, y: 40 } : false}
+      initial={animateOnView ? { opacity: 0.92, y: 8 } : false}
       key={`${item.nameEn}-${index}`}
       transition={{ delay: index * 0.15 }}
       viewport={animateOnView ? { once: true } : undefined}
@@ -959,7 +1075,7 @@ const HomePage = () => {
   const renderIndustryCard = (industry: (typeof industries)[number], index: number) => (
     <motion.div
       className="glass-card home-card group flex cursor-default flex-col gap-2.5 rounded-[1.25rem] border border-white/8 p-3.5 transition-all duration-500 hover:border-cyan-400/30 hover:shadow-[0_20px_40px_rgba(45,212,191,0.1)] md:rounded-[2rem] md:p-6 md:gap-4"
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 0.92, scale: 0.9 }}
       key={industry.nameEn}
       transition={{ delay: index * 0.1, type: 'spring', bounce: 0.3 }}
       viewport={{ once: true }}
@@ -979,7 +1095,7 @@ const HomePage = () => {
   const renderImpactStatCard = (stat: (typeof impactStats)[number], index: number) => (
     <motion.div
       key={stat.labelEn}
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0.92, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.15 }}
@@ -1002,7 +1118,7 @@ const HomePage = () => {
   const renderProcessStepCard = (step: (typeof processCards)[number], index: number) => (
     <motion.div
       key={step.phase}
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0.92, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.12 }}
@@ -1011,7 +1127,7 @@ const HomePage = () => {
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div>
-        <p className="mb-3 font-display text-4xl font-black text-white/5 md:mb-6 md:text-7xl">{step.phase}</p>
+        <p className="mb-3 font-display text-4xl font-black text-muted-foreground md:mb-6 md:text-7xl">{step.phase}</p>
         <h3 className="mb-3 font-display text-[1.1rem] font-bold text-white transition-colors group-hover:text-cyan-300 md:mb-4 md:text-2xl">
           {text(step.titleAr, step.titleEn)}
         </h3>
@@ -1031,7 +1147,7 @@ const HomePage = () => {
       
       <motion.section
         ref={heroRef}
-        style={{ y: shouldReduceMotion ? 0 : heroY, opacity: shouldReduceMotion ? 1 : heroOpacity }}
+        style={{ y: staticHero ? 0 : heroY, opacity: staticHero ? 1 : heroOpacity }}
         id="hero"
         className="home-hero home-banner-hero relative overflow-hidden"
       >
@@ -1054,117 +1170,7 @@ const HomePage = () => {
               <p>{text('حلول رقمية لأعمالك', 'Digital solutions for your business')}</p>
             </div>
 
-            <motion.div
-              className="home-banner-laptop"
-              initial={false}
-              animate={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: [0, -6, 0] }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
-              }
-            >
-              <div className="home-banner-laptop-screen">
-                <div className="home-banner-mini-site">
-                  <div className="home-banner-mini-nav">
-                    <span className="home-banner-mini-brand">
-                      <span className="home-banner-mini-live-dot" />
-                      Notaq
-                    </span>
-                    {laptopNavItems.map((label, navIdx) => (
-                      <span
-                        className={navIdx === activeLaptopScene.navIndex ? 'is-active' : undefined}
-                        key={label}
-                      >
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="home-banner-mini-orb" />
-                  <div className="home-banner-mini-wave home-banner-mini-wave-one" />
-                  <div className="home-banner-mini-wave home-banner-mini-wave-two" />
-                  <span className="home-banner-mini-particle home-banner-mini-particle-1" />
-                  <span className="home-banner-mini-particle home-banner-mini-particle-2" />
-                  <span className="home-banner-mini-particle home-banner-mini-particle-3" />
-                  <div className="home-banner-mini-sheen" />
-
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      animate={{ opacity: 1, y: 0 }}
-                      className="home-banner-mini-stage"
-                      exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                      key={activeLaptopScene.id}
-                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <div className="home-banner-mini-copy">
-                        <small>{text(activeLaptopScene.badgeAr, activeLaptopScene.badgeEn)}</small>
-                        <p>{text(activeLaptopScene.titleAr, activeLaptopScene.titleEn)}</p>
-                        <span>{text(activeLaptopScene.subtitleAr, activeLaptopScene.subtitleEn)}</span>
-                        <em>{text(activeLaptopScene.promiseAr, activeLaptopScene.promiseEn)}</em>
-                        <div className="home-banner-mini-actions">
-                          <b>{text(activeLaptopScene.ctaAr, activeLaptopScene.ctaEn)}</b>
-                          <b>{text(activeLaptopScene.secondaryAr, activeLaptopScene.secondaryEn)}</b>
-                        </div>
-                      </div>
-
-                      <div className="home-banner-mini-widget">
-                        <div className="home-banner-mini-widget-head">
-                          <span className="home-banner-mini-widget-dots">
-                            <i />
-                            <i />
-                            <i />
-                          </span>
-                          <span className="home-banner-mini-widget-badge">
-                            {activeLaptopScene.metricValue}
-                          </span>
-                        </div>
-                        <p className="home-banner-mini-widget-label">
-                          {text(activeLaptopScene.metricLabelAr, activeLaptopScene.metricLabelEn)}
-                        </p>
-                        <div className="home-banner-mini-bars">
-                          {activeLaptopScene.bars.map((heightPct, barIdx) => (
-                            <motion.span
-                              animate={
-                                shouldReduceMotion
-                                  ? { height: `${heightPct}%` }
-                                  : { height: [`${Math.max(24, heightPct - 26)}%`, `${heightPct}%`, `${Math.max(30, heightPct - 10)}%`, `${heightPct}%`] }
-                              }
-                              className="home-banner-mini-bar"
-                              initial={{ height: '24%' }}
-                              key={`${activeLaptopScene.id}-bar-${barIdx}`}
-                              transition={{
-                                duration: 2.2,
-                                delay: barIdx * 0.12,
-                                repeat: Infinity,
-                                repeatType: 'mirror',
-                                ease: 'easeInOut',
-                              }}
-                            />
-                          ))}
-                        </div>
-                        <div className="home-banner-mini-progress-track">
-                          <span className="home-banner-mini-progress-fill" />
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Animated gliding pointer & scene dots */}
-                  <div className="home-banner-mini-cursor" />
-                  <div className="home-banner-mini-dots">
-                    {laptopScenes.map((scene, idx) => (
-                      <span
-                        className={idx === laptopSceneIndex ? 'is-active' : undefined}
-                        key={scene.id}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="home-banner-laptop-base" />
-            </motion.div>
+            <HeroLaptop />
           </div>
 
           <motion.div
@@ -1182,7 +1188,7 @@ const HomePage = () => {
                     key={item.slug}
                     alt=""
                     className="h-7 w-7 rounded-full border-2 border-[#042430] object-cover object-top shadow-md sm:h-8 sm:w-8"
-                    loading="eager"
+                    loading="lazy" decoding="async"
                     src={item.thumbnailImage || item.coverImage}
                   />
                 ))}
@@ -1260,7 +1266,10 @@ const HomePage = () => {
         <div className="home-banner-ribbon" aria-hidden="true" />
       </motion.section>
 
-      <section aria-label={text('وصول سريع إلى الأعمال السابقة', 'Quick access to previous work')} className="section-shell relative z-20 -mt-2 pb-2 md:-mt-8 md:pb-6">
+      <section aria-label={text('وصول سريع إلى الأعمال السابقة', 'Quick access to previous work')} className="section-shell relative z-20 mt-[14px] pb-2 md:-mt-8 md:pb-6">
+        <p className="mx-auto mb-3 max-w-7xl px-1 text-center text-sm font-bold leading-6 text-slate-800 dark:text-slate-100 sm:hidden">
+          {text('نصمم ونطور مواقع ومتاجر ومنصات تساعد شركتك على النمو.', 'We design and build websites, stores, and platforms that help your business grow.')}
+        </p>
         <div className="home-work-cta mx-auto flex flex-col gap-2.5 overflow-hidden rounded-[1.15rem] border border-cyan-300/25 bg-[linear-gradient(120deg,rgba(13,37,48,0.96),rgba(6,9,15,0.97)_55%,rgba(35,20,57,0.94))] p-3 shadow-[0_24px_70px_-42px_rgba(45,212,191,0.85)] sm:grid sm:max-w-7xl sm:grid-cols-[1fr_auto] sm:items-center sm:p-0 md:rounded-[2rem]">
           <div className="flex items-center gap-3 sm:p-5 md:gap-5 md:p-6">
             <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200 sm:h-11 sm:w-11 sm:rounded-2xl md:h-14 md:w-14">
@@ -1338,7 +1347,7 @@ const HomePage = () => {
           </div>
 
           {/* Interactive Split Showcase Card */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={activeSallaTrack.id}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -1353,7 +1362,7 @@ const HomePage = () => {
                   <img
                     alt={text(activeSallaProject.title, activeSallaProject.englishTitle)}
                     className="hero-backdrop-media h-full w-full object-cover object-top"
-                    loading="eager"
+                    loading="lazy" decoding="async"
                     src={activeSallaProject.coverImage}
                   />
                 ) : null}
@@ -1377,7 +1386,15 @@ const HomePage = () => {
                   {text(activeSallaTrack.titleAr, activeSallaTrack.titleEn)}
                 </h3>
 
-                <p className="text-xs leading-6 text-slate-400 sm:text-sm sm:leading-7 md:text-base">
+                <p className="flow-root text-xs leading-6 text-slate-400 sm:text-sm sm:leading-7 md:text-base">
+                  {activeSallaTrack.id === 'stores' && (
+                    <img
+                      className="home-storefront-photo"
+                      src="/images/notaq-storefront.webp"
+                      width={750} height={500} loading="lazy" decoding="async"
+                      alt={text('طرد جاهز للشحن بجوار حاسوب يعرض واجهة المتجر', 'A parcel ready for dispatch beside a laptop showing the online store')}
+                    />
+                  )}
                   {text(activeSallaTrack.descAr, activeSallaTrack.descEn)}
                 </p>
 
@@ -1523,21 +1540,24 @@ const HomePage = () => {
       <section className="section-shell relative overflow-hidden py-14 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-            <SectionTitle
-              description={text(
-                'هنا تجد ما تحتاجه لاتخاذ قرارك بهدوء: قيمة واضحة، أدلة ثقة، وخطوة تالية مفهومة بدون ارتباك.',
-                'Here you find what you need to decide with confidence: clear value, trust proof, and an obvious next step without confusion.',
-              )}
-              kicker={text('مسار واضح لاتخاذ القرار', 'Clear Decision Path')}
-              title={text('افهم القيمة بسرعة، ثم اختر خطوتك التالية بثقة', 'Understand the value quickly, then choose your next step with confidence')}
-            />
+            <div className="grid items-center gap-3 sm:grid-cols-[2fr_1fr] sm:gap-5 lg:grid-cols-1">
+              <SectionTitle
+                description={text(
+                  'هنا تجد ما تحتاجه لاتخاذ قرارك بهدوء: قيمة واضحة، أدلة ثقة، وخطوة تالية مفهومة بدون ارتباك.',
+                  'Here you find what you need to decide with confidence: clear value, trust proof, and an obvious next step without confusion.',
+                )}
+                kicker={text('مسار واضح لاتخاذ القرار', 'Clear Decision Path')}
+                title={text('افهم القيمة بسرعة، ثم اختر خطوتك التالية بثقة', 'Understand the value quickly, then choose your next step with confidence')}
+              />
+              <HomePhoto scene={2} className="w-full h-28 rounded-2xl sm:h-44 lg:h-28" />
+            </div>
             <div className="mobile-2-cols grid grid-cols-2 gap-3 md:grid-cols-4">
               {trustSignals.map((signal, index) => {
                 const TrustIcon = trustSignalIcons[index % trustSignalIcons.length];
                 return (
                   <motion.div
                     key={signal.label.en}
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0.92, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.06 }}
@@ -1606,29 +1626,29 @@ const HomePage = () => {
       </section>
 
       {/* Agency Developers Break Section (Generated Image + Interactive Blob) */}
-      <section className="home-team-section relative flex min-h-[320px] h-[48vh] w-full items-center justify-center overflow-hidden md:h-[58vh]">
-        <div className="absolute inset-0 z-0">
-          <motion.img 
+      <section className="home-team-section relative flex w-full items-center justify-center overflow-hidden">
+        <div className="home-team-frame absolute inset-0 z-0">
+          <motion.img loading="lazy" decoding="async"
             initial={{ scale: 1.04 }}
             whileInView={{ scale: 1 }}
             transition={{ duration: 1.4, ease: "easeOut" }}
             src={enrichmentMediaById['team-planning'].src}
-            alt="Agency Developers Working" 
+            alt={enrichmentMediaById['team-planning'].alt[lang]}
+            width={1600}
+            height={1067}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#07111c]/62" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#07111c]/30 via-transparent to-[#07111c]/68" />
         </div>
         
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6">
           <motion.div 
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="home-team-message theme-on-media relative mx-auto max-w-5xl px-2 py-8"
+            className="home-team-message theme-on-media relative mx-auto max-w-5xl px-2"
           >
             <h2 className="mb-4 flex flex-col items-center gap-4 font-display text-3xl font-black leading-tight text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.8)] sm:text-4xl md:mb-6 md:text-6xl">
-              <span className="inline-block w-fit rounded-md border border-white/25 bg-[#07111c]/80 px-4 py-2 text-xs font-bold text-cyan-100 backdrop-blur-sm md:text-sm">WE DELIVER</span>
+              <span className="home-team-mark">WE DELIVER</span>
               {text('فريق عمل متخصص بالكامل', 'A fully specialized team')}
             </h2>
             <p className="mx-auto max-w-3xl text-base font-semibold leading-8 text-slate-100 drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)] sm:text-xl md:text-2xl md:leading-10">
@@ -1642,7 +1662,7 @@ const HomePage = () => {
       <section id="about" className="section-shell relative py-16 md:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-10 md:gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0.92, x: 8 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, type: "spring" }}
@@ -1659,25 +1679,32 @@ const HomePage = () => {
                 'Let your company presence combine standout visual quality with commercial clarity',
               )}
             />
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
+            <motion.div
+              initial={{ opacity: 0.92, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15 }}
-              className="max-w-2xl text-base leading-8 text-slate-300 md:text-lg md:leading-9"
+              className="home-stitch-note"
             >
-              {text(
-                'من أول سكتش بصري إلى آخر لمسة داخل الواجهة نحافظ على الإيقاع البصري واضحًا ومقصودًا.',
-                'From the first visual sketch to the final interface detail, we keep the visual rhythm deliberate and easy to feel.',
-              )}
-            </motion.p>
+              <img
+                src="/images/notaq-stitch.webp"
+                width={750} height={500} loading="lazy" decoding="async"
+                alt={text('تفاصيل شعار نُطق المطرّز على قميص الفريق', 'Detail of the Notaq logo embroidered on a team polo')}
+              />
+              <p className="text-base leading-8 text-slate-300 md:text-lg md:leading-9">
+                {text(
+                  'من أول سكتش بصري إلى آخر لمسة داخل الواجهة نحافظ على الإيقاع البصري واضحًا ومقصودًا.',
+                  'From the first visual sketch to the final interface detail, we keep the visual rhythm deliberate and easy to feel.',
+                )}
+              </p>
+            </motion.div>
             <div className="flex flex-wrap gap-2.5 md:gap-3">
               {sectors.map((sector, idx) => {
                 const SectorIcon = sector.icon;
                 return (
                   <motion.span
                     key={sector.en}
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0.92, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ delay: idx * 0.1 }}
                     viewport={{ once: true }}
@@ -1698,7 +1725,7 @@ const HomePage = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: -2 }}
+            initial={{ opacity: 0.92, scale: 0.85, rotate: -2 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -1709,7 +1736,7 @@ const HomePage = () => {
             {/* Split Media (Video + Image layers) */}
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-[1.5px] border-white/20 shadow-2xl transition-colors duration-500 group-hover:border-cyan-400/40 md:rounded-[3.5rem]">
                {/* Main image */}
-              <img 
+              <img loading="lazy" decoding="async"
                 src={portfolioProfile.aboutImage} 
                 alt="Creative Collaboration" 
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.05]"
@@ -1820,10 +1847,12 @@ const HomePage = () => {
 
 
 
+      <NewImageStories />
+
       {/* SERVICES SECTION */}
       <section id="services" className="section-shell py-16 md:py-32 relative overflow-hidden">
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="mb-12 flex flex-col gap-6 md:mb-16 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div className="mb-8 flex flex-col gap-4 md:mb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="rounded-[2rem] border border-white/10 bg-[#06090f]/50 p-5 shadow-2xl backdrop-blur-md md:p-8 lg:max-w-2xl lg:rounded-[2.5rem]">
               <SectionTitle
                 description={text(
@@ -1834,12 +1863,19 @@ const HomePage = () => {
                 title={text('حلول مبتكرة تبني الثقة وتقود للنجاح المؤكد', 'Innovative solutions that build trust and drive growth')}
               />
             </div>
+            <div className="home-wireframe-note">
+              <img
+                src="/images/notaq-wireframe.webp"
+                width={750} height={500} loading="lazy" decoding="async"
+                alt={text('رسم أولي لتوزيع عناصر واجهة الموقع على الورق', 'Sketching a website layout on paper')}
+              />
               <Link className="btn-secondary group text-base shadow-[0_0_20px_rgba(45,212,191,0.15)] md:text-lg" to={localizePath('/services')}>
-              {text('تصفح كافة الخدمات', 'Browse all services')}
-              <motion.span whileHover={{ scale: 1.2 }} className="bg-white/10 p-2 rounded-full border border-white/20">
-                <ArrowUpLeft className="h-5 w-5" />
-              </motion.span>
-            </Link>
+                {text('تصفح كافة الخدمات', 'Browse all services')}
+                <motion.span whileHover={{ scale: 1.2 }} className="bg-white/10 p-2 rounded-full border border-white/20">
+                  <ArrowUpLeft className="h-5 w-5" />
+                </motion.span>
+              </Link>
+            </div>
           </div>
 
           <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:hidden">
@@ -1856,21 +1892,24 @@ const HomePage = () => {
       <section className="section-shell relative py-14 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-            <SectionTitle
-              description={text(
-                'بدل قائمة خدمات عامة، ترى مسارات واضحة حسب نوع احتياج شركتك وحجم القرار المطلوب.',
-                'Instead of a generic service list, you see clear paths based on your company need and decision depth.',
-              )}
-              kicker={text('مسارات تنفيذ واضحة', 'Clear Delivery Tracks')}
-              title={text('اختر شكل الحضور الذي تحتاجه شركتك', 'Choose the presence your company needs')}
-            />
+            <div className="grid gap-4">
+              <SectionTitle
+                description={text(
+                  'بدل قائمة خدمات عامة، ترى مسارات واضحة حسب نوع احتياج شركتك وحجم القرار المطلوب.',
+                  'Instead of a generic service list, you see clear paths based on your company need and decision depth.',
+                )}
+                kicker={text('مسارات تنفيذ واضحة', 'Clear Delivery Tracks')}
+                title={text('اختر شكل الحضور الذي تحتاجه شركتك', 'Choose the presence your company needs')}
+              />
+              <HomePhoto scene={9} className="w-full h-28 sm:h-40 rounded-2xl" />
+            </div>
             <div className="decision-path-panel rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-5 md:rounded-[2.2rem] md:p-7">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-200/80">Visitor Journey</p>
+              <p className="text-sm font-bold text-foreground">{text('رحلة الزائر', 'Visitor Journey')}</p>
               <div className="decision-path-grid mobile-2-cols mt-4 grid grid-cols-2 gap-2.5 md:mt-5 md:gap-3 sm:grid-cols-2">
                 {clientJourney.map((step) => (
                   <div key={step.phase} className="decision-path-step rounded-[1rem] border border-white/8 bg-[#06090f]/55 p-3 md:rounded-[1.1rem] md:p-4">
                     <div className="flex items-center gap-2 md:gap-3">
-                      <span className="font-display text-sm font-black text-cyan-300 md:text-lg">{step.phase}</span>
+                      <span dir="ltr" className="shrink-0 whitespace-nowrap font-display text-sm font-black text-cyan-300 md:text-lg">{step.phase}</span>
                       <h3 className="text-xs font-bold text-white md:text-sm">{text(step.title.ar, step.title.en)}</h3>
                     </div>
                     <p className="mt-1.5 text-[11px] leading-5 text-slate-400 md:mt-2 md:text-xs md:leading-6">{text(step.handoff.ar, step.handoff.en)}</p>
@@ -1968,19 +2007,22 @@ const HomePage = () => {
       {/* ═══════════════════════════════════════════════════════ */}
       <section className="section-shell process-sequence py-10 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
-              <p className="section-kicker mb-4">How We Work</p>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-white">
-                {text('الطريق من فكرة إلى منصة حية', 'The path from an idea to a live platform')}
-              </h2>
+          <div className="mb-8 grid items-center gap-4 md:grid-cols-[1fr_2fr] md:gap-8">
+            <HomePhoto scene={7} className="h-32 w-full rounded-2xl md:h-44 md:rounded-3xl" />
+            <div className="grid gap-3">
+              <div>
+                <p className="section-kicker mb-4">{text('منهجية العمل', 'How We Work')}</p>
+                <h2 className="font-display text-4xl md:text-5xl font-bold text-white">
+                  {text('الطريق من فكرة إلى منصة حية', 'The path from an idea to a live platform')}
+                </h2>
+              </div>
+              <p className="text-slate-500 text-base leading-8">
+                {text(
+                  'عملية مجربة ومدروسة تضمن تقليل الوقت الضائع وزيادة جودة المخرجات.',
+                  'A proven process designed to reduce wasted time and raise the quality of every delivery.',
+                )}
+              </p>
             </div>
-            <p className="text-slate-500 max-w-sm text-base leading-8">
-              {text(
-                'عملية مجربة ومدروسة تضمن تقليل الوقت الضائع وزيادة جودة المخرجات.',
-                'A proven process designed to reduce wasted time and raise the quality of every delivery.',
-              )}
-            </p>
           </div>
 
           <div className="mobile-2-cols decision-path-grid grid grid-cols-2 gap-2.5 md:hidden">
@@ -2026,7 +2068,7 @@ const HomePage = () => {
             {showcaseProjects.map((project, idx) => (
               <motion.div
                 key={project.slug}
-                initial={{ opacity: 0, scale: 0.95, y: 40 }}
+                initial={{ opacity: 0.92, scale: 0.95, y: 8 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
@@ -2041,7 +2083,7 @@ const HomePage = () => {
       {/* CONTACT SECTION WITH MEGA BACKGROUND */}
       <section id="contact" className="section-shell pb-14 pt-12 md:pb-24 md:pt-16 relative">
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0.92, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -2049,7 +2091,7 @@ const HomePage = () => {
         >
           {/* Detailed Image/Video Content for Contact Section */}
           <div className="absolute inset-0 z-0">
-             <img src={premiumDashboardImg} alt="Premium dashboard" className="scroll-parallax-media h-full w-full scale-105 object-cover opacity-20" />
+             <img loading="lazy" decoding="async" src={premiumDashboardImg} alt="Premium dashboard" className="scroll-parallax-media h-full w-full scale-105 object-cover opacity-20" />
              <div className="absolute inset-0 bg-gradient-to-tr from-[#04080d]/[0.98] via-[#07111c]/[0.92] to-[#07111c]/[0.78]" />
              <div className="absolute inset-0 bg-[#02060b]/20" />
           </div>
@@ -2060,30 +2102,36 @@ const HomePage = () => {
           <div className="relative z-10 grid items-center gap-8 md:gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div className="contact-copy-panel space-y-6 rounded-[1.5rem] border border-white/10 bg-[#06111c]/80 p-5 shadow-2xl backdrop-blur-md md:space-y-8 md:rounded-[2.2rem] md:p-8 lg:p-10">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="section-kicker border-cyan-400/50 bg-cyan-400/10 px-4 py-2.5 font-bold text-cyan-200 shadow-[0_0_20px_rgba(45,212,191,0.3)] md:px-6 md:py-3"
+                className="home-contact-kicker"
               >
                 {text('تواصل معنا اليوم', 'Talk to us today')}
               </motion.div>
               <motion.h2
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="font-display text-[1.9rem] font-black leading-[1.2] text-white text-reveal drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)] sm:text-4xl md:text-6xl"
+                className="font-display text-[1.9rem] font-black leading-snug text-white sm:text-4xl md:text-6xl"
               >
                 {text('الانطباعات العظيمة', 'Great first impressions')} <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-violet-400">
+                <span className="home-contact-accent">
                   {text('تُصنع، ولا تحدث صدفة.', 'are designed, never accidental.')}
                 </span>
               </motion.h2>
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="max-w-2xl text-base font-semibold leading-8 text-slate-100 md:text-xl md:leading-9"
+                className="flow-root max-w-2xl text-base font-semibold leading-8 text-slate-100 md:text-xl md:leading-9"
               >
+                <img
+                  className="home-support-photo"
+                  src="/images/notaq-support.webp"
+                  width={750} height={500} loading="lazy" decoding="async"
+                  alt={text('سماعة المكالمات على مكتب فريق التواصل في نُطق', 'Headset at the Notaq customer support desk')}
+                />
                 {text(
                   'فريق نُطق جاهز لمناقشة احتياج شركتك وتحديد المسار الذي يجعل واجهتها أوضح وأسهل في قرار التواصل.',
                   'Notaq is ready to discuss your company need and define the path that makes its interface clearer and easier to contact.',
@@ -2091,26 +2139,26 @@ const HomePage = () => {
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="mobile-2-cols grid grid-cols-2 gap-2.5 pt-3 sm:flex sm:flex-wrap md:gap-5 md:pt-4"
+                className="home-contact-actions grid grid-cols-2 gap-2.5 pt-3 sm:flex sm:flex-wrap md:gap-5 md:pt-4"
               >
               <Link className="btn-primary group w-full justify-center px-3 py-3 text-xs shadow-[0_15px_40px_rgba(45,212,191,0.5)] hover:shadow-[0_20px_60px_rgba(45,212,191,0.7)] sm:w-auto sm:text-base md:px-10 md:py-5 md:text-xl" to={localizePath('/contact')}>
-                  <span className="truncate">{text('ناقش احتياج شركتك', 'Discuss your company need')}</span>
+                  <span>{text('ناقش احتياج شركتك', 'Discuss your company need')}</span>
                   <ArrowUpLeft className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 md:h-6 md:w-6" />
                 </Link>
                 <a className="btn-secondary contact-direct-btn group flex w-full items-center justify-center gap-2 px-3 py-3 text-xs sm:w-auto sm:gap-3 sm:text-sm md:px-8 md:py-4 md:text-lg" href={`mailto:${portfolioProfile.email}`}>
                   <motion.span whileHover={{ rotate: 15 }} className="contact-direct-btn-icon inline-flex rounded-full border border-teal-500/30 bg-teal-500/15 p-1.5 shadow-inner transition-colors sm:p-2 md:p-2.5">
                     <Mail className="h-4 w-4 md:h-5 md:w-5" />
                   </motion.span>
-                  <span className="truncate">{text('راسلنا مباشرة', 'Email us directly')}</span>
+                  <span>{text('راسلنا مباشرة', 'Email us directly')}</span>
                 </a>
               </motion.div>
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6, type: "spring" }}
               className="contact-why-card relative space-y-6 overflow-hidden rounded-[1.75rem] border border-cyan-300/45 bg-[#06111c]/95 p-5 group shadow-[0_0_80px_rgba(45,212,191,0.15)] backdrop-blur-2xl md:rounded-[2.25rem] md:p-9 md:space-y-8"
@@ -2139,7 +2187,7 @@ const HomePage = () => {
                    {contactReasons.map((item, idx) => (
                       <motion.li
                         key={idx}
-                        initial={{ opacity: 0, y: 18 }}
+                        initial={{ opacity: 0.92, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.6 }}
                         transition={{ delay: 0.15 + idx * 0.12, duration: 0.5 }}
@@ -2162,20 +2210,23 @@ const HomePage = () => {
       <section className="section-shell relative overflow-hidden py-10 md:py-20">
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-900/5 via-transparent to-violet-900/5 pointer-events-none" />
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center mb-16">
-            <p className="section-kicker mx-auto mb-4">{text('حالات النجاح', 'Success Stories')}</p>
-            <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
-              {text('مشاريع حقيقية،', 'Real projects,')} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
-                {text('نتائج حقيقية', 'real impact')}
-              </span>
-            </h2>
-            <p className="text-slate-400 text-base md:text-lg mt-4 md:mt-6 max-w-2xl mx-auto leading-8">
-              {text(
-                'اطّلع على كيف ساعدنا شركات مختلفة في تحقيق أهدافها الرقمية والوصول إلى نتائج استثنائية.',
-                'See how we helped diverse companies achieve their digital goals and exceptional results.',
-              )}
-            </p>
+          <div className="home-photo-heading mb-8 grid items-center gap-4 sm:grid-cols-[1.4fr_1fr] md:gap-8">
+            <div className="text-center sm:text-start">
+              <p className="section-kicker mx-auto mb-4 sm:mx-0">{text('حالات النجاح', 'Success Stories')}</p>
+              <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
+                {text('مشاريع حقيقية،', 'Real projects,')} <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
+                  {text('نتائج حقيقية', 'real impact')}
+                </span>
+              </h2>
+              <p className="text-slate-400 text-base md:text-lg mt-4 md:mt-6 max-w-2xl mx-auto leading-8 sm:mx-0">
+                {text(
+                  'اطّلع على كيف ساعدنا شركات مختلفة في تحقيق أهدافها الرقمية والوصول إلى نتائج استثنائية.',
+                  'See how we helped diverse companies achieve their digital goals and exceptional results.',
+                )}
+              </p>
+            </div>
+            <HomePhoto scene={12} className="w-full h-36 rounded-2xl sm:h-56 md:rounded-3xl" />
           </div>
           <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-5">
             {successStories.map((story, index) => {
@@ -2231,16 +2282,23 @@ const HomePage = () => {
       <section className="section-shell relative overflow-hidden py-10 md:py-20">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-900/5 to-transparent pointer-events-none" />
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center mb-16">
-            <p className="section-kicker mx-auto mb-4">{text('ماذا يقولون عنّا', 'What clients say')}</p>
-            <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
-              {text('شركاء نجاح، لا مجرد عملاء', 'Success partners, not just clients')}
-            </h2>
+          <div className="home-workshop-note">
+            <img
+              src="/images/notaq-workshop.webp"
+              width={750} height={500} loading="lazy" decoding="async"
+              alt={text('ترتيب ملاحظات المشروع على لوح زجاجي خلال ورشة تصميم', 'Organizing project notes on a glass wall during a design workshop')}
+            />
+            <div>
+              <p className="section-kicker mb-3">{text('ماذا يقولون عنّا', 'What clients say')}</p>
+              <h2 className="font-display text-2xl font-bold text-white md:text-5xl">
+                {text('شركاء نجاح، لا مجرد عملاء', 'Success partners, not just clients')}
+              </h2>
+            </div>
           </div>
           <div className="md:hidden">
             <motion.div
               animate={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 6 }}
               key={mobileTestimonial.nameEn}
               transition={{ duration: 0.35, ease: 'easeOut' }}
             >
@@ -2314,7 +2372,7 @@ const HomePage = () => {
               return (
                 <motion.div
                   key={result.metricEn}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0.92, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -2354,20 +2412,23 @@ const HomePage = () => {
       <section className="section-shell relative py-10 md:py-20">
         <div className="absolute left-0 top-1/3 w-1/2 h-1/2 bg-violet-700/10 blur-[150px] rounded-full pointer-events-none -z-10" />
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <p className="section-kicker mx-auto mb-4">{text('الفريق', 'The Team')}</p>
-            <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
-              {text('متخصصون في ', 'Specialists in')} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
-                {text('صناعة الحلول الرقمية', 'digital solutions')}
-              </span>
-            </h2>
-            <p className="text-slate-400 text-base md:text-lg mt-4 md:mt-6 max-w-3xl mx-auto leading-8">
-              {text(
-                'فريق متعدد التخصصات يجمع بين الخبرة التقنية العميقة والفهم الدقيق لاحتياجات السوق والعملاء.',
-                'A multidisciplinary team combining deep technical expertise with precise market understanding and audience needs.',
-              )}
-            </p>
+          <div className="mb-8 grid items-center gap-5 sm:grid-cols-[1fr_1.4fr] md:gap-10">
+            <HomePhoto scene={28} className="w-full h-36 rounded-2xl sm:h-60 md:rounded-3xl" />
+            <div className="text-center sm:text-start">
+              <p className="section-kicker mx-auto mb-4 sm:mx-0">{text('الفريق', 'The Team')}</p>
+              <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
+                {text('متخصصون في ', 'Specialists in')} <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
+                  {text('صناعة الحلول الرقمية', 'digital solutions')}
+                </span>
+              </h2>
+              <p className="text-slate-400 text-base md:text-lg mt-4 md:mt-6 max-w-3xl mx-auto leading-8 sm:mx-0">
+                {text(
+                  'فريق متعدد التخصصات يجمع بين الخبرة التقنية العميقة والفهم الدقيق لاحتياجات السوق والعملاء.',
+                  'A multidisciplinary team combining deep technical expertise with precise market understanding and audience needs.',
+                )}
+              </p>
+            </div>
           </div>
           <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
             {teamHighlights.map((team, index) => (
@@ -2410,14 +2471,21 @@ const HomePage = () => {
       <section className="section-shell relative overflow-hidden py-10 md:py-20">
         <div className="absolute inset-0 bg-gradient-to-b from-violet-900/5 via-transparent to-cyan-900/5 pointer-events-none" />
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center mb-16">
-            <p className="section-kicker mx-auto mb-4">{text('المزايا الرئيسية', 'Key Features')}</p>
-            <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
-              {text('أدوات قوية،', 'Powerful tools,')} <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
-                {text('نتائج مثبتة', 'proven results')}
-              </span>
-            </h2>
+          <div className="home-testing-note">
+            <div>
+              <p className="section-kicker mb-3">{text('المزايا الرئيسية', 'Key Features')}</p>
+              <h2 className="font-display text-2xl font-bold text-white md:text-5xl">
+                {text('أدوات قوية،', 'Powerful tools,')} <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
+                  {text('نتائج مثبتة', 'proven results')}
+                </span>
+              </h2>
+            </div>
+            <img
+              src="/images/notaq-testing.webp"
+              width={750} height={500} loading="lazy" decoding="async"
+              alt={text('اختبار واجهة الموقع على الهاتف في مساحة عمل نُطق', 'Testing a mobile website at the Notaq workspace')}
+            />
           </div>
           <div className="mobile-2-cols grid grid-cols-2 gap-2.5 md:grid-cols-2 lg:grid-cols-3 md:gap-4">
             {keyFeatures.map((feature, index) => {
@@ -2425,7 +2493,7 @@ const HomePage = () => {
               return (
                 <motion.div
                   key={feature.featureEn}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0.92, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
@@ -2484,16 +2552,25 @@ const HomePage = () => {
 
         <div className="relative z-10 mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0.92, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.65, ease: 'easeOut' }}
             className="lg:sticky lg:top-28"
           >
-            <p className="section-kicker mb-4">{text('أسئلة قبل التعاقد', 'Pre-project questions')}</p>
-            <h2 className="font-display text-3xl font-bold leading-tight text-white md:text-5xl">
-              {text('إجابات تقلل ترددك قبل التواصل', 'Answers that reduce hesitation before contact')}
-            </h2>
+            <div className="home-proposal-note">
+              <img
+                src="/images/notaq-proposal.webp"
+                width={750} height={500} loading="lazy" decoding="async"
+                alt={text('نسخة مطبوعة من عرض مشروع نُطق', 'Printed Notaq project proposal')}
+              />
+              <div>
+                <p className="section-kicker mb-3">{text('أسئلة قبل التعاقد', 'Pre-project questions')}</p>
+                <h2 className="font-display text-2xl font-bold leading-tight text-white md:text-5xl">
+                  {text('إجابات تقلل ترددك قبل التواصل', 'Answers that reduce hesitation before contact')}
+                </h2>
+              </div>
+            </div>
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-400 md:text-lg md:leading-9">
               {text(
                 'كل سؤال وإجابته ظاهران مباشرة حتى تقرأ الصورة كاملة بدون خطوات إضافية.',
@@ -2534,7 +2611,7 @@ const HomePage = () => {
               return (
                 <motion.article
                   key={item.questionEn}
-                  initial={{ opacity: 0, x: isArabic ? -24 : 24, scale: 0.98 }}
+                  initial={{ opacity: 0.92, x: isArabic ? -24 : 24, scale: 0.98 }}
                   whileInView={{ opacity: 1, x: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ delay: index * 0.055, duration: 0.45, ease: 'easeOut' }}
@@ -2565,7 +2642,7 @@ const HomePage = () => {
                         <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-cyan-200">
                           {item.category}
                         </span>
-                        <span className="font-display text-xs font-black text-white/20 md:text-sm">
+                        <span className="shrink-0 whitespace-nowrap font-display text-xs font-black text-muted-foreground md:text-sm">
                           0{index + 1}
                         </span>
                       </span>
@@ -2608,18 +2685,21 @@ const HomePage = () => {
       {/* ═══════════════════════════════════════════════════════ */}
       <section className="section-shell pb-14 md:pb-24 relative">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <p className="section-kicker mx-auto mb-4">{text('قطاعات نخدمها', 'Industries we serve')}</p>
-            <h2 className="font-display text-2xl font-bold text-white md:text-5xl">
-              {text('خبرة موزّعة عبر ', 'Experience across ')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">6 {text('قطاعات', 'sectors')}</span>
-            </h2>
-            <p className="text-slate-400 text-base md:text-xl mt-4 md:mt-6 max-w-2xl mx-auto leading-8 md:leading-9">
-              {text(
-                'لكل قطاع لغته البصرية وطريقته في التواصل مع جمهوره، لذلك تحتاج تجربة تناسب طبيعة سوقك من أول نظرة.',
-                'Every industry has its own visual language and communication tone, so your experience should fit your market from the first glance.',
-              )}
-            </p>
+          <div className="home-photo-heading mb-8 grid items-center gap-4 sm:grid-cols-[1.6fr_1fr] md:gap-10">
+            <div className="text-center sm:text-start">
+              <p className="section-kicker mx-auto mb-4 sm:mx-0">{text('قطاعات نخدمها', 'Industries we serve')}</p>
+              <h2 className="font-display text-2xl font-bold text-white md:text-5xl">
+                {text('خبرة موزّعة عبر ', 'Experience across ')}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">6 {text('قطاعات', 'sectors')}</span>
+              </h2>
+              <p className="text-slate-400 text-base md:text-xl mt-4 md:mt-6 max-w-2xl mx-auto leading-8 sm:mx-0 md:leading-9">
+                {text(
+                  'لكل قطاع لغته البصرية وطريقته في التواصل مع جمهوره، لذلك تحتاج تجربة تناسب طبيعة سوقك من أول نظرة.',
+                  'Every industry has its own visual language and communication tone, so your experience should fit your market from the first glance.',
+                )}
+              </p>
+            </div>
+            <HomePhoto scene={19} className="w-full h-32 rounded-2xl md:h-48 md:rounded-3xl" />
           </div>
           <div className="grid grid-cols-2 mobile-2-cols gap-3 md:hidden">
             {industries.map((industry, index) => renderIndustryCard(industry, index))}
@@ -2636,22 +2716,27 @@ const HomePage = () => {
       <section className="section-shell relative overflow-hidden py-10 md:py-20">
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-900/5 via-transparent to-violet-900/5 pointer-events-none" />
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center mb-16">
-            <p className="section-kicker mx-auto mb-4">{text('محتوى إضافي', 'More Resources')}</p>
-            <h2 className="font-display text-3xl font-bold text-white md:text-5xl">
+          <div className="home-guides-note">
+            <p className="section-kicker">{text('محتوى إضافي', 'More Resources')}</p>
+            <h2 className="font-display text-2xl font-bold text-white md:text-5xl">
               {text('اكتشف المزيد عن عملنا', 'Explore More')}
             </h2>
-            <p className="text-slate-400 text-base md:text-lg mt-4 md:mt-6 max-w-2xl mx-auto">
+            <p className="text-slate-400 text-base md:text-lg max-w-2xl">
               {text(
                 'قصص نجاح مفصلة، إحصائيات شاملة، ومعرض كامل لأعمالنا',
                 'Detailed case studies, comprehensive statistics, and our complete portfolio gallery'
               )}
             </p>
+            <img
+              src="/images/notaq-guides.webp"
+              width={750} height={500} loading="lazy" decoding="async"
+              alt={text('مجموعة أدلة نُطق بأغلفة فيروزية', 'Notaq guidebooks with teal covers')}
+            />
           </div>
           <div className="mobile-2-cols grid grid-cols-2 md:grid-cols-3 gap-2.5 md:gap-6">
             {/* Case Studies Card */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               whileHover={{ y: -8 }}
@@ -2683,7 +2768,7 @@ const HomePage = () => {
 
             {/* Statistics Card */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
@@ -2716,7 +2801,7 @@ const HomePage = () => {
 
             {/* Gallery Card */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0.92, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
