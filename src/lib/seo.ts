@@ -297,7 +297,6 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
     addressLocality: ORGANIZATION_INFO.city,
     addressRegion: 'Cairo Governorate',
     addressCountry: ORGANIZATION_INFO.country,
-    postalCode: '11511',
   },
   areaServed: [
     { '@type': 'Country', name: 'Egypt' },
@@ -351,16 +350,9 @@ export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
   paymentAccepted: 'Cash, Bank Transfer, Online Payment',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Cairo',
     addressLocality: 'Cairo',
     addressRegion: 'Cairo Governorate',
     addressCountry: 'EG',
-    postalCode: '11511',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 30.0444,
-    longitude: 31.2357,
   },
   openingHoursSpecification: [
     {

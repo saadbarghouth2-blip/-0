@@ -881,7 +881,7 @@ const HomePage = () => {
       id: 'corporate',
       icon: Building2,
       slug: 'teba-store',
-      servicePath: '/services/corporate',
+      servicePath: '/services/company-websites',
       tabAr: 'قاعات وفعاليات',
       tabEn: 'Halls & Events',
       badgeAr: 'حضور مؤسسي مقنع',
@@ -897,7 +897,7 @@ const HomePage = () => {
       id: 'systems',
       icon: BrainCircuit,
       slug: 'ask-saad',
-      servicePath: '/services/systems',
+      servicePath: '/services/custom-systems',
       tabAr: 'أنظمة وذكاء اصطناعي',
       tabEn: 'Systems & AI',
       badgeAr: 'منصات تشغيل ذكية',
@@ -913,7 +913,7 @@ const HomePage = () => {
       id: 'edu-gis',
       icon: MapPinned,
       slug: 'smart-map-seven',
-      servicePath: '/services/custom-solutions',
+      servicePath: '/services/web-apps',
       tabAr: 'منصات تعليمية وخرائط GIS',
       tabEn: 'EdTech & GIS Maps',
       badgeAr: 'تعلّم وتجارب تفاعلية',
@@ -1206,7 +1206,7 @@ const HomePage = () => {
 
             <motion.div variants={staggerItem} className="home-banner-copy">
               <h1>
-                <span>{text('تصميم وتطوير', 'Design and develop')}</span>
+                <span>{text('تصميم وتطوير', 'Design and develop')}</span>{' '}
                 <strong>{text('صفحات ويب احترافية', 'professional web experiences')}</strong>
               </h1>
               <p className="home-banner-subtitle">
@@ -1268,7 +1268,7 @@ const HomePage = () => {
 
       <section aria-label={text('وصول سريع إلى الأعمال السابقة', 'Quick access to previous work')} className="section-shell relative z-20 mt-[14px] pb-2 md:-mt-8 md:pb-6">
         <p className="mx-auto mb-3 max-w-7xl px-1 text-center text-sm font-bold leading-6 text-slate-800 dark:text-slate-100 sm:hidden">
-          {text('نصمم ونطور مواقع ومتاجر ومنصات تساعد شركتك على النمو.', 'We design and build websites, stores, and platforms that help your business grow.')}
+          {text('نُطق شركة برمجة تصمم مواقع ومتاجر إلكترونية وتطوّر أنظمة للشركات في مصر والخليج.', 'We design and build websites, stores, and platforms that help your business grow.')}
         </p>
         <div className="home-work-cta mx-auto flex flex-col gap-2.5 overflow-hidden rounded-[1.15rem] border border-cyan-300/25 bg-[linear-gradient(120deg,rgba(13,37,48,0.96),rgba(6,9,15,0.97)_55%,rgba(35,20,57,0.94))] p-3 shadow-[0_24px_70px_-42px_rgba(45,212,191,0.85)] sm:grid sm:max-w-7xl sm:grid-cols-[1fr_auto] sm:items-center sm:p-0 md:rounded-[2rem]">
           <div className="flex items-center gap-3 sm:p-5 md:gap-5 md:p-6">
@@ -1301,6 +1301,23 @@ const HomePage = () => {
         </div>
       </section>
 
+      <nav aria-label={text('خدمات نُطق الأكثر طلبًا', 'Explore Notaq services')} className="section-shell">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            ['company-websites', 'تصميم مواقع الشركات', 'Company websites'],
+            ['ecommerce', 'المتاجر الإلكترونية', 'Online stores'],
+            ['custom-systems', 'برمجة أنظمة الشركات', 'Custom software'],
+            ['catalog-websites', 'كتالوجات المنتجات', 'Product catalogs'],
+          ].map(([slug, ar, en]) => (
+            <Link key={slug} to={localizePath(`/services/${slug}`)}
+              className="group flex min-h-12 items-center justify-between gap-1 rounded-xl border border-teal-500/25 bg-teal-500/5 px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-teal-500/15 focus-visible:outline-teal-600 md:px-5 md:text-base">
+              {text(ar, en)}
+              <ArrowUpLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-teal-600 ltr:scale-x-[-1]" />
+            </Link>
+          ))}
+        </div>
+      </nav>
+
       {/* SALLA-INSPIRED INTERACTIVE SOLUTIONS HUB */}
       <section aria-label={text('حلول نُطق التفاعلية', 'Interactive Notaq Solutions')} className="section-shell py-4 md:py-10">
         <div className="mx-auto max-w-7xl">
@@ -1308,10 +1325,10 @@ const HomePage = () => {
             <div>
               <p className="section-kicker mb-2 inline-flex items-center gap-1.5">
                 <MonitorSmartphone className="h-3.5 w-3.5 text-teal-500" />
-                <span>{text('سلاسة شاملة في مكان واحد', 'All-in-One Smooth Experience')}</span>
+                <span>{text('نماذج من أعمال نُطق', 'Notaq in action')}</span>
               </p>
               <h2 className="font-display text-xl font-black leading-snug text-white sm:text-2xl md:text-4xl">
-                {text('اختر نشاط شركتك وشاهد كيف تصنعه نُطق', 'Pick your business track & see how Notaq builds it')}
+                {text('اختر مجالك وجرّب مشروعًا من أعمالنا', 'Explore live projects in your field')}
               </h2>
             </div>
             <Link

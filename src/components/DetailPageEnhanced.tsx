@@ -111,8 +111,9 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
         : heroComposition === 'split-media'
           ? 'relative z-10 mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[minmax(20rem,0.55fr)_minmax(0,1fr)] lg:items-end'
           : 'relative z-10 mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[1fr_0.75fr] lg:items-end';
-  const heroTitle = enrichment?.layoutVariant ? enrichment.title : page?.title;
-  const heroLead = enrichment?.layoutVariant ? enrichment.lead : page?.summary;
+  const usePageCopy = page?.slug === 'custom-systems' || page?.slug === 'consultation';
+  const heroTitle = !usePageCopy && enrichment?.layoutVariant ? enrichment.title : page?.title;
+  const heroLead = !usePageCopy && enrichment?.layoutVariant ? enrichment.lead : page?.summary;
 
   if (isLoading || !page) {
     return (
@@ -216,6 +217,21 @@ const DetailPageEnhanced: React.FC<DetailPageEnhancedProps> = ({ page, isLoading
           </div>
         </motion.div>
 
+        {page.slug === 'catalog-websites' && (
+          <section className="my-5 grid items-center overflow-hidden rounded-3xl border border-teal-500/20 bg-teal-500/5 md:grid-cols-2">
+            <img src="/images/industrial-catalog.webp" width={1200} height={800} loading="lazy" decoding="async"
+              alt={isArabic ? 'مثال توضيحي لكتالوج قطع صناعية على جهاز لوحي' : 'Illustration of an industrial parts catalog on a tablet'}
+              className="h-full w-full object-cover" />
+            <div className="p-5 sm:p-8">
+              <p className="text-sm font-bold text-teal-700 dark:text-teal-300">{isArabic ? 'مثال تطبيقي لموقع مصنع' : 'Factory website example'}</p>
+              <h2 className="my-3 font-display text-2xl font-bold text-foreground">{isArabic ? 'من رقم القطعة إلى طلب عرض سعر' : 'From part number to quote request'}</h2>
+              <p className="text-base leading-8 text-foreground">{isArabic
+                ? 'تخيّل مسؤول مشتريات بيجهّز طلب لمشروع في التجمع الخامس. يكتب رقم القطعة، يراجع المقاس والخامة، ويضيف الكمية ومكان التسليم. فريق المبيعات يستلم تفاصيل الطلب في رسالة واحدة بدل ما يراجع صور ومحادثات متفرقة.'
+                : 'Imagine a buyer sourcing parts for a project in New Cairo. They search by part number, check dimensions and material, then add quantities and a delivery location. Sales receives one complete enquiry instead of a string of photos and messages.'}</p>
+              <Link to={localizePath('/contact/brief')} className="btn-primary mt-4 inline-flex min-h-11 items-center">{isArabic ? 'ناقش كتالوج شركتك' : 'Plan your catalog'}</Link>
+            </div>
+          </section>
+        )}
         <NewImageStories />
 
         {/* Detailed Sections with Tabs */}

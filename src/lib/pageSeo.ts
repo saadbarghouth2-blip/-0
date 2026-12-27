@@ -16,7 +16,6 @@ import {
   findProjectBySlug,
   portfolioProfile,
   publishedProjects,
-  services,
   visibleProjects,
   type PortfolioProject,
 } from '../data/portfolio';
@@ -84,13 +83,25 @@ const createListSchema = (
   })),
 });
 
+const serviceDestinations = [
+  { slug: 'company-websites', ar: 'مواقع الشركات وصفحات الخدمات', en: 'Company websites and service pages' },
+  { slug: 'ecommerce', ar: 'المتاجر وتجارب المنتجات', en: 'E-commerce and product experiences' },
+  { slug: 'catalog-websites', ar: 'تصميم كتالوج إلكتروني', en: 'Digital product catalogs' },
+  { slug: 'custom-systems', ar: 'برمجة أنظمة الشركات', en: 'Custom business software' },
+  { slug: 'web-apps', ar: 'برمجة تطبيقات الويب', en: 'Web app development' },
+  { slug: 'ui-ux', ar: 'تصميم UI/UX والهوية الرقمية', en: 'UI/UX and digital identity' },
+  { slug: 'seo', ar: 'SEO والمحتوى والتحويل', en: 'SEO, content, and conversion' },
+  { slug: 'ai-products', ar: 'الذكاء الاصطناعي والأتمتة', en: 'AI products and automation' },
+  { slug: 'maintenance', ar: 'الصيانة والأداء والأمان', en: 'Maintenance, performance, and security' },
+];
+
 const createHomeSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic
-    ? 'نُطق | شركة برمجة ومواقع في مصر والخليج — Notaq'
+    ? 'نُطق | شركة برمجة وتصميم مواقع في مصر والخليج'
     : 'Notaq | Web Design & Software Company in Egypt & Gulf';
   const description = isArabic
-    ? 'نُطق — نطلق طريقًا قويًا لشركتك. تصميم مواقع ومتاجر إلكترونية وبرمجة منصات وحلول ذكاء اصطناعي لمصر والسعودية والإمارات والخليج. استعرض أعمالنا وناقش مشروعك.'
+    ? 'نُطق — نطلق طريقًا قويًا لشركتك. نصمم مواقع ومتاجر إلكترونية ونبرمج تطبيقات ويب وأنظمة لإدارة الطلبات والمبيعات في مصر والخليج. جرّب أعمالنا وناقش مشروعك.'
     : 'Notaq builds websites, online stores, software platforms and AI solutions for Egypt, Saudi Arabia, the UAE and the Gulf. Explore our work and discuss your project.';
 
   return {
@@ -149,12 +160,11 @@ const createHomeSeo = (lang: Language): PageSeoInput => {
       createWebPageSchema('/', lang, title, description, 'WebPage'),
       createListSchema(
         isArabic ? 'خدمات نُطق' : 'Notaq services',
-        services.map((service) => ({
-          name: isArabic ? service.title : service.englishTitle ?? service.title,
-          url: getLocalizedAbsoluteUrl('/services', lang),
-          description: isArabic
-            ? service.description
-            : service.englishDescription ?? service.description,
+        serviceDestinations.filter(({ slug }) =>
+          ['company-websites', 'ecommerce', 'custom-systems', 'catalog-websites'].includes(slug),
+        ).map((service) => ({
+          name: isArabic ? service.ar : service.en,
+          url: getLocalizedAbsoluteUrl(`/services/${service.slug}`, lang),
         })),
       ),
     ],
@@ -163,7 +173,7 @@ const createHomeSeo = (lang: Language): PageSeoInput => {
 
 const createAboutSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
-  const title = isArabic ? 'من نحن | نُطق' : 'About Notaq Agency';
+  const title = isArabic ? 'عن نُطق | فريق البرمجة وتصميم المواقع' : 'About Notaq Agency';
   const description = isArabic
     ? 'تعرّف على نُطق، وكالة رقمية من القاهرة تبني مواقع الشركات وصفحات الخدمات والتجارب الرقمية التي تجمع بين الوضوح، الثقة، والأداء.'
     : 'Meet Notaq, a Cairo-based digital agency focused on company websites, service pages, and digital experiences built for clarity and trust.';
@@ -192,21 +202,12 @@ const createAboutSeo = (lang: Language): PageSeoInput => {
 
 const createServicesSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
-  const serviceDestinations = [
-    { slug: 'company-websites', ar: 'مواقع الشركات وصفحات الخدمات', en: 'Company websites and service pages' },
-    { slug: 'ecommerce', ar: 'المتاجر وتجارب المنتجات', en: 'E-commerce and product experiences' },
-    { slug: 'web-apps', ar: 'المنصات والأنظمة الداخلية', en: 'Platforms and internal systems' },
-    { slug: 'ui-ux', ar: 'تصميم UI/UX والهوية الرقمية', en: 'UI/UX and digital identity' },
-    { slug: 'seo', ar: 'SEO والمحتوى والتحويل', en: 'SEO, content, and conversion' },
-    { slug: 'ai-products', ar: 'الذكاء الاصطناعي والأتمتة', en: 'AI products and automation' },
-    { slug: 'maintenance', ar: 'الصيانة والأداء والأمان', en: 'Maintenance, performance, and security' },
-  ];
   const title = isArabic
-    ? 'خدمات البرمجة وتصميم المواقع للشركات في الخليج | نُطق'
-    : 'Web, Software & AI Services for Gulf Companies | Notaq';
+    ? 'خدمات تصميم المواقع والمتاجر وبرمجة الأنظمة | نُطق'
+    : 'Website Design, E-commerce & Custom Software | Notaq';
   const description = isArabic
-    ? 'خدمات نُطق للشركات في الخليج: تصميم المواقع والمتاجر، تطوير المنصات والأنظمة، UI/UX، SEO والمحتوى، الذكاء الاصطناعي والأتمتة، الصيانة والأداء.'
-    : 'Explore Notaq services for Gulf companies: websites, e-commerce, platforms, internal systems, UI/UX, SEO, content, AI automation, maintenance, and performance.';
+    ? 'قارن بين تصميم موقع لشركتك وإنشاء متجر إلكتروني وتطوير نظام مخصص. تعرّف على مراحل التنفيذ وما تستلمه من فريق نُطق في مصر والخليج.'
+    : 'Explore Notaq services for businesses in Egypt and the Gulf: websites, e-commerce, platforms, internal systems, UI/UX, SEO, content, AI automation, maintenance, and performance.';
 
   return {
     title,
@@ -355,7 +356,7 @@ const createTestimonialsSeo = (lang: Language): PageSeoInput => {
 const createContactSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic
-    ? 'تواصل مع نُطق ورتّب احتياج شركتك الرقمي'
+    ? 'تواصل مع نُطق لمناقشة موقعك أو نظام شركتك'
     : 'Contact Notaq and organize your company’s digital need';
   const description = isArabic
     ? 'تواصل مع نُطق لبدء موقع شركة، صفحة خدمة، أو تجربة رقمية تستهدف مصر والخليج، واحصل على خطوة أولى واضحة وسريعة.'
@@ -492,9 +493,15 @@ const findDetailPageByPath = (path: string) => {
   return detailCollections.find((page) => `${page.parentPath}/${page.slug}` === normalizedPath);
 };
 
+const serviceSearchTitles = new Map(serviceDestinations.map(({ slug, ar, en }) => [slug, { ar, en }]));
+serviceSearchTitles.set('seo', { ar: 'تحسين ظهور المواقع في محركات البحث', en: 'Search engine optimization' });
+serviceSearchTitles.set('consultation', { ar: 'استشارة برمجية لتخطيط مشروعك', en: 'Software project consultation' });
+
 const createDetailSeo = (page: DetailPageContent, lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
-  const title = isArabic ? page.title.ar : page.title.en;
+  const isService = page.parentPath === '/services';
+  const topic = isService ? serviceSearchTitles.get(page.slug)?.[lang] : undefined;
+  const title = topic ? `${topic} | ${isArabic ? 'نُطق' : 'Notaq'}` : page.title[lang];
   const description = isArabic ? page.summary.ar : page.summary.en;
   const path = `${page.parentPath}/${page.slug}`;
 
@@ -503,6 +510,13 @@ const createDetailSeo = (page: DetailPageContent, lang: Language): PageSeoInput 
     description,
     path,
     lang,
+    ...(path === '/services/catalog-websites' && {
+      image: '/images/industrial-catalog.webp',
+      imageType: 'image/webp',
+      imageWidth: 1200,
+      imageHeight: 800,
+      imageAlt: isArabic ? 'كتالوج قطع صناعية على جهاز لوحي' : 'Industrial parts catalog on a tablet',
+    }),
     keywords: [
       isArabic ? page.eyebrow.ar : page.eyebrow.en,
       isArabic ? page.parentLabel.ar : page.parentLabel.en,
@@ -510,6 +524,16 @@ const createDetailSeo = (page: DetailPageContent, lang: Language): PageSeoInput 
     ],
     structuredData: [
       createWebPageSchema(path, lang, title, description, 'WebPage'),
+      ...(isService ? [{
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': `${getLocalizedAbsoluteUrl(path, lang)}#service`,
+        name: topic ?? page.title[lang],
+        description,
+        serviceType: page.eyebrow[lang],
+        url: getLocalizedAbsoluteUrl(path, lang),
+        provider: { '@type': 'Organization', '@id': `${SITE_URL}#organization`, name: isArabic ? 'نُطق' : 'Notaq', url: SITE_URL },
+      }] : []),
       buildBreadcrumbSchema(
         [
           { name: isArabic ? 'الرئيسية' : 'Home', path: '/' },
