@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# notaq-agency-web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A reviewed source snapshot of an existing website project.
 
-Currently, two official plugins are available:
+## Applications
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### `.`
 
-## React Compiler
+Package: `my-app`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Available scripts: `dev`, `optimize:images`, `import:route-media`, `build`, `lint`, `audit:media`, `audit:route-media`, `audit:integrity`, `audit:copy`, `audit:audience`, `audit:seo`, `audit:links`, `audit:mobile`, `preview`.
 
-## Expanding the ESLint configuration
+Run package commands from this directory. Review package scripts before installing dependencies.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Use the package manager matching the committed lockfile. Configure your own service credentials before connecting any backend. Build and preview locally before deployment.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Configuration and privacy
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Local environment files, authentication sessions, signing keys, private exports, staff CVs, caches, and Git history are not included. Embedded service tokens found during review were replaced with `CONFIGURE_*` placeholders. Public branding and intentional public contact details are retained.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Set up your own backend project and keys. Do not reuse identifiers from an example as proof of access. Review database policies before running migrations. Do not run seed, reset, deployment, or payment scripts against a production service.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+See `PUBLICATION-NOTES.md` for omitted files and validation status.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## License and assets
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Existing license notices are retained where supplied. No new license is granted for source or third-party assets without established provenance. Public repository visibility alone does not grant reuse rights. Brand names, photographs, map data, fonts, and media may have separate terms.
