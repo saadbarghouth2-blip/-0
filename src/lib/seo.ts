@@ -451,7 +451,7 @@ export const buildPersonSchema = (lang: Language): JsonLdObject => ({
   worksFor: {
     '@id': `${SITE_URL}#organization`,
   },
-  sameAs: [...ORGANIZATION_INFO.sameAs],
+  sameAs: [...ORGANIZATION_INFO.founderProfiles],
   knowsAbout: [
     'Web design',
     'Web development',

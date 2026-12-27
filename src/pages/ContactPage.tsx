@@ -20,6 +20,7 @@ import {
   Zap,
 } from 'lucide-react';
 
+import SocialProfiles from '../components/SocialProfiles';
 import SectionTitle from '../components/SectionTitle';
 import PageHero from '../components/PageHero';
 import PageImageShowcaseSection from '../components/PageImageShowcase';
@@ -739,6 +740,10 @@ const ContactPage = () => {
                     </div>
                   </motion.a>
                 ))}
+              </div>
+
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <SocialProfiles placement="contact" />
               </div>
             </div>
 

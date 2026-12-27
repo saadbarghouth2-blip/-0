@@ -1,3 +1,4 @@
+import SocialProfiles from '../components/SocialProfiles';
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { 
@@ -5,9 +6,6 @@ import {
   Phone, 
   MapPin, 
   Send, 
-  Linkedin, 
-  Github, 
-  Twitter,
   CheckCircle,
   Loader2
 } from 'lucide-react';
@@ -51,12 +49,6 @@ const Contact = () => {
       value: 'الجيزة، مصر',
       href: '#',
     },
-  ];
-
-  const socialLinks = [
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
   ];
 
   return (
@@ -121,27 +113,7 @@ const Contact = () => {
               ))}
             </div>
 
-            {/* Social Links */}
-            <div>
-              <p className="text-sm text-muted-foreground mb-4">تابعنا على</p>
-              <div className="flex gap-3">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                    className="p-3 rounded-xl bg-secondary/30 hover:bg-teal-500/20 transition-colors group"
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-teal-400 transition-colors" />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
+            <SocialProfiles placement="contact" />
 
             {/* Working Hours */}
             <div className="p-6 rounded-2xl bg-gradient-to-br from-teal-500/10 to-purple-500/10 border border-teal-500/20">

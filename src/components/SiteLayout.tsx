@@ -3,14 +3,10 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import {
   ArrowUpLeft,
   ChevronDown,
-  Facebook,
-  Github,
-  Linkedin,
   Mail,
   Menu,
   Phone,
   X,
-  Youtube,
 } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
@@ -20,15 +16,9 @@ import { serviceFamilies, serviceLibrary } from '../data/serviceLibrary';
 import { preloadPath } from '../lib/pageLoaders';
 import { trackEvent } from '../lib/analytics';
 import { clientFacingText, localizedText } from '../lib/repairText';
+import SocialProfiles from './SocialProfiles';
 import BrandLogo from './BrandLogo';
 import PageEnrichment from './PageEnrichment';
-
-const socialIcons = {
-  facebook: Facebook,
-  github: Github,
-  linkedin: Linkedin,
-  youtube: Youtube,
-};
 
 const joinClasses = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(' ');
@@ -254,7 +244,6 @@ const SiteLayout = () => {
       : 'Get a website, service page, or digital experience that helps your company show up clearly and build trust faster with the right visitors.',
   );
   const footerQuickLinksLabel = lang === 'ar' ? 'روابط سريعة' : 'Quick links';
-  const footerSocialLabel = lang === 'ar' ? 'تابع نُطق' : 'Follow Notaq';
   const footerCopyright =
     lang === 'ar'
       ? `© ${new Date().getFullYear()} نُطق | Notaq. جميع الحقوق محفوظة.`
@@ -1256,28 +1245,7 @@ const SiteLayout = () => {
                 </div>
               </div>
 
-              <div className="text-center lg:text-start">
-                <p className="text-sm font-bold text-white">
-                  {footerSocialLabel}
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start">
-                  {portfolioProfile.socials.map((social) => {
-                    const Icon = socialIcons[social.icon as keyof typeof socialIcons];
-                    return (
-                      <a
-                        key={social.label}
-                        className="rounded-full border border-white/20 bg-white/[0.06] p-2.5 text-slate-100 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300 hover:bg-cyan-500/15 hover:text-white"
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Icon className="h-4.5 w-4.5" />
-                      </a>
-                    );
-                  })}
-                </div>
-
-              </div>
+              <SocialProfiles placement="footer" />
             </div>
 
             <div className="mt-8 flex flex-col gap-3 border-t border-white/8 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">

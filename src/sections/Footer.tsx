@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Heart, ArrowUp, Linkedin, Github, Twitter } from 'lucide-react';
+import SocialProfiles from '../components/SocialProfiles';
+import { Heart, ArrowUp } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 
 const Footer = () => {
@@ -27,12 +27,6 @@ const Footer = () => {
       { label: 'شروط الاستخدام', href: '#' },
     ],
   };
-
-  const socialLinks = [
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-  ];
 
   return (
     <footer className="relative pt-20 pb-8 overflow-hidden">
@@ -62,23 +56,7 @@ const Footer = () => {
               تجذب العملاء وتُبرز علامتك التجارية.
             </p>
             
-            {/* Social Links */}
-            <div className="flex gap-3">
-              {socialLinks.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="p-3 rounded-xl bg-secondary/30 hover:bg-teal-500/20 transition-colors group"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-teal-400 transition-colors" />
-                </motion.a>
-              ))}
-            </div>
+            <SocialProfiles placement="footer" />
           </div>
 
           {/* Services Links */}

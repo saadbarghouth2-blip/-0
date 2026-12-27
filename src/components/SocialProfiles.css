@@ -1,0 +1,84 @@
+.notaq-social {
+  container-type: inline-size;
+  min-width: 0;
+  --social-ink: #61e4d4;
+}
+
+html[data-theme='light'] .notaq-social {
+  --social-ink: #006d65;
+}
+
+.notaq-social-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.notaq-social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem;
+  background: hsl(var(--card) / 0.78);
+  color: hsl(var(--foreground));
+  font: 600 0.875rem/1.4 'Segoe UI', sans-serif;
+  border: 1px solid hsl(var(--primary) / 0.24);
+  border-radius: 0.85rem;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.notaq-social-mark svg {
+  color: var(--social-ink);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.notaq-social-arrow {
+  display: none;
+  margin-inline-start: auto;
+  width: 1rem;
+  height: 1rem;
+  color: var(--social-ink);
+}
+
+.notaq-social:dir(rtl) .notaq-social-arrow {
+  transform: scaleX(-1);
+}
+
+.notaq-social-links a:is(:hover, :focus-visible) {
+  border-color: var(--social-ink);
+  background-color: hsl(var(--primary) / 0.12);
+}
+
+.notaq-social-links a:focus-visible {
+  outline: 2px solid var(--social-ink);
+  outline-offset: 2px;
+}
+
+/* Fit the available column, whether in a narrow footer or a wider contact panel. */
+@container (width < 15rem) {
+  .notaq-social-links a {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-inline: 0.125rem;
+  }
+}
+
+@container (width >= 21rem) and (width < 32rem), (width >= 41rem) {
+  .notaq-social-links a {
+    padding-inline: 0.875rem;
+  }
+
+  .notaq-social-arrow {
+    display: block;
+  }
+}
+
+@container (width >= 32rem) {
+  .notaq-social-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -48,6 +48,13 @@ export const DEFAULT_SEO_IMAGE_ALT = BRAND_OG_IMAGE_ALT;
 export const DEFAULT_BRAND_IMAGE = BRAND_LOGO_SRC;
 export const DEFAULT_BRAND_IMAGE_ALT = BRAND_LOGO_ALT;
 
+export const SOCIAL_PROFILES = [
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/notaq.site/' },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/notaq.site/' },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/notaq-site/' },
+  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@notaq.site' },
+] as const;
+
 export const ORGANIZATION_INFO = {
   founder: 'Saad Elsayed Barghouth',
   email: 'info@xn--2gbwk.site',
@@ -55,7 +62,8 @@ export const ORGANIZATION_INFO = {
   telephoneHref: DEFAULT_TELEPHONE_HREF,
   city: 'Cairo',
   country: 'EG',
-  sameAs: [
+  sameAs: SOCIAL_PROFILES.map(({ href }) => href),
+  founderProfiles: [
     'https://www.linkedin.com/in/saadbarghouth/',
     'https://github.com/saadbarghouth2-blip',
     'https://www.facebook.com/people/Saad-Elsayed-Barghouth/',
