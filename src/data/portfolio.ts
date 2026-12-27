@@ -119,7 +119,6 @@ const localProjectImageSlugs = new Set([
   'teba-store',
   'nemora',
   'grand-egyptian-museum-new',
-  'geoinformatics',
   'elite-catering',
   'qasr-tayiba',
   'reeq-store',
@@ -608,32 +607,6 @@ const projectEntries: PortfolioProject[] = [
     focus: ['Institutional feel', 'Immersive imagery', 'Cultural framing'],
     deliverables: ['واجهة تعريفية', 'أقسام سرد بصري', 'عرض صور ومعروضات', 'تجربة مناسبة للموبايل'],
     experience: ['بداية قوية بالصور', 'عرض معماري ومحتوى ثقافي', 'تقسيمات طويلة مريحة', 'شعور رسمي ومعاصر'],
-    featured: true,
-  }),
-  buildProject({
-    slug: 'geoinformatics',
-    title: 'جيو إنفورماتكس',
-    englishTitle: 'GeoInformatics',
-    category: 'GIS',
-    excerpt:
-      'واجهة شركة تعمل في نظم المعلومات الجغرافية والاستشعار عن بعد، مع تركيز واضح على الخبرة والخدمات التقنية.',
-    summary:
-      'المشروع يترجم هوية شركة GIS إلى حضور ويب واضح ومقنع، بحيث يفهم الزائر سريعًا نوع الخدمات، مستوى التخصص، وطبيعة القيمة المقدمة.',
-    challenge:
-      'المحتوى التقني في هذا المجال قد يبدو ثقيلًا إذا لم يُقدّم بصريًا بشكل منظم، لذلك كان التحدي هو تسهيل لغة الخدمة بدون تبسيط مخل.',
-    approach:
-      'تم بناء الصفحة على أقسام متدرجة: تعريف سريع، خدمات رئيسية، أمثلة استخدام، وعناصر توضح الثقة والقدرة التنفيذية في مشاريع المعلومات المكانية.',
-    outcome:
-      'خرج المشروع بشكل يناسب شركة متخصصة تريد أن تظهر بوضوح وخبرة، مع قدرة على استخدام الموقع كواجهة تعريف ومبيعات وخطوة أولى في التفاوض.',
-    audience: 'شركات، جهات تنفيذية، ومهتمون بخدمات GIS',
-    projectType: 'موقع شركة تقنية متخصصة',
-    role: 'بناء الرسالة البصرية وتغليف الخدمات في واجهة مقنعة',
-    liveUrl: 'https://www.geoinformatics-for-information-systems.com/',
-    accent: 'from-[#0077b6]/28 via-[#caf0f8]/10 to-[#023047]/15',
-    techStack: ['Service architecture', 'Corporate web UI', 'GIS-oriented content', 'Showcase structure'],
-    focus: ['Technical clarity', 'Service packaging', 'Professional trust'],
-    deliverables: ['عرض خدمات الشركة', 'أقسام خبرة وتخصص', 'صفحة رئيسية متدرجة', 'واجهة قابلة للتطوير'],
-    experience: ['لغة بصرية تقنية', 'تنظيم للخدمات', 'فواصل واضحة بين المسارات', 'عرض احترافي للخبرة'],
     featured: true,
   }),
   buildProject({
@@ -1444,7 +1417,6 @@ const projectNameOverrides: Record<string, Pick<PortfolioProject, 'title' | 'eng
   'teba-store': { title: 'قاعة طيبة للاحتفالات والمناسبات', englishTitle: 'Tayiba Royal Hall' },
   nemora: { title: 'نيمورا للملابس المطبوعة', englishTitle: 'Nemora Printed Apparel' },
   'grand-egyptian-museum-new': { title: 'المتحف المصري الكبير', englishTitle: 'Grand Egyptian Museum Experience' },
-  geoinformatics: { title: 'جيو إنفورماتكس GIS', englishTitle: 'GeoInformatics GIS' },
   'elite-catering': { title: 'إيليت كاترينج للحفلات', englishTitle: 'Elite Catering Events' },
   'qasr-tayiba': { title: 'قصر طيبة للمناسبات', englishTitle: 'Qasr Tayiba Events' },
   'reeq-store': { title: 'متجر ريق للمياه', englishTitle: 'Reeq Water Store' },
@@ -1525,10 +1497,7 @@ export const projectFamilyLeads = Object.values(projectsByFamily).map((group) =>
 
 export const standaloneProjects = publishedProjects.filter((project) => !project.familyKey);
 
-// Keep existing detail URLs available independently of public showcase listings.
-export const visibleProjects = publishedProjects.filter(
-  (project) => project.slug !== 'geoinformatics' && (!project.familyKey || project.isPrimaryVariant),
-);
+export const visibleProjects = publishedProjects.filter((project) => !project.familyKey || project.isPrimaryVariant);
 
 export const latestShowcaseProjects = visibleProjects.filter((project) => project.showcaseGroup === 'latest');
 

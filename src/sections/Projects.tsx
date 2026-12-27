@@ -81,25 +81,6 @@ const Projects = () => {
       color: 'from-emerald-500 to-teal-600',
     },
     {
-      id: '4',
-      title: 'GeoInformatics',
-      titleEn: 'GeoInformatics',
-      category: 'gis',
-      description: 'موقع شركة نظم المعلومات الجغرافية الاحترافية',
-      fullDescription: 'موقع شركة متخصصة في نظم المعلومات الجغرافية والاستشعار عن بعد. يعرض الخدمات المتنوعة مثل Enterprise GIS، Remote Sensing، Drone Mapping، و3D Digital Twins مع واجهة احترافية وتفاعلية.',
-      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80',
-      technologies: ['React', 'Three.js', 'ArcGIS', 'Tailwind CSS'],
-      link: 'https://www.geoinformatics-for-information-systems.com/',
-      features: [
-        'تصميم احترافي متعدد الأقسام',
-        'عرض خدمات GIS متنوعة',
-        'نماذج ثلاثية الأبعاد',
-        'شهادات عملاء',
-        'نظام FAQ متكامل',
-      ],
-      color: 'from-blue-500 to-cyan-600',
-    },
-    {
       id: '5',
       title: 'النخبة للحفلات',
       titleEn: 'Elite Catering',
@@ -200,7 +181,6 @@ const Projects = () => {
     { id: 'all', label: 'الكل', labelEn: 'All' },
     { id: 'ecommerce', label: 'تجارة', labelEn: 'E-commerce' },
     { id: 'education', label: 'تعليم', labelEn: 'Education' },
-    { id: 'gis', label: 'GIS', labelEn: 'GIS' },
     { id: 'service', label: 'خدمات', labelEn: 'Services' },
     { id: 'ai', label: 'ذكاء اصطناعي', labelEn: 'AI' },
   ];

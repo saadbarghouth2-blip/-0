@@ -665,10 +665,10 @@ export const enrichmentMediaAssets: EnrichmentMediaAsset[] = [
   {
     id: 'detail-standards-stack',
     type: 'image',
-    src: '/images/projects/geoinformatics.webp',
-    sourceUrl: '/images/projects/geoinformatics.webp',
+    src: '/images/projects/riq-portal.webp',
+    sourceUrl: '/images/projects/riq-portal.webp',
     licenseName: 'Notaq internal asset',
-    licenseUrl: '/images/projects/geoinformatics.webp',
+    licenseUrl: '/images/projects/riq-portal.webp',
     usedForRoutes: ['/about/tools-and-standards', '/about/technical-standards'],
     alt: {
       ar: 'واجهة تقنية منظمة تعبر عن المعايير والأدوات وأنظمة القياس',

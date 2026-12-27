@@ -58,11 +58,7 @@ const visualServiceGroups = [
     titleEn: 'Company websites and service pages',
     descriptionAr: 'مواقع واضحة وسريعة تعرّف بالشركة وخدماتها وتحوّل الزيارة إلى خطوة تواصل مفهومة.',
     descriptionEn: 'Clear, fast websites that present the company and turn visits into meaningful enquiries.',
-    image: {
-      ...localImages.geoinformatics,
-      altAr: 'واجهة موقع شركة متكاملة تعرض الهوية والتنقل والخدمات ودعوات التواصل',
-      altEn: 'Polished company website showing brand, navigation, services, and contact actions',
-    },
+    image: localImages.globalConsultingFirm,
   },
   {
     slug: 'ecommerce',

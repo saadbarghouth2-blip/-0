@@ -318,14 +318,6 @@ export const localImages = {
     usage: 'project',
     priority: 1,
   },
-  geoinformatics: {
-    id: 'geoinformatics',
-    src: projectImage('geoinformatics.webp'),
-    altAr: 'واجهة مشروع Geoinformatics',
-    altEn: 'Geoinformatics project interface',
-    usage: 'project',
-    priority: 1,
-  },
   globalConsultingFirm: {
     id: 'global-consulting-firm',
     src: projectImage('global-consulting-firm.webp'),
