@@ -1525,7 +1525,10 @@ export const projectFamilyLeads = Object.values(projectsByFamily).map((group) =>
 
 export const standaloneProjects = publishedProjects.filter((project) => !project.familyKey);
 
-export const visibleProjects = publishedProjects.filter((project) => !project.familyKey || project.isPrimaryVariant);
+// Keep existing detail URLs available independently of public showcase listings.
+export const visibleProjects = publishedProjects.filter(
+  (project) => project.slug !== 'geoinformatics' && (!project.familyKey || project.isPrimaryVariant),
+);
 
 export const latestShowcaseProjects = visibleProjects.filter((project) => project.showcaseGroup === 'latest');
 
