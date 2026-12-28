@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -86,7 +87,22 @@ const replaceDocumentLanguage = (template, lang) =>
 
 const formatDate = (value) => new Date(value).toISOString().slice(0, 10);
 
-const renderSitemap = (siteUrl, routes) => {
+// Use the rendered content so galleries and translated pages stay in sync.
+const pageImages = (siteUrl, app) => {
+  const images = new Set();
+  for (const [tag] of app.matchAll(/<img\s[^>]*>/gi)) {
+    const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
+    if (!src || !/\salt="[^"]+"/.test(tag) || /logo|favicon/i.test(src)) continue;
+    const url = new URL(src.replaceAll('&amp;', '&'), siteUrl);
+    if (url.origin !== new URL(siteUrl).origin || !/\.(webp|png|jpe?g|avif)$/i.test(url.pathname)) continue;
+    if (existsSync(path.join(distDir, decodeURIComponent(url.pathname)))) images.add(url.href);
+  }
+  return [...images].map(url =>
+    `    <image:image><image:loc>${url.replaceAll('&', '&amp;')}</image:loc></image:image>`
+  ).join('\n');
+};
+
+const renderSitemap = (siteUrl, routes, images) => {
   const entries = routes
     .map((route) => {
       const loc = toAbsoluteUrl(siteUrl, route.path);
@@ -102,6 +118,7 @@ const renderSitemap = (siteUrl, routes) => {
     ${lastModified ? `<lastmod>${lastModified}</lastmod>` : ''}
     <changefreq>${route.changeFrequency}</changefreq>
     <priority>${route.priority.toFixed(1)}</priority>
+${images.get(route.path)}
   </url>`;
     })
     .join('\n');
@@ -110,6 +127,7 @@ const renderSitemap = (siteUrl, routes) => {
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
 ${entries}
 </urlset>
@@ -127,8 +145,10 @@ const main = async () => {
   const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
   const { SITE_URL, prerenderRoutes, render, renderSeoBlock } = await import(serverEntryUrl);
 
+  const images = new Map();
   for (const route of prerenderRoutes) {
     const { app, seo } = await render(route.path, route.lang);
+    images.set(route.path, pageImages(SITE_URL, app));
     const html = injectRenderedApp(
       replaceDocumentLanguage(replaceSeoBlock(template, renderSeoBlock(seo)), route.lang),
       app,
@@ -146,7 +166,7 @@ const main = async () => {
   );
 
   await writeFile(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
-  await writeFile(path.join(distDir, 'sitemap.xml'), renderSitemap(SITE_URL, prerenderRoutes), 'utf8');
+  await writeFile(path.join(distDir, 'sitemap.xml'), renderSitemap(SITE_URL, prerenderRoutes, images), 'utf8');
   await writeFile(path.join(distDir, 'robots.txt'), renderRobots(SITE_URL), 'utf8');
   await rm(path.join(distDir, 'server'), { recursive: true, force: true });
 };

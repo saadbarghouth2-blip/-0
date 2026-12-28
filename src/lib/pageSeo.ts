@@ -44,6 +44,16 @@ export interface PrerenderRoute {
 
 const stripSearchAndHash = (path: string) => path.split('#')[0]?.split('?')[0] ?? path;
 
+const pagePhotos: Record<string, string[]> = {
+  '/': ['/images/notaq-storefront.webp', '/images/notaq-wireframe.webp', '/images/about-team.webp'],
+  '/about': ['/media/enrichment/about-hero-team-pexels.jpg', '/New%20Images/WebP/02-reception.webp'],
+  '/services': ['/media/enrichment/services-hero-product-pexels.jpg', '/images/service-structure.webp'],
+  '/projects': visibleProjects.slice(0, 6).map(project => project.coverImage),
+  '/blog': ['/media/enrichment/blog-hero-writing-pexels.jpg', '/media/enrichment/blog-story-research-pexels.jpg'],
+  '/contact': ['/New%20Images/WebP/19-contact.webp', '/media/enrichment/contact-story-brief-pexels.jpg'],
+  '/testimonials': ['/media/enrichment/testimonials-hero-client-pexels.jpg', '/media/enrichment/testimonials-story-handshake-pexels.jpg'],
+};
+
 const createWebPageSchema = (
   path: string,
   lang: Language,
@@ -53,6 +63,10 @@ const createWebPageSchema = (
 ) => ({
   '@context': 'https://schema.org',
   '@type': pageType,
+  ...(pagePhotos[path]?.length ? {
+    primaryImageOfPage: { '@type': 'ImageObject', url: toAbsoluteUrl(pagePhotos[path][0]) },
+    image: pagePhotos[path].map(toAbsoluteUrl),
+  } : {}),
   name,
   description,
   url: getLocalizedAbsoluteUrl(path, lang),
@@ -99,8 +113,8 @@ const createHomeSeo = (lang: Language): PageSeoInput => {
     ? 'نُطق | شركة برمجة وتصميم مواقع في مصر والخليج'
     : 'Notaq | Web Design & Software Company in Egypt & Gulf';
   const description = isArabic
-    ? 'نُطق — نطلق طريقًا قويًا لشركتك. نصمم مواقع ومتاجر إلكترونية ونبرمج تطبيقات ويب وأنظمة لإدارة الطلبات والمبيعات في مصر والخليج. جرّب أعمالنا وناقش مشروعك.'
-    : 'Notaq builds websites, online stores, software platforms and AI solutions for Egypt, Saudi Arabia, the UAE and the Gulf. Explore our work and discuss your project.';
+    ? 'نُطق — نطلق طريقًا قويًا لشركتك في مصر والخليج. نصمم مواقع للشركات ومتاجر إلكترونية ونطوّر منصات تعليمية وأنظمة لإدارة الطلبات والمبيعات. جرّب نماذج من أعمالنا وتواصل معنا لمناقشة مشروعك.'
+    : 'Notaq builds company websites, online stores, learning platforms and order management systems for Egypt and the Gulf. Try live projects and talk to our team about your goals.';
 
   return {
     title,
@@ -172,8 +186,8 @@ const createAboutSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic ? 'عن نُطق | فريق البرمجة وتصميم المواقع' : 'About Notaq Agency';
   const description = isArabic
-    ? 'تعرّف على فريق نُطق للبرمجة وتصميم المواقع وكيف نتعاون مع الشركات في مصر والخليج عن بُعد من تخطيط المشروع وتصميم الواجهات إلى الإطلاق والمتابعة.'
-    : 'Meet Notaq, a remote software and web design team working with businesses in Egypt and the Gulf from initial planning through launch and support.';
+    ? 'تعرّف على نُطق وفريق تصميم المواقع والبرمجة الذي يعمل عن بُعد مع الشركات في مصر والخليج. اكتشف كيف نحدّد نطاق مشروعك ونراجع التصميم معك ونختبر تجربة الموبايل قبل الإطلاق والمتابعة.'
+    : 'Meet the remote Notaq team serving Egypt and the Gulf. See how we plan the scope of your website, review interface designs with you, test on mobile and support your launch.';
 
   return {
     title,
@@ -204,8 +218,8 @@ const createServicesSeo = (lang: Language): PageSeoInput => {
     ? 'خدمات تصميم المواقع والمتاجر وبرمجة الأنظمة | نُطق'
     : 'Website Design, E-commerce & Custom Software | Notaq';
   const description = isArabic
-    ? 'قارن بين تصميم موقع لشركتك وإنشاء متجر إلكتروني وتطوير نظام مخصص. تعرّف على مراحل التنفيذ وما تستلمه من فريق نُطق في مصر والخليج.'
-    : 'Explore Notaq services for businesses in Egypt and the Gulf: websites, e-commerce, platforms, internal systems, UI/UX, SEO, content, AI automation, maintenance, and performance.';
+    ? 'قارن خدمات نُطق لتصميم مواقع الشركات وبرمجة المتاجر والمنصات ولوحات التحكم في مصر والخليج. اكتشف مراحل التنفيذ وما تستلمه وكيف نربط موقعك بأدوات البيع ونحسّن ظهوره في البحث.'
+    : 'Compare Notaq services for company websites, online stores, dashboards and custom platforms in Egypt and the Gulf. Explore design, SEO, automation, delivery and ongoing support.';
 
   return {
     title,
@@ -243,8 +257,8 @@ const createProjectsSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic ? 'سابقة أعمال شركة نُطق | مشاريع مواقع وتطبيقات حية' : 'Notaq Portfolio | Live Websites and Digital Products';
   const description = isArabic
-    ? 'نماذج منشورة من أعمال شركة نُطق في تصميم المواقع، المتاجر الإلكترونية، الخرائط، الأنظمة التعليمية، ولوحات التحكم، مع إمكانية فتح المشاريع الحية مباشرة.'
-    : 'Explore public Notaq portfolio samples across websites, e-commerce stores, maps, learning systems, and dashboards with direct access to live projects.';
+    ? 'تصفّح سابقة أعمال نُطق وجرّب مشاريع حية من متاجر إلكترونية ومواقع قاعات مناسبات ومنصات تعليمية وخرائط تفاعلية ولوحات تحكم. ابحث باسم المشروع أو المجال وافتح الموقع لتجربة الواجهة بنفسك.'
+    : 'Explore live Notaq projects, from online stores and event venues to learning platforms, interactive maps and dashboards. Search by name or industry and try the interfaces yourself.';
 
   return {
     title,
@@ -281,8 +295,8 @@ const createBlogSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic ? 'مدونة نُطق | مقالات تصميم المواقع وSEO' : 'Notaq Blog on Web Design and SEO';
   const description = isArabic
-    ? 'مدونة نُطق تقدّم مقالات عملية عن تصميم المواقع، تجربة المستخدم، التجارة الإلكترونية، وتحسين الظهور في محركات البحث.'
-    : 'The Notaq blog publishes practical articles on web design, user experience, e-commerce, and search visibility.';
+    ? 'اقرأ في مدونة نُطق أدلة عملية لأصحاب الشركات عن تخطيط الموقع وتصميم تجربة الموبايل وتحسين الظهور في جوجل. اكتشف كيف ترتّب صفحات الخدمات وتسهّل رحلة الشراء في متجرك الإلكتروني.'
+    : 'Read practical Notaq guides on planning a business website, improving mobile usability and search visibility, structuring service pages and simplifying online shopping.';
 
   return {
     title,
@@ -327,8 +341,8 @@ const createTestimonialsSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic ? 'آراء العملاء | نُطق' : 'Client Testimonials and Results';
   const description = isArabic
-    ? 'اقرأ آراء العملاء عن العمل مع نُطق وكيف ساعدت المواقع والواجهات الجديدة على رفع الثقة وتحسين عرض الخدمات.'
-    : 'Read how clients describe their work with Notaq and how the new websites and interfaces improved trust and presentation.';
+    ? 'اقرأ تجارب عملاء نُطق في تصميم المواقع وتطوير الواجهات. تعرّف على التحديات قبل التنفيذ وكيف تغيّر عرض الخدمات وسهولة التصفح والتواصل بعد إطلاق الموقع، واستكشف قصص العملاء بالتفصيل.'
+    : 'Read Notaq client stories about website redesign and interface development. Explore the challenges behind each project and how navigation, service pages and contact options changed.';
 
   return {
     title,
@@ -357,8 +371,8 @@ const createContactSeo = (lang: Language): PageSeoInput => {
     ? 'تواصل مع نُطق لمناقشة موقعك أو نظام شركتك'
     : 'Contact Notaq about your website or software project';
   const description = isArabic
-    ? 'تواصل مع فريق نُطق عبر الهاتف أو واتساب أو أرسل تفاصيل مشروعك أونلاين. نناقش احتياجات موقعك أو متجرك أو نظام شركتك عن بُعد في مصر والخليج.'
-    : 'Contact Notaq to start a company website, service page, or digital experience for Egypt and Gulf audiences and get a clear next step.';
+    ? 'تواصل مع فريق نُطق لتصميم موقع شركتك أو إنشاء متجر إلكتروني أو تطوير نظام لإدارة أعمالك في مصر والخليج. أرسل فكرتك وأهم الخصائص المطلوبة عبر واتساب أو نموذج المشروع لنناقش نطاق العمل والخطوة التالية.'
+    : 'Talk to Notaq about a business website, online store or custom system in Egypt and the Gulf. Share your goals and key features by WhatsApp or project brief to discuss next steps.';
 
   return {
     title,

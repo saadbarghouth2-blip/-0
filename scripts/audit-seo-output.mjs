@@ -169,6 +169,21 @@ for (const siteFile of ['sitemap.xml', 'robots.txt']) {
   if (siteFile === 'sitemap.xml') {
     const locations = [...content.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     if (locations.length !== new Set(locations).size) failures.push('Duplicate sitemap URLs');
+    if (!content.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')) {
+      failures.push('Missing image sitemap namespace');
+    }
+    for (const [entry] of content.matchAll(/<url>[\s\S]*?<\/url>/g)) {
+      const page = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+      const photos = [...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(match => match[1]);
+      if (photos.length !== new Set(photos).size) failures.push(`${page}: duplicate sitemap image`);
+      for (const photo of photos) {
+        const url = new URL(photo);
+        if (url.origin !== `https://${expectedSiteHost}` ||
+            !existsSync(path.join(distDir, decodeURIComponent(url.pathname)))) {
+          failures.push(`${page}: unavailable image ${photo}`);
+        }
+      }
+    }
     if (!content.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"') ||
         !content.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
       failures.push('Incorrect sitemap or alternate language namespace');
