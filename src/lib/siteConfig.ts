@@ -39,9 +39,9 @@ export const SITE_SLOGAN_AR = 'نُطق — نطلق طريقًا قويًا';
 export const SITE_SLOGAN_EN = 'Notaq — Launching a stronger digital path';
 
 export const SITE_DESCRIPTION_AR =
-  'شركة نطق للبرمجة والتصميم الرقمي — نبني مواقع شركات ومتاجر إلكترونية وتطبيقات ومنصات في مصر والخليج. تصميم احترافي، سرعة عالية، وظهور قوي في محركات البحث.';
+  'نُطق شركة برمجة وتصميم مواقع تعمل عن بُعد مع الشركات في مصر والخليج. نطوّر مواقع الشركات والمتاجر الإلكترونية وتطبيقات الويب وأنظمة إدارة الطلبات والحجوزات.';
 export const SITE_DESCRIPTION_EN =
-  'Notaq — launching a stronger digital path through websites, e-commerce, software platforms, AI automation, UX, and SEO for businesses across Egypt and the Gulf.';
+  'Notaq is a remote software and web design company building websites, online stores, web apps and business systems for clients in Egypt and the Gulf.';
 
 export const DEFAULT_SEO_IMAGE = BRAND_OG_IMAGE_SRC;
 export const DEFAULT_SEO_IMAGE_ALT = BRAND_OG_IMAGE_ALT;
@@ -60,8 +60,6 @@ export const ORGANIZATION_INFO = {
   email: 'info@xn--2gbwk.site',
   phone: DEFAULT_TELEPHONE_HREF,
   telephoneHref: DEFAULT_TELEPHONE_HREF,
-  city: 'Cairo',
-  country: 'EG',
   sameAs: SOCIAL_PROFILES.map(({ href }) => href),
   founderProfiles: [
     'https://www.linkedin.com/in/saadbarghouth/',

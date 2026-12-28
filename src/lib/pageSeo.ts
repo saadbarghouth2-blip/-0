@@ -14,7 +14,6 @@ import {
 import { contactFaqs } from '../data/contactPageContent';
 import {
   findProjectBySlug,
-  portfolioProfile,
   publishedProjects,
   visibleProjects,
   type PortfolioProject,
@@ -25,7 +24,6 @@ import { SITE_URL } from './siteConfig';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
-  buildLocalBusinessSchema,
   buildOrganizationSchema,
   buildPersonSchema,
   buildWebsiteSchema,
@@ -154,7 +152,6 @@ const createHomeSeo = (lang: Language): PageSeoInput => {
         ],
     structuredData: [
       buildOrganizationSchema(lang),
-      buildLocalBusinessSchema(lang),
       buildWebsiteSchema(lang),
       buildPersonSchema(lang),
       createWebPageSchema('/', lang, title, description, 'WebPage'),
@@ -175,8 +172,8 @@ const createAboutSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic ? 'عن نُطق | فريق البرمجة وتصميم المواقع' : 'About Notaq Agency';
   const description = isArabic
-    ? 'تعرّف على نُطق، وكالة رقمية من القاهرة تبني مواقع الشركات وصفحات الخدمات والتجارب الرقمية التي تجمع بين الوضوح، الثقة، والأداء.'
-    : 'Meet Notaq, a Cairo-based digital agency focused on company websites, service pages, and digital experiences built for clarity and trust.';
+    ? 'تعرّف على فريق نُطق للبرمجة وتصميم المواقع وكيف نتعاون مع الشركات في مصر والخليج عن بُعد من تخطيط المشروع وتصميم الواجهات إلى الإطلاق والمتابعة.'
+    : 'Meet Notaq, a remote software and web design team working with businesses in Egypt and the Gulf from initial planning through launch and support.';
 
   return {
     title,
@@ -188,6 +185,7 @@ const createAboutSeo = (lang: Language): PageSeoInput => {
       : ['about Notaq', 'digital agency Cairo', 'website design team', 'service page studio'],
     structuredData: [
       createWebPageSchema('/about', lang, title, description, 'AboutPage'),
+      buildOrganizationSchema(lang),
       buildPersonSchema(lang),
       buildBreadcrumbSchema(
         [
@@ -357,9 +355,9 @@ const createContactSeo = (lang: Language): PageSeoInput => {
   const isArabic = lang === 'ar';
   const title = isArabic
     ? 'تواصل مع نُطق لمناقشة موقعك أو نظام شركتك'
-    : 'Contact Notaq and organize your company’s digital need';
+    : 'Contact Notaq about your website or software project';
   const description = isArabic
-    ? 'تواصل مع نُطق لبدء موقع شركة، صفحة خدمة، أو تجربة رقمية تستهدف مصر والخليج، واحصل على خطوة أولى واضحة وسريعة.'
+    ? 'تواصل مع فريق نُطق عبر الهاتف أو واتساب أو أرسل تفاصيل مشروعك أونلاين. نناقش احتياجات موقعك أو متجرك أو نظام شركتك عن بُعد في مصر والخليج.'
     : 'Contact Notaq to start a company website, service page, or digital experience for Egypt and Gulf audiences and get a clear next step.';
 
   return {
@@ -371,42 +369,17 @@ const createContactSeo = (lang: Language): PageSeoInput => {
       ? ['تواصل معنا', 'مناقشة مشروع', 'صفحة خدمة', 'موقع شركة', 'نُطق']
       : ['contact Notaq', 'project discussion', 'service page consultation', 'website consultation'],
     structuredData: [
-      createWebPageSchema('/contact', lang, title, description, 'ContactPage'),
-      buildPersonSchema(lang),
+      {
+        ...createWebPageSchema('/contact', lang, title, description, 'ContactPage'),
+        mainEntity: { '@id': `${SITE_URL}#organization` },
+      },
+      buildOrganizationSchema(lang),
       buildFaqSchema(
         contactFaqs.map((item) => ({
           question: isArabic ? item.qAr : item.qEn,
           answer: isArabic ? item.aAr : item.aEn,
         })),
       ),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ContactPage',
-        name: title,
-        description,
-        url: getLocalizedAbsoluteUrl('/contact', lang),
-        inLanguage: lang,
-        mainEntity: {
-          '@id': `${SITE_URL}#organization`,
-        },
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'sales',
-          email: portfolioProfile.email,
-          telephone: portfolioProfile.phone,
-          availableLanguage: ['Arabic', 'English'],
-          areaServed: [
-            'Egypt',
-            'Saudi Arabia',
-            'United Arab Emirates',
-            'Kuwait',
-            'Qatar',
-            'Bahrain',
-            'Oman',
-            'Middle East',
-          ],
-        },
-      },
       buildBreadcrumbSchema(
         [
           { name: isArabic ? 'الرئيسية' : 'Home', path: '/' },

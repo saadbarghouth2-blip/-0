@@ -82,6 +82,28 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const isNotFound = rel === '404.html';
 
+  if (/^(en\/)?(about\/|contact\/)?index\.html$/.test(rel)) {
+    const entities = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    const org = entities.find((item) => item['@type'] === 'Organization');
+    if (!org?.contactPoint?.telephone || !org.contactPoint.email || !org.sameAs?.length) {
+      failures.push(`${rel}: missing organization contact details or social profiles`);
+    }
+    if (org?.address || entities.some((item) => ['ProfessionalService', 'LocalBusiness'].includes(item['@type']))) {
+      failures.push(`${rel}: online business should not be shown as a physical location`);
+    }
+    const logo = org?.logo?.url && new URL(org.logo.url);
+    if (!logo || logo.hostname !== expectedSiteHost || !existsSync(path.join(distDir, logo.pathname))) {
+      failures.push(`${rel}: organization logo is missing from the published site`);
+    }
+    for (const offer of org?.hasOfferCatalog?.itemListElement ?? []) {
+      const service = new URL(offer.itemOffered.url);
+      if (!existsSync(path.join(distDir, service.pathname, 'index.html'))) {
+        failures.push(`${rel}: missing service page ${service.pathname}`);
+      }
+    }
+  }
+
   for (const pattern of requiredMeta) {
     if (!pattern.test(html)) {
       failures.push(`${rel}: missing required SEO pattern ${pattern}`);

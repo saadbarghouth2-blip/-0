@@ -369,8 +369,8 @@ const ContactPage = () => {
     },
     {
       icon: MapPin,
-      label: isArabic ? 'المنطقة' : 'Region',
-      value: isArabic ? 'القاهرة | نخدم مصر والخليج' : 'Cairo | Serving Egypt and the Gulf',
+      label: isArabic ? 'نطاق الخدمة' : 'Service area',
+      value: isArabic ? 'عن بُعد في مصر والخليج' : 'Online across Egypt and the Gulf',
       href: '#region',
       onClick: () => undefined,
     },

@@ -7,7 +7,6 @@ import {
 } from './localizedPath';
 import {
   DEFAULT_ROBOTS_POLICY,
-  DEFAULT_BRAND_IMAGE,
   DEFAULT_SEO_IMAGE,
   DEFAULT_SEO_IMAGE_ALT,
   ORGANIZATION_INFO,
@@ -168,6 +167,9 @@ export const buildPageSeoState = (input: PageSeoInput): PageSeoState => {
     title: repairMojibake(withTitleSuffix(input.title)),
     canonicalUrl: getLocalizedAbsoluteUrl(normalizedPath, lang),
     imageUrl: toAbsoluteUrl(input.image ?? DEFAULT_SEO_IMAGE),
+    imageType: input.imageType ?? (/\.webp$/i.test(input.image ?? '') ? 'image/webp' : /\.png$/i.test(input.image ?? '') ? 'image/png' : 'image/jpeg'),
+    imageWidth: input.imageWidth ?? (input.image ? undefined : 1024),
+    imageHeight: input.imageHeight ?? (input.image ? undefined : 1024),
     description: repairMojibake(input.description),
     imageAlt: repairMojibake(input.imageAlt ?? DEFAULT_SEO_IMAGE_ALT),
     locale: localeMap[lang],
@@ -222,8 +224,8 @@ export const renderSeoBlock = (input: PageSeoInput) => {
     renderMetaTag('property', 'og:type', state.type ?? 'website'),
     renderMetaTag('property', 'og:image', state.imageUrl),
     renderMetaTag('property', 'og:image:type', state.imageType ?? 'image/jpeg'),
-    renderMetaTag('property', 'og:image:width', String(state.imageWidth ?? 1200)),
-    renderMetaTag('property', 'og:image:height', String(state.imageHeight ?? 630)),
+    ...(state.imageWidth ? [renderMetaTag('property', 'og:image:width', String(state.imageWidth))] : []),
+    ...(state.imageHeight ? [renderMetaTag('property', 'og:image:height', String(state.imageHeight))] : []),
     renderMetaTag('property', 'og:image:alt', state.imageAlt),
     renderMetaTag('name', 'twitter:card', 'summary_large_image'),
     renderMetaTag('name', 'twitter:title', state.title),
@@ -272,7 +274,7 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
   '@type': 'Organization',
   '@id': `${SITE_URL}#organization`,
   name: SITE_NAME_AR,
-  alternateName: [SITE_ALTERNATE_NAME, 'نطق للبرمجة', 'نطق.site', 'xn--2gbwk.site'],
+  alternateName: [SITE_ALTERNATE_NAME, 'نطق', 'نطق للبرمجة'],
   url: SITE_URL,
   description: getSiteDescription(lang),
   slogan: lang === 'ar' ? SITE_SLOGAN_AR : SITE_SLOGAN_EN,
@@ -286,17 +288,17 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
     availableLanguage: ['Arabic', 'English'],
     url: getLocalizedAbsoluteUrl('/contact', lang),
   },
-  logo: toAbsoluteUrl(DEFAULT_BRAND_IMAGE),
+  logo: {
+    '@type': 'ImageObject',
+    url: toAbsoluteUrl('/images/notaq-logo-square.png'),
+    width: 512,
+    height: 512,
+  },
   image: toAbsoluteUrl(DEFAULT_SEO_IMAGE),
   founder: {
     '@type': 'Person',
+    '@id': `${SITE_URL}#founder`,
     name: ORGANIZATION_INFO.founder,
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: ORGANIZATION_INFO.city,
-    addressRegion: 'Cairo Governorate',
-    addressCountry: ORGANIZATION_INFO.country,
   },
   areaServed: [
     { '@type': 'Country', name: 'Egypt' },
@@ -327,48 +329,6 @@ export const buildOrganizationSchema = (lang: Language): JsonLdObject => ({
     'Business automation',
     'Website performance and maintenance',
   ],
-  sameAs: [...ORGANIZATION_INFO.sameAs],
-});
-
-export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${SITE_URL}#localbusiness`,
-  name: lang === 'ar' ? 'نُطق للبرمجة والتصميم الرقمي' : 'Notaq Digital Agency',
-  alternateName: lang === 'ar' ? ['نطق', 'شركة نطق', 'نطق للبرمجة'] : ['Notaq', 'Notaq Agency'],
-  description:
-    lang === 'ar'
-      ? 'شركة نطق للبرمجة والتصميم الرقمي في القاهرة — تصميم مواقع ومتاجر إلكترونية وتطوير تطبيقات وحلول برمجية للشركات في مصر والخليج.'
-      : 'Notaq digital agency in Cairo — web design, e-commerce, app development, and software solutions for businesses in Egypt and the Gulf.',
-  url: SITE_URL,
-  telephone: ORGANIZATION_INFO.phone,
-  email: ORGANIZATION_INFO.email,
-  image: toAbsoluteUrl(DEFAULT_SEO_IMAGE),
-  logo: toAbsoluteUrl(DEFAULT_BRAND_IMAGE),
-  priceRange: '$$',
-  currenciesAccepted: 'EGP, SAR, AED, USD',
-  paymentAccepted: 'Cash, Bank Transfer, Online Payment',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Cairo',
-    addressRegion: 'Cairo Governorate',
-    addressCountry: 'EG',
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Sunday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-  ],
-  serviceArea: [
-    { '@type': 'Country', name: 'Egypt' },
-    { '@type': 'Country', name: 'Saudi Arabia' },
-    { '@type': 'Country', name: 'United Arab Emirates' },
-    { '@type': 'Country', name: 'Kuwait' },
-    { '@type': 'Country', name: 'Qatar' },
-  ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: lang === 'ar' ? 'خدمات نُطق الرقمية' : 'Notaq Digital Services',
@@ -377,6 +337,7 @@ export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          url: getLocalizedAbsoluteUrl('/services/company-websites', lang),
           name: lang === 'ar' ? 'تصميم وتطوير المواقع' : 'Web Design & Development',
         },
       },
@@ -384,6 +345,7 @@ export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          url: getLocalizedAbsoluteUrl('/services/ecommerce', lang),
           name: lang === 'ar' ? 'المتاجر الإلكترونية' : 'E-commerce Solutions',
         },
       },
@@ -391,6 +353,7 @@ export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          url: getLocalizedAbsoluteUrl('/services/web-apps', lang),
           name: lang === 'ar' ? 'تطوير التطبيقات والمنصات' : 'App & Platform Development',
         },
       },
@@ -398,13 +361,11 @@ export const buildLocalBusinessSchema = (lang: Language): JsonLdObject => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          url: getLocalizedAbsoluteUrl('/services/seo', lang),
           name: lang === 'ar' ? 'تحسين محركات البحث SEO' : 'SEO & Digital Marketing',
         },
       },
     ],
-  },
-  parentOrganization: {
-    '@id': `${SITE_URL}#organization`,
   },
   sameAs: [...ORGANIZATION_INFO.sameAs],
 });
@@ -414,17 +375,12 @@ export const buildWebsiteSchema = (lang: Language): JsonLdObject => ({
   '@type': 'WebSite',
   '@id': `${SITE_URL}#website`,
   name: SITE_NAME,
-  alternateName: [SITE_ALTERNATE_NAME, 'نطق.site', 'xn--2gbwk.site'],
+  alternateName: [SITE_ALTERNATE_NAME, 'نطق', 'نطق.site'],
   description: getSiteDescription(lang),
   url: SITE_URL,
   inLanguage: lang,
   publisher: {
     '@id': `${SITE_URL}#organization`,
-  },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
   },
 });
 
@@ -435,7 +391,6 @@ export const buildPersonSchema = (lang: Language): JsonLdObject => ({
   name: ORGANIZATION_INFO.founder,
   jobTitle: lang === 'ar' ? 'مؤسس نُطق' : 'Founder of Notaq',
   url: SITE_URL,
-  image: toAbsoluteUrl(DEFAULT_BRAND_IMAGE),
   description:
     lang === 'ar'
       ? 'المؤسس والمسؤول عن توجيه تصميم وتطوير التجارب الرقمية في نُطق.'

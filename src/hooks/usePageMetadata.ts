@@ -57,8 +57,10 @@ export const usePageMetadata = (input: PageSeoInput) => {
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', state.type ?? 'website');
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', state.imageUrl);
     setMetaTag('meta[property="og:image:type"]', 'property', 'og:image:type', state.imageType ?? 'image/jpeg');
-    setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', String(state.imageWidth ?? 1200));
-    setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', String(state.imageHeight ?? 630));
+    if (state.imageWidth) setMetaTag('meta[property="og:image:width"]', 'property', 'og:image:width', String(state.imageWidth));
+    else removeElements('meta[property="og:image:width"]');
+    if (state.imageHeight) setMetaTag('meta[property="og:image:height"]', 'property', 'og:image:height', String(state.imageHeight));
+    else removeElements('meta[property="og:image:height"]');
     setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', state.imageAlt);
     setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', state.title);
