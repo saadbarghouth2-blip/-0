@@ -1231,6 +1231,13 @@ const SiteLayout = () => {
                   {footerQuickLinksLabel}
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-2 text-start text-sm text-slate-100 sm:grid-cols-3">
+                  <Link className="flex min-h-11 items-center gap-2 rounded-md border border-teal-400/40 px-3 font-bold text-white" to={localizePath('/sub-pages-portal')}>
+                    {lang === 'ar' ? 'دليل الموقع' : 'Site directory'}
+                    <ArrowUpLeft aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                  <Link className="flex min-h-11 items-center rounded-md border border-white/15 px-3 font-bold text-white" to={lang === 'ar' ? '/en/' : '/'} lang={lang === 'ar' ? 'en' : 'ar'}>
+                    {lang === 'ar' ? 'English home' : 'الرئيسية بالعربية'}
+                  </Link>
                   {footerLinks.map((item) => (
                     <Link
                       key={item.to}
