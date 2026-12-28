@@ -157,14 +157,21 @@ def report():
                 raise
             return [url, "تعذّر الفحص", str(exc) if isinstance(exc, RuntimeError) else "", "", "", "", "", now]
 
-    rows = [inspect(BASE)]
+    health = {"range": "History!G1:H2", "values": [
+        ["آخر محاولة بالقاهرة", "اتصال Search Console"], [now, "تم الاتصال"]]}
+    try:
+        rows = [inspect(BASE)]
+    except RuntimeError as error:
+        health["values"][1][1] = str(error)
+        google(sheet + "/values:batchUpdate", {"valueInputOption": "RAW", "data": [health]})
+        raise
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows.extend(pool.map(inspect, [url for url in urls if url != BASE]))
     counts = Counter(row[1] for row in rows)
     history.append([now, len(rows), counts["مفهرسة"], counts["غير مفهرسة"], counts["تعذّر الفحص"]])
     rows.extend([[""] * 8] * max(0, len(prior) - len(rows)))
     google(sheet + "/values:batchUpdate", {"valueInputOption": "RAW", "data": [
-        {"range": "Pages!A2", "values": rows},
+        health, {"range": "Pages!A2", "values": rows},
         {"range": "History!A2", "values": history[-365:]}]})
     if counts["تعذّر الفحص"]:
         raise SystemExit("Incomplete inspection, check private report.")
