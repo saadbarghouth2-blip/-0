@@ -166,6 +166,14 @@ for (const siteFile of ['sitemap.xml', 'robots.txt']) {
   }
 
   const content = readFileSync(filePath, 'utf8');
+  if (siteFile === 'sitemap.xml') {
+    const locations = [...content.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    if (locations.length !== new Set(locations).size) failures.push('Duplicate sitemap URLs');
+    if (!content.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"') ||
+        !content.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+      failures.push('Incorrect sitemap or alternate language namespace');
+    }
+  }
   if (!content.includes(expectedSiteHost)) {
     failures.push(`${siteFile}: missing expected site host ${expectedSiteHost}`);
   }

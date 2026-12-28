@@ -970,7 +970,6 @@ const basePrerenderRoutes: Array<
   { path: '/blog', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/testimonials', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/contact/brief', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/about/company', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/pricing', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/faq', priority: 0.8, changeFrequency: 'monthly' },
@@ -981,7 +980,7 @@ const basePrerenderRoutes: Array<
   { path: '/sub-pages-portal', priority: 0.7, changeFrequency: 'monthly' },
   ...allDetailRoutes.map((path) => ({
     path,
-    priority: 0.65,
+    priority: path === '/contact/brief' ? 0.9 : 0.65,
     changeFrequency: 'monthly' as const,
   })),
   ...publishedProjects.map((project) => ({
